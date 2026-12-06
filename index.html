@@ -1329,6 +1329,90 @@
       gap: 4px;
     }
 
+    /* Submodules & Insights */
+    .compat-score-pill {
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+    }
+
+    .insights-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .insight-stat {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .insight-stat span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .insight-stat strong {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .tracker-counters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .edit-mini {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: inline-flex;
+    }
+
+    .edit-mini:hover {
+      color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+    }
+
+    @media (max-width: 768px) {
+      .insights-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .modal-actions {
       display: flex;
       justify-content: flex-end;
@@ -1590,6 +1674,48 @@
                 <button type="submit" class="btn btn-primary">Tambah</button>
               </form>
             </div>
+
+            <!-- Submodul 1.B: Compatibility Gap Analyzer -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Compatibility Gap Analyzer</div>
+                  <div class="card-desc">Simulasikan estimasi parameter pasangan untuk melihat titik selaras &amp; friksi potensial.</div>
+                </div>
+                <span class="compat-score-pill" id="compatScoreBadge">82% Match</span>
+              </div>
+              <div class="param-group">
+                <div class="slider-item">
+                  <div class="slider-top">
+                    <span class="slider-label">Me-Time Pasangan</span>
+                    <span class="slider-value" id="val-pMeTime">50%</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="50" class="range-input" id="slider-pMeTime" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-top">
+                    <span class="slider-label">Prioritas Karier Pasangan</span>
+                    <span class="slider-value" id="val-pCareer">60%</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="60" class="range-input" id="slider-pCareer" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-top">
+                    <span class="slider-label">Gaya Komunikasi Pasangan</span>
+                    <span class="slider-value" id="val-pComm">50%</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="50" class="range-input" id="slider-pComm" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-top">
+                    <span class="slider-label">Toleransi Konflik Pasangan</span>
+                    <span class="slider-value" id="val-pConflict">55%</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="55" class="range-input" id="slider-pConflict" />
+                </div>
+              </div>
+              <div id="compatGapOutput" style="margin-top:14px;"></div>
+            </div>
           </div>
 
           <!-- Output: System Profile Card -->
@@ -1637,6 +1763,18 @@
         </div>
 
         <div class="sim-stage-box" id="simulatorStageBox"></div>
+
+        <!-- Submodul 2.B: Simulation History -->
+        <div class="card" style="margin-top:20px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Riwayat Simulasi Selesai</div>
+              <div class="card-desc">Rekam jejak skor akhir dari skenario yang telah Anda selesaikan.</div>
+            </div>
+            <button type="button" class="btn btn-secondary" id="clearSimHistoryBtn" style="padding:6px 12px;font-size:0.76rem;">Bersihkan Riwayat</button>
+          </div>
+          <div class="history-list" id="simHistoryList"></div>
+        </div>
       </section>
 
       <!-- MODUL 3: RED FLAG VS GREEN FLAG ANALYZER -->
@@ -1673,12 +1811,27 @@
             <div class="preset-pills" id="presetPills"></div>
           </div>
 
-          <div class="card" id="scannerOutputCard">
-            <div class="card-header">
-              <div class="card-title">Hasil Klasifikasi Sistem</div>
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card" id="scannerOutputCard">
+              <div class="card-header">
+                <div class="card-title">Hasil Klasifikasi Sistem</div>
+              </div>
+              <div id="scannerResultArea">
+                <div class="empty-state">Pilih preset kasus atau masukkan deskripsi perilaku untuk melihat analisis psikologis, klasifikasi flag, dan tindakan yang disarankan.</div>
+              </div>
             </div>
-            <div id="scannerResultArea">
-              <div class="empty-state">Pilih preset kasus atau masukkan deskripsi perilaku untuk melihat analisis psikologis, klasifikasi flag, dan tindakan yang disarankan.</div>
+
+            <!-- Submodul 3.B: Behavior Log Tracker -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Behavior Log Tracker</div>
+                  <div class="card-desc">Pantau frekuensi pola yang pernah Anda analisis.</div>
+                </div>
+                <button type="button" class="btn btn-secondary" id="clearScanHistoryBtn" style="padding:6px 12px;font-size:0.76rem;">Hapus Log</button>
+              </div>
+              <div class="tracker-counters" id="scanCounters"></div>
+              <div class="history-list" id="scanHistoryList"></div>
             </div>
           </div>
         </div>
@@ -1693,6 +1846,8 @@
             <p class="module-subtitle">Bangun basis data pembelajaran dari buku, film, atau observasi dinamika hubungan di sekitar Anda secara terstruktur.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+            <button class="btn btn-secondary" id="importJsonBtn">Impor JSON</button>
             <button class="btn btn-secondary" id="exportJsonBtn">Ekspor JSON</button>
             <button class="btn btn-secondary" id="exportMdBtn">Ekspor Markdown</button>
           </div>
@@ -1745,12 +1900,17 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary">Simpan ke Database</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary" id="journalSubmitBtn" style="flex:1;">Simpan ke Database</button>
+                <button type="button" class="btn btn-secondary" id="cancelEditJournalBtn" style="display:none;">Batal Edit</button>
+              </div>
             </form>
           </div>
 
           <!-- List & Filter -->
           <div>
+            <!-- Submodul 4.B: Pattern Insights -->
+            <div class="insights-bar" id="journalInsightsBar"></div>
             <div class="card" style="margin-bottom:16px;">
               <div class="journal-toolbar" style="margin-bottom:10px;">
                 <input type="text" class="input-field" id="journalSearch" placeholder="Cari judul, sumber, atau kesimpulan..." style="flex:1;min-width:190px;" />
@@ -1799,32 +1959,32 @@
           <ul>
             <li>Geser <strong>4 slider parameter personal</strong> (<em>Me-Time</em>, <em>Prioritas Karier</em>, <em>Gaya Komunikasi</em>, <em>Toleransi Konflik</em>) dan atur <strong>3 toggle</strong> sesuai preferensi Anda.</li>
             <li>Centang daftar <strong>Non-Negotiables &amp; Dealbreakers</strong> atau tambahkan batasan custom lewat kolom input.</li>
-            <li>Lihat <strong>System Profile Card</strong> di sebelah kanan untuk mengetahui arketipe kecocokan, ritme interaksi optimal, dan titik risiko sistem.</li>
+            <li>Gunakan <strong>Compatibility Gap Analyzer</strong> untuk membandingkan parameter Anda dengan estimasi parameter pasangan, dan salin ringkasan lewat tombol <strong>Salin Ringkasan Profil</strong>.</li>
           </ul>
         </div>
 
         <div class="guide-step">
           <div class="guide-step-title"><span class="guide-num">2</span> Relationship Scenario Simulator</div>
           <ul>
-            <li>Pilih salah satu dari <strong>4 studi kasus</strong> di bagian atas untuk memulai simulasi percabangan 3 tahap.</li>
+            <li>Pilih salah satu dari <strong>6 studi kasus</strong> di bagian atas untuk memulai simulasi percabangan.</li>
             <li>Pilih respons (<em>Asertif</em>, <em>Menghindar</em>, atau <em>Reaktif</em>) dan pantau perubahan <strong>Emotional Safety Score</strong>, <strong>Trust Level</strong>, serta <strong>Energy Drain</strong> secara real-time.</li>
-            <li>Di akhir skenario, baca <strong>Post-Mortem Analysis</strong> untuk melihat dampak logis setiap pilihan Anda.</li>
+            <li>Di akhir skenario, baca <strong>Post-Mortem Analysis</strong> yang terkalibrasi dengan profil Self-Audit Anda, lalu simpan ke Journal atau pantau <strong>Riwayat Simulasi</strong>.</li>
           </ul>
         </div>
 
         <div class="guide-step">
           <div class="guide-step-title"><span class="guide-num">3</span> Red Flag vs. Green Flag Analyzer</div>
           <ul>
-            <li>Klik salah satu dari <strong>12 preset studi kasus</strong> atau ketik langsung situasi yang ingin dievaluasi pada kolom <strong>Behavior Log Input</strong>, lalu tekan <strong>Analisis Pola</strong>.</li>
-            <li>Sistem akan mengklasifikasikan pola ke dalam <strong>Green Flag</strong> (Sehat), <strong>Yellow Flag</strong> (Perlu Klarifikasi), atau <strong>Red Flag</strong> (Berisiko) beserta alasan logis dan <strong>Recommended Action</strong>.</li>
+            <li>Klik salah satu dari <strong>12 preset studi kasus</strong> atau ketik langsung situasi pada kolom <strong>Behavior Log Input</strong>, lalu tekan <strong>Analisis Pola</strong>.</li>
+            <li>Sistem akan mengklasifikasikan pola ke dalam <strong>Green / Yellow / Red Flag</strong>, menyediakannya untuk dicatat ke Journal, dan merekam frekuensi pola di <strong>Behavior Log Tracker</strong>.</li>
           </ul>
         </div>
 
         <div class="guide-step">
           <div class="guide-step-title"><span class="guide-num">4</span> Observation &amp; Reflection Journal</div>
           <ul>
-            <li>Catat pelajaran dari buku, film, atau lingkungan melalui form <strong>Log New Case Study</strong> lengkap dengan tag dan rating kesehatan (1–5).</li>
-            <li>Gunakan kolom pencarian, filter tag, serta tombol <strong>Ekspor JSON</strong> atau <strong>Ekspor Markdown</strong> untuk menyimpan database catatan Anda.</li>
+            <li>Catat atau edit studi kasus melalui form <strong>Log New Case Study</strong> lengkap dengan tag dan rating kesehatan (1–5).</li>
+            <li>Pantau <strong>Pattern Insights</strong>, gunakan filter tag/pencarian, serta <strong>Impor / Ekspor JSON</strong> atau <strong>Ekspor Markdown</strong>.</li>
           </ul>
         </div>
 
@@ -1885,7 +2045,13 @@
             social: true,
             affirmation: false
           },
-          dealbreakers: DEFAULT_DEALBREAKERS
+          dealbreakers: DEFAULT_DEALBREAKERS,
+          partner: {
+            meTime: 50,
+            career: 60,
+            comm: 50,
+            conflict: 55
+          }
         },
         simulator: {
           activeScenarioId: 'pdkt-lovebomb',
@@ -1897,6 +2063,8 @@
           history: [],
           completed: false
         },
+        simHistory: [],
+        scanHistory: [],
         journal: DEFAULT_JOURNAL
       };
 
@@ -1912,8 +2080,14 @@
           return {
             ...clone(DEFAULT_STATE),
             ...parsed,
-            audit: { ...clone(DEFAULT_STATE.audit), ...(parsed.audit || {}) },
+            audit: {
+              ...clone(DEFAULT_STATE.audit),
+              ...(parsed.audit || {}),
+              partner: { ...clone(DEFAULT_STATE.audit.partner), ...((parsed.audit && parsed.audit.partner) || {}) }
+            },
             simulator: { ...clone(DEFAULT_STATE.simulator), ...(parsed.simulator || {}) },
+            simHistory: Array.isArray(parsed.simHistory) ? parsed.simHistory : [],
+            scanHistory: Array.isArray(parsed.scanHistory) ? parsed.scanHistory : [],
             journal: Array.isArray(parsed.journal) ? parsed.journal : clone(DEFAULT_JOURNAL)
           };
         } catch {
@@ -2076,6 +2250,65 @@
           <div class="chip-wrap">
             ${activeDbs.length ? activeDbs.map(d => `<span class="chip indigo">${escapeHtml(d.label)}</span>`).join('') : '<span class="chip">Belum ada batasan dipilih</span>'}
           </div>
+
+          <button type="button" class="btn btn-secondary" id="copyProfileBtn" style="width:100%;margin-top:16px;">
+            Salin Ringkasan Profil
+          </button>
+        `;
+
+        document.getElementById('copyProfileBtn').addEventListener('click', () => {
+          const text = [
+            `AmorLogic System Profile: ${prof.archetype}`,
+            `Gaya Komunikasi: ${prof.commStyle}`,
+            `Ritme Optimal: ${prof.rhythm}`,
+            `Batasan Aktif: ${activeDbs.map(d => d.label).join(', ') || '-'}`
+          ].join('\n');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast('Ringkasan profil disalin')).catch(() => showToast('Gagal menyalin'));
+          } else {
+            showToast('Clipboard tidak didukung di browser ini');
+          }
+        });
+
+        renderCompatibilityGap();
+      }
+
+      function renderCompatibilityGap() {
+        const a = state.audit;
+        const p = a.partner;
+        document.getElementById('slider-pMeTime').value = p.meTime;
+        document.getElementById('val-pMeTime').textContent = `${p.meTime}%`;
+        document.getElementById('slider-pCareer').value = p.career;
+        document.getElementById('val-pCareer').textContent = `${p.career}%`;
+        document.getElementById('slider-pComm').value = p.comm;
+        document.getElementById('val-pComm').textContent = `${p.comm}%`;
+        document.getElementById('slider-pConflict').value = p.conflict;
+        document.getElementById('val-pConflict').textContent = `${p.conflict}%`;
+
+        const dims = [
+          { name: 'Kebutuhan Me-Time', diff: Math.abs(a.meTime - p.meTime), tip: 'Jika selisih lebar, sepakati jadwal ruang pribadi yang jelas.' },
+          { name: 'Prioritas Karier', diff: Math.abs(a.career - p.career), tip: 'Kalibrasi ekspektasi waktu luang di hari kerja.' },
+          { name: 'Gaya Komunikasi', diff: Math.abs(a.comm - p.comm), tip: 'Jembatani kebutuhan fakta logis dan validasi emosional.' },
+          { name: 'Toleransi Konflik', diff: Math.abs(a.conflict - p.conflict), tip: 'Gunakan aturan jeda (time-out) saat diskusi memanas.' }
+        ];
+        const avgDiff = dims.reduce((acc, d) => acc + d.diff, 0) / dims.length;
+        const score = Math.max(10, Math.round(100 - avgDiff * 0.9));
+        document.getElementById('compatScoreBadge').textContent = `${score}% Match`;
+
+        const aligned = dims.filter(d => d.diff <= 20);
+        const gaps = dims.filter(d => d.diff > 20);
+        document.getElementById('compatGapOutput').innerHTML = `
+          <div class="spec-grid">
+            <div class="spec-box">
+              <span>Titik Selaras</span>
+              <strong>${aligned.length ? aligned.map(d => d.name).join(', ') : 'Perlu Penyesuaian Aktif'}</strong>
+            </div>
+            <div class="spec-box">
+              <span>Area Friksi Potensial</span>
+              <strong>${gaps.length ? gaps.map(d => `${d.name} (Δ${d.diff}%)`).join(', ') : 'Minim Gesekan Struktural'}</strong>
+            </div>
+          </div>
+          ${gaps.length ? `<div style="font-size:0.8rem;color:var(--text-secondary);background:var(--bg-subtle);padding:10px 12px;border-radius:10px;border:1px solid var(--border-color);"><strong>Saran Kalibrasi:</strong> ${gaps[0].tip}</div>` : ''}
         `;
       }
 
@@ -2392,6 +2625,116 @@
               ]
             }
           ]
+        },
+        {
+          id: 'digital-privacy',
+          tag: 'Privasi & Lingkaran Sosial',
+          title: 'Batasan Privasi Digital & Pertemanan',
+          desc: 'Pasangan meminta akses akun media sosial dan mulai membatasi interaksi Anda dengan teman lama.',
+          initial: { safety: 70, trust: 65, drain: 22 },
+          stages: [
+            {
+              prompt: 'Pasangan meminta password Instagram dan WhatsApp Anda dengan alasan "kalau saling percaya harusnya tidak ada yang dirahasiakan".',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Aku transparan soal aktivitas kita, tapi privasi ponsel dan percakapan teman-temanku tetap batas pribadiku. Kepercayaan dibangun dari perilaku, bukan password."',
+                  delta: { safety: 14, trust: 10, drain: -5 },
+                  note: 'Membedakan keterbukaan relasional dengan pengawasan total menjaga integritas batas pribadi.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Memberikan password sambil diam-diam menghapus chat teman agar tidak memicu salah paham.',
+                  delta: { safety: -12, trust: -14, drain: 18 },
+                  note: 'Menghapus jejak demi menghindari konflik justru menciptakan perilaku tertutup yang menurunkan kepercayaan.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: 'Membalas: "Berarti kamu yang selingkuh makanya curigaan terus sama aku!"',
+                  delta: { safety: -14, trust: -14, drain: 20 },
+                  note: 'Tuduhan balik memicu eskalasi emosional tanpa menyelesaikan isu batas privasi.'
+                }
+              ]
+            },
+            {
+              prompt: 'Dia terlihat tidak nyaman setiap kali Anda menghadiri acara reuni bersama lingkaran teman lama.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Aku tetap perlu waktu dengan teman-temanku, tapi aku bisa kenalkan kamu ke mereka atau beri kabar singkat saat sudah sampai dan pulang."',
+                  delta: { safety: 12, trust: 14, drain: -6 },
+                  note: 'Menggabungkan otonomi sosial dengan jaminan rasa aman yang proporsional sangat konstruktif.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Mulai menolak semua ajakan teman secara sepihak supaya pasangan tidak cemberut.',
+                  delta: { safety: -15, trust: -8, drain: 20 },
+                  note: 'Mengisolasi diri dari support system pribadi memperbesar ketergantungan emosional.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: 'Pergi begitu saja tanpa memberi kabar seharian sebagai bentuk protes.',
+                  delta: { safety: -12, trust: -15, drain: 18 },
+                  note: 'Protes pasif-agresif hanya memperburuk kecemasan pasangan.'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'financial-style',
+          tag: 'Manajemen Finansial',
+          title: 'Perbedaan Gaya Mengelola Uang',
+          desc: 'Terjadi gesekan antara gaya hidup spontan dan perencanaan tabungan bersama.',
+          initial: { safety: 72, trust: 70, drain: 20 },
+          stages: [
+            {
+              prompt: 'Anda melihat pasangan sering menggunakan paylater untuk gaya hidup akhir pekan, sementara kalian berencana menabung untuk tujuan bersama.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Kita punya target tabungan bareng. Yuk duduk bareng buat misahin pos dana wajib dan pos jajan bebas biar sama-sama nyaman."',
+                  delta: { safety: 12, trust: 14, drain: -5 },
+                  note: 'Mengubah kritik kebiasaan menjadi sistem alokasi anggaran menghilangkan kesan menghakimi.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Diam saja dan diam-diam menanggung porsi tabungan lebih besar sendirian.',
+                  delta: { safety: -10, trust: -12, drain: 22 },
+                  note: 'Menanggung beban asimetris secara diam-diam menumpuk kebencian jangka panjang.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: '"Kamu boros banget sih, nggak pernah mikir masa depan ya?"',
+                  delta: { safety: -16, trust: -12, drain: 20 },
+                  note: 'Labeling negatif membuat pasangan merasa diserang dan defensif soal uang.'
+                }
+              ]
+            },
+            {
+              prompt: 'Pasangan setuju berdiskusi dan mengusulkan sistem rekening terpisah plus satu pos patungan bulanan yang transparan.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Setuju. Selama kontribusi pos bersama jelas dan tidak ada utang konsumtif yang mengganggu komitmen, sisa uang pribadi bebas dikelola masing-masing."',
+                  delta: { safety: 14, trust: 14, drain: -8 },
+                  note: 'Struktur finansial hibrid menjaga keadilan sekaligus otonomi individu.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: '"Terserah kamu aja, yang penting nggak ribut."',
+                  delta: { safety: -8, trust: -8, drain: 10 },
+                  note: 'Menyerahkan kesepakatan tanpa aturan jelas rawan memicu konflik ulang.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: 'Menuntut melihat mutasi rekening pribadinya setiap akhir bulan.',
+                  delta: { safety: -14, trust: -16, drain: 18 },
+                  note: 'Mikromanajemen finansial mengikis rasa percaya dan otonomi.'
+                }
+              ]
+            }
+          ]
         }
       ];
 
@@ -2434,6 +2777,16 @@
 
         if (state.simulator.stepIndex + 1 >= sc.stages.length) {
           state.simulator.completed = true;
+          state.simHistory.unshift({
+            id: `sh-${Date.now()}`,
+            scenarioId: sc.id,
+            title: sc.title,
+            safety: state.simulator.safety,
+            trust: state.simulator.trust,
+            drain: state.simulator.drain,
+            date: new Date().toISOString().slice(0, 10)
+          });
+          if (state.simHistory.length > 20) state.simHistory.pop();
         } else {
           state.simulator.stepIndex += 1;
         }
@@ -2524,6 +2877,14 @@
                 <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:4px;">${verdictTitle}</h3>
                 <p style="font-size:0.86rem;color:var(--text-secondary);">${verdictText}</p>
               </div>
+              <div class="analysis-block" style="margin-bottom:14px;">
+                <h4>Kalibrasi dengan Profil Self-Audit Anda</h4>
+                <p>${state.audit.conflict < 40
+                  ? 'Parameter Self-Audit Anda menunjukkan toleransi konflik rendah (' + state.audit.conflict + '%). Latihan memilih Opsi Asertif sangat membantu mencegah penumpukan masalah diam-diam.'
+                  : state.audit.meTime > 65
+                  ? 'Kebutuhan Me-Time Anda tinggi (' + state.audit.meTime + '%). Pastikan batas ruang pribadi selalu disertai komunikasi jadwal yang jelas agar tidak terbaca dingin.'
+                  : 'Profil Self-Audit Anda cukup seimbang (' + state.audit.comm + '% gaya komunikasi), mendukung pendekatan dialog terbuka di skenario ini.'}</p>
+              </div>
               <div class="profile-section-title">Rekam Jejak Keputusan & Dampak Logis</div>
               <div class="pm-list">
                 ${sim.history.map((h, i) => `
@@ -2536,11 +2897,50 @@
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button class="btn btn-primary" id="retryScenarioBtn">Ulangi Skenario Ini</button>
+                <button class="btn btn-secondary" id="saveSimToJournalBtn">Simpan ke Observation Journal</button>
               </div>
             </div>
           `;
           document.getElementById('retryScenarioBtn').addEventListener('click', () => selectScenario(sc.id));
+          document.getElementById('saveSimToJournalBtn').addEventListener('click', () => {
+            const rating = sim.safety >= 75 && sim.drain <= 30 ? 5 : sim.safety >= 55 ? 3 : 2;
+            state.journal.unshift({
+              id: `j-${Date.now()}`,
+              title: `Simulasi: ${sc.title}`,
+              source: 'Pengalaman Pribadi',
+              tags: ['simulasi', 'komunikasi', sc.tag.toLowerCase().split(' ')[0]],
+              conclusion: `${verdictTitle}. Skor akhir — Safety: ${sim.safety}%, Trust: ${sim.trust}%, Energy Drain: ${sim.drain}%.`,
+              rating,
+              createdAt: new Date().toISOString().slice(0, 10)
+            });
+            saveState();
+            renderJournal();
+            showToast('Hasil simulasi disimpan ke Journal');
+          });
         }
+
+        renderSimHistory();
+      }
+
+      function renderSimHistory() {
+        const wrap = document.getElementById('simHistoryList');
+        if (!state.simHistory.length) {
+          wrap.innerHTML = `<div class="empty-state" style="padding:18px;">Belum ada skenario yang diselesaikan.</div>`;
+          return;
+        }
+        wrap.innerHTML = state.simHistory.map(item => `
+          <div class="history-row">
+            <div>
+              <strong>${escapeHtml(item.title)}</strong>
+              <span style="color:var(--text-muted);font-size:0.75rem;margin-left:8px;">${item.date}</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="chip indigo">Safety ${item.safety}%</span>
+              <span class="chip">Trust ${item.trust}%</span>
+              <span class="chip">Drain ${item.drain}%</span>
+            </div>
+          </div>
+        `).join('');
       }
 
       // ================= MODUL 3: FLAG SCANNER =================
@@ -2692,9 +3092,21 @@
         return null;
       }
 
-      function renderFlagResult(result, sourceText) {
+      function renderFlagResult(result, sourceText, recordLog = true) {
         const area = document.getElementById('scannerResultArea');
         if (!result) return;
+        if (recordLog) {
+          state.scanHistory.unshift({
+            id: `sc-${Date.now()}`,
+            flag: result.flag,
+            label: result.label,
+            text: sourceText,
+            date: new Date().toISOString().slice(0, 10)
+          });
+          if (state.scanHistory.length > 30) state.scanHistory.pop();
+          saveState();
+          renderScanHistory();
+        }
         const cls = result.flag === 'green' ? 'flag-green' : result.flag === 'red' ? 'flag-red' : 'flag-yellow';
         area.innerHTML = `
           <div class="flag-result">
@@ -2708,8 +3120,54 @@
               <h4>Recommended Action</h4>
               <p>${result.action}</p>
             </div>
+            <div style="margin-top:14px;">
+              <button type="button" class="btn btn-secondary" id="saveFlagToJournalBtn">Catat ke Observation Journal</button>
+            </div>
           </div>
         `;
+        document.getElementById('saveFlagToJournalBtn').addEventListener('click', () => {
+          const rating = result.flag === 'green' ? 5 : result.flag === 'yellow' ? 3 : 1;
+          state.journal.unshift({
+            id: `j-${Date.now()}`,
+            title: result.short || `Analisis ${result.label}`,
+            source: 'Lingkungan',
+            tags: ['flag-scanner', result.flag],
+            conclusion: `${sourceText} — ${result.reason} (${result.action})`,
+            rating,
+            createdAt: new Date().toISOString().slice(0, 10)
+          });
+          saveState();
+          renderJournal();
+          showToast('Pola dicatat ke Observation Journal');
+        });
+      }
+
+      function renderScanHistory() {
+        const counters = document.getElementById('scanCounters');
+        const list = document.getElementById('scanHistoryList');
+        const g = state.scanHistory.filter(i => i.flag === 'green').length;
+        const y = state.scanHistory.filter(i => i.flag === 'yellow').length;
+        const r = state.scanHistory.filter(i => i.flag === 'red').length;
+
+        counters.innerHTML = `
+          <span class="flag-badge flag-green" style="margin:0;">Green: ${g}</span>
+          <span class="flag-badge flag-yellow" style="margin:0;">Yellow: ${y}</span>
+          <span class="flag-badge flag-red" style="margin:0;">Red: ${r}</span>
+        `;
+
+        if (!state.scanHistory.length) {
+          list.innerHTML = `<div class="empty-state" style="padding:16px;">Belum ada perilaku yang dianalisis.</div>`;
+          return;
+        }
+        list.innerHTML = state.scanHistory.slice(0, 8).map(item => `
+          <div class="history-row">
+            <div style="flex:1;min-width:180px;">
+              <span style="font-weight:600;color:${item.flag === 'green' ? 'var(--green)' : item.flag === 'red' ? 'var(--red)' : 'var(--amber)'};">[${item.flag.toUpperCase()}]</span>
+              <span>${escapeHtml(item.text.length > 75 ? item.text.slice(0, 75) + '...' : item.text)}</span>
+            </div>
+            <span style="font-size:0.72rem;color:var(--text-muted);">${item.date}</span>
+          </div>
+        `).join('');
       }
 
       function initScanner() {
@@ -2733,9 +3191,25 @@
       // ================= MODUL 4: JOURNAL =================
       let selectedRating = 3;
       let activeTagFilter = 'Semua';
+      let editingJournalId = null;
+
+      function renderJournalInsights() {
+        const bar = document.getElementById('journalInsightsBar');
+        const total = state.journal.length;
+        const avg = total ? (state.journal.reduce((s, j) => s + Number(j.rating || 0), 0) / total).toFixed(1) : '0.0';
+        const tagCounts = {};
+        state.journal.forEach(j => (j.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+        const topTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => `#${e[0]}`);
+        bar.innerHTML = `
+          <div class="insight-stat"><span>Total Studi Kasus</span><strong>${total} Catatan</strong></div>
+          <div class="insight-stat"><span>Rata-rata Kesehatan</span><strong>${avg} / 5.0</strong></div>
+          <div class="insight-stat"><span>Pola Teratas</span><strong style="font-size:0.86rem;">${topTags.length ? topTags.join(', ') : '-'}</strong></div>
+        `;
+      }
 
       function renderJournal() {
         document.getElementById('journalCountBadge').textContent = state.journal.length;
+        renderJournalInsights();
         const search = (document.getElementById('journalSearch').value || '').toLowerCase().trim();
 
         // Collect all tags
@@ -2782,8 +3256,11 @@
             <div>
               <div class="journal-meta">
                 <span class="source-pill">${escapeHtml(item.source)}</span>
-                <div style="display:flex;align-items:center;gap:8px;">
+                <div style="display:flex;align-items:center;gap:6px;">
                   <span class="health-dots" title="Rating Kesehatan: ${item.rating}/5">${dots}</span>
+                  <button type="button" class="edit-mini" data-jedit="${item.id}" title="Edit Catatan">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  </button>
                   <button type="button" class="delete-mini" data-jdel="${item.id}" title="Hapus Catatan">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                   </button>
@@ -2799,8 +3276,21 @@
               <span style="font-size:0.7rem;color:var(--text-muted);">${item.createdAt || ''}</span>
             </div>
           `;
+          card.querySelector('[data-jedit]').addEventListener('click', () => {
+            editingJournalId = item.id;
+            document.getElementById('j-title').value = item.title;
+            document.getElementById('j-source').value = item.source;
+            document.getElementById('j-tags').value = (item.tags || []).join(', ');
+            document.getElementById('j-conclusion').value = item.conclusion;
+            selectedRating = Number(item.rating || 3);
+            document.querySelectorAll('.rate-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === selectedRating));
+            document.getElementById('journalSubmitBtn').textContent = 'Simpan Perubahan';
+            document.getElementById('cancelEditJournalBtn').style.display = 'inline-flex';
+            document.getElementById('j-title').focus();
+          });
           card.querySelector('[data-jdel]').addEventListener('click', () => {
             state.journal = state.journal.filter(j => j.id !== item.id);
+            if (editingJournalId === item.id) resetJournalFormMode();
             saveState();
             renderJournal();
             showToast('Catatan dihapus');
@@ -2899,6 +3389,45 @@
         });
       });
 
+      // Partner Compatibility Sliders
+      [
+        ['pMeTime', 'meTime'],
+        ['pCareer', 'career'],
+        ['pComm', 'comm'],
+        ['pConflict', 'conflict']
+      ].forEach(([domKey, stateKey]) => {
+        document.getElementById(`slider-${domKey}`).addEventListener('input', (e) => {
+          state.audit.partner[stateKey] = Number(e.target.value);
+          saveState();
+          renderCompatibilityGap();
+        });
+      });
+
+      document.getElementById('clearSimHistoryBtn').addEventListener('click', () => {
+        state.simHistory = [];
+        saveState();
+        renderSimHistory();
+        showToast('Riwayat simulasi dibersihkan');
+      });
+
+      document.getElementById('clearScanHistoryBtn').addEventListener('click', () => {
+        state.scanHistory = [];
+        saveState();
+        renderScanHistory();
+        showToast('Log tracker dibersihkan');
+      });
+
+      function resetJournalFormMode() {
+        editingJournalId = null;
+        document.getElementById('journalForm').reset();
+        selectedRating = 3;
+        document.querySelectorAll('.rate-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === 3));
+        document.getElementById('journalSubmitBtn').textContent = 'Simpan ke Database';
+        document.getElementById('cancelEditJournalBtn').style.display = 'none';
+      }
+
+      document.getElementById('cancelEditJournalBtn').addEventListener('click', resetJournalFormMode);
+
       document.getElementById('journalForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const title = document.getElementById('j-title').value.trim();
@@ -2908,19 +3437,64 @@
         if (!title || !conclusion) return;
 
         const tags = tagsRaw.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
-        state.journal.unshift({
-          id: `j-${Date.now()}`,
-          title,
-          source,
-          tags: tags.length ? tags : ['observasi'],
-          conclusion,
-          rating: selectedRating,
-          createdAt: new Date().toISOString().slice(0, 10)
-        });
+        if (editingJournalId) {
+          const target = state.journal.find(j => j.id === editingJournalId);
+          if (target) {
+            target.title = title;
+            target.source = source;
+            target.tags = tags.length ? tags : ['observasi'];
+            target.conclusion = conclusion;
+            target.rating = selectedRating;
+          }
+          showToast('Catatan diperbarui');
+        } else {
+          state.journal.unshift({
+            id: `j-${Date.now()}`,
+            title,
+            source,
+            tags: tags.length ? tags : ['observasi'],
+            conclusion,
+            rating: selectedRating,
+            createdAt: new Date().toISOString().slice(0, 10)
+          });
+          showToast('Studi kasus tersimpan');
+        }
         saveState();
         renderJournal();
-        e.target.reset();
-        showToast('Studi kasus tersimpan');
+        resetJournalFormMode();
+      });
+
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        document.getElementById('importJsonInput').click();
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!Array.isArray(imported)) throw new Error('Format bukan array');
+            const valid = imported.filter(x => x && x.title && x.conclusion).map(x => ({
+              id: x.id || `j-imp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              title: String(x.title),
+              source: String(x.source || 'Lingkungan'),
+              tags: Array.isArray(x.tags) ? x.tags.map(String) : ['impor'],
+              conclusion: String(x.conclusion),
+              rating: Math.max(1, Math.min(5, Number(x.rating || 3))),
+              createdAt: x.createdAt || new Date().toISOString().slice(0, 10)
+            }));
+            state.journal = [...valid, ...state.journal];
+            saveState();
+            renderJournal();
+            showToast(`${valid.length} catatan berhasil diimpor`);
+          } catch {
+            showToast('File JSON tidak valid');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
       });
 
       document.getElementById('journalSearch').addEventListener('input', renderJournal);
@@ -2973,6 +3547,8 @@
         switchTab('audit');
         renderAudit();
         renderSimulator();
+        renderScanHistory();
+        resetJournalFormMode();
         renderJournal();
         resetModal.classList.remove('open');
         showToast('Seluruh data berhasil direset');
@@ -2984,6 +3560,7 @@
       renderAudit();
       renderSimulator();
       initScanner();
+      renderScanHistory();
       renderJournal();
     })();
   </script>
