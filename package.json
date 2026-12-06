@@ -1,0 +1,9 @@
+{
+  "name": "amorlogic",
+  "version": "2.0.0",
+  "private": true,
+  "description": "AmorLogic v2.0 — Relationship System & Simulation Lab",
+  "scripts": {
+    "test": "node --test tests/amorlogic.test.js"
+  }
+}
