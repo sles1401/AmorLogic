@@ -1265,6 +1265,70 @@
       box-shadow: var(--shadow-md);
     }
 
+    .modal-card.guide-modal {
+      max-width: 720px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .guide-body {
+      padding: 20px 24px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .guide-step {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .guide-step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .guide-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--accent-indigo);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .guide-step ul {
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .modal-actions {
       display: flex;
       justify-content: flex-end;
@@ -1338,6 +1402,9 @@
       </div>
     </div>
     <div class="mobile-actions">
+      <button class="icon-btn" id="mobileGuideBtn" title="Panduan Pengguna" aria-label="Panduan Pengguna">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      </button>
       <button class="icon-btn" id="mobileThemeBtn" title="Ganti Tema" aria-label="Ganti Tema">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </button>
@@ -1394,6 +1461,10 @@
       </div>
 
       <div class="sidebar-footer">
+        <button class="utility-btn" id="guideBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span>Panduan Pengguna</span>
+        </button>
         <button class="utility-btn" id="themeToggleBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           <span id="themeLabel">Mode Gelap</span>
@@ -1702,6 +1773,65 @@
       <div class="modal-actions">
         <button class="btn btn-secondary" id="cancelResetBtn">Batal</button>
         <button class="btn btn-rose" id="confirmResetBtn">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Guide Modal -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal-card guide-modal">
+      <div class="guide-header">
+        <div>
+          <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-indigo);">User Guide</div>
+          <h3 style="font-size:1.08rem;font-weight:700;">Cara Menggunakan AmorLogic</h3>
+        </div>
+        <button class="icon-btn" id="closeGuideBtn" aria-label="Tutup Panduan">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="guide-body">
+        <p style="font-size:0.85rem;color:var(--text-secondary);">
+          <strong>AmorLogic</strong> membantu Anda memetakan dinamika hubungan seperti menguji sebuah sistem secara objektif. Anda dapat mengikuti alur 4 modul berikut secara berurutan atau langsung memilih modul yang dibutuhkan.
+        </p>
+
+        <div class="guide-step">
+          <div class="guide-step-title"><span class="guide-num">1</span> Self-Audit &amp; Boundary Configurator</div>
+          <ul>
+            <li>Geser <strong>4 slider parameter personal</strong> (<em>Me-Time</em>, <em>Prioritas Karier</em>, <em>Gaya Komunikasi</em>, <em>Toleransi Konflik</em>) dan atur <strong>3 toggle</strong> sesuai preferensi Anda.</li>
+            <li>Centang daftar <strong>Non-Negotiables &amp; Dealbreakers</strong> atau tambahkan batasan custom lewat kolom input.</li>
+            <li>Lihat <strong>System Profile Card</strong> di sebelah kanan untuk mengetahui arketipe kecocokan, ritme interaksi optimal, dan titik risiko sistem.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step">
+          <div class="guide-step-title"><span class="guide-num">2</span> Relationship Scenario Simulator</div>
+          <ul>
+            <li>Pilih salah satu dari <strong>4 studi kasus</strong> di bagian atas untuk memulai simulasi percabangan 3 tahap.</li>
+            <li>Pilih respons (<em>Asertif</em>, <em>Menghindar</em>, atau <em>Reaktif</em>) dan pantau perubahan <strong>Emotional Safety Score</strong>, <strong>Trust Level</strong>, serta <strong>Energy Drain</strong> secara real-time.</li>
+            <li>Di akhir skenario, baca <strong>Post-Mortem Analysis</strong> untuk melihat dampak logis setiap pilihan Anda.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step">
+          <div class="guide-step-title"><span class="guide-num">3</span> Red Flag vs. Green Flag Analyzer</div>
+          <ul>
+            <li>Klik salah satu dari <strong>12 preset studi kasus</strong> atau ketik langsung situasi yang ingin dievaluasi pada kolom <strong>Behavior Log Input</strong>, lalu tekan <strong>Analisis Pola</strong>.</li>
+            <li>Sistem akan mengklasifikasikan pola ke dalam <strong>Green Flag</strong> (Sehat), <strong>Yellow Flag</strong> (Perlu Klarifikasi), atau <strong>Red Flag</strong> (Berisiko) beserta alasan logis dan <strong>Recommended Action</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="guide-step">
+          <div class="guide-step-title"><span class="guide-num">4</span> Observation &amp; Reflection Journal</div>
+          <ul>
+            <li>Catat pelajaran dari buku, film, atau lingkungan melalui form <strong>Log New Case Study</strong> lengkap dengan tag dan rating kesehatan (1–5).</li>
+            <li>Gunakan kolom pencarian, filter tag, serta tombol <strong>Ekspor JSON</strong> atau <strong>Ekspor Markdown</strong> untuk menyimpan database catatan Anda.</li>
+          </ul>
+        </div>
+
+        <div style="font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:4px;">
+          <span>Data tersimpan otomatis di browser (<code>localStorage</code>).</span>
+          <span>Gunakan tombol <strong>Reset All Data</strong> untuk mengulang dari awal.</span>
+        </div>
       </div>
     </div>
   </div>
@@ -2819,6 +2949,15 @@
         ].join('\n');
         downloadFile('amorlogic-journal.md', md, 'text/markdown');
         showToast('Diekspor ke Markdown');
+      });
+
+      // Guide Modal
+      const guideModal = document.getElementById('guideModal');
+      document.getElementById('guideBtn').addEventListener('click', () => guideModal.classList.add('open'));
+      document.getElementById('mobileGuideBtn').addEventListener('click', () => guideModal.classList.add('open'));
+      document.getElementById('closeGuideBtn').addEventListener('click', () => guideModal.classList.remove('open'));
+      guideModal.addEventListener('click', (e) => {
+        if (e.target === guideModal) guideModal.classList.remove('open');
       });
 
       // Reset Modal
