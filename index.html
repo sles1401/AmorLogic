@@ -1,0 +1,2852 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmorLogic — Relationship System & Simulation Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      /* Light Mode - Clean Tech */
+      --bg-app: #f4f6fb;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.09) 0%, transparent 42%),
+                     radial-gradient(circle at 88% 85%, rgba(225, 29, 72, 0.06) 0%, transparent 40%);
+      --bg-surface: rgba(255, 255, 255, 0.78);
+      --bg-surface-solid: #ffffff;
+      --bg-subtle: rgba(241, 245, 249, 0.85);
+      --bg-hover: rgba(99, 102, 241, 0.07);
+      --border-color: rgba(148, 163, 184, 0.24);
+      --border-strong: rgba(148, 163, 184, 0.4);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-indigo: #4f46e5;
+      --accent-indigo-soft: rgba(79, 70, 229, 0.1);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.1);
+      --accent-slate: #334155;
+
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.11);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.11);
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.03);
+      --shadow-glow: 0 8px 24px -6px rgba(79, 70, 229, 0.22);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --sidebar-width: 272px;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b101b;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.15) 0%, transparent 45%),
+                     radial-gradient(circle at 88% 85%, rgba(225, 29, 72, 0.1) 0%, transparent 42%);
+      --bg-surface: rgba(17, 24, 39, 0.72);
+      --bg-surface-solid: #111827;
+      --bg-subtle: rgba(30, 41, 59, 0.7);
+      --bg-hover: rgba(99, 102, 241, 0.14);
+      --border-color: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-indigo: #818cf8;
+      --accent-indigo-soft: rgba(129, 140, 248, 0.14);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.14);
+      --accent-slate: #94a3b8;
+
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.13);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.13);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.13);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+      --shadow-glow: 0 8px 24px -6px rgba(129, 140, 248, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-color);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-rose));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+    }
+
+    .nav-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 0 10px 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      border-color: rgba(99, 102, 241, 0.22);
+      font-weight: 600;
+    }
+
+    .nav-btn .nav-badge {
+      margin-left: auto;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .nav-btn.active .nav-badge {
+      background: var(--accent-indigo);
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .utility-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .utility-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .utility-btn.danger:hover {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+
+    /* Main Content */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 34px 48px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Mobile Header & Tabs */
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .mobile-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .mobile-tabs {
+      display: none;
+      gap: 8px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      scrollbar-width: none;
+    }
+
+    .mobile-tabs::-webkit-scrollbar { display: none; }
+
+    .mobile-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mobile-tab.active {
+      background: var(--accent-indigo);
+      color: #fff;
+      border-color: var(--accent-indigo);
+    }
+
+    /* Module Header */
+    .module-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .module-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .module-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .module-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-top: 4px;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Grid Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-sidebar-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* Module transitions */
+    .module-panel {
+      display: none;
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .module-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sliders & Toggles */
+    .param-group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slider-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .slider-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .slider-value {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+      border: 3px solid var(--bg-surface-solid);
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .range-input::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .toggle-info strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .toggle-info span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .switch-track::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--accent-indigo);
+    }
+
+    .switch input:checked + .switch-track::after {
+      transform: translateX(20px);
+    }
+
+    /* Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .check-item.checked {
+      background: var(--accent-indigo-soft);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .check-box {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #fff;
+    }
+
+    .delete-mini {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      display: inline-flex;
+    }
+
+    .delete-mini:hover {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .input-field, .textarea-field, .select-field {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-solid);
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field:focus, .textarea-field:focus, .select-field:focus {
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 3px var(--accent-indigo-soft);
+    }
+
+    .textarea-field {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-indigo), #6366f1);
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .btn-rose {
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+      border-color: rgba(225, 29, 72, 0.2);
+    }
+
+    .btn-rose:hover {
+      background: var(--accent-rose);
+      color: #fff;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      position: sticky;
+      top: 24px;
+      background: linear-gradient(155deg, var(--bg-surface), var(--accent-indigo-soft));
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .archetype-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .archetype-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .profile-summary {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .spec-box {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .spec-box span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-box strong {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .profile-section-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin: 14px 0 8px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .chip.indigo {
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+      border-color: rgba(99, 102, 241, 0.22);
+    }
+
+    /* Module 2: Simulator */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .scenario-card {
+      text-align: left;
+      padding: 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scenario-card:hover {
+      border-color: var(--accent-indigo);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .scenario-card.active {
+      border-color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+    }
+
+    .scenario-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent-rose);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .scenario-card h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .scenario-card p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .metric-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      backdrop-filter: blur(14px);
+    }
+
+    .metric-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .metric-val {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .metric-delta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .delta-pos { background: var(--green-soft); color: var(--green); }
+    .delta-neg { background: var(--red-soft); color: var(--red); }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sim-stage-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stage-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stage-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .stage-dot {
+      width: 24px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background 0.25s ease;
+    }
+
+    .stage-dot.done { background: var(--green); }
+    .stage-dot.current { background: var(--accent-indigo); }
+
+    .dialogue-bubble {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent-indigo);
+      padding: 16px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 12px 0 20px;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-solid);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent-indigo);
+      background: var(--bg-hover);
+      transform: translateX(4px);
+    }
+
+    .option-type {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-indigo);
+    }
+
+    .option-text {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .post-mortem {
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .pm-banner {
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent-indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .pm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    .pm-step {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.84rem;
+    }
+
+    /* Module 3: Flag Analyzer */
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .preset-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .preset-pill:hover, .preset-pill.active {
+      border-color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    .flag-result {
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-solid);
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .flag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .flag-green { background: var(--green-soft); color: var(--green); }
+    .flag-yellow { background: var(--amber-soft); color: var(--amber); }
+    .flag-red { background: var(--red-soft); color: var(--red); }
+
+    .analysis-block {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+    }
+
+    .analysis-block h4 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .analysis-block p {
+      font-size: 0.87rem;
+      color: var(--text-primary);
+    }
+
+    /* Module 4: Journal */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .rating-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .rate-btn {
+      flex: 1;
+      padding: 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .rate-btn.active {
+      background: var(--accent-indigo);
+      color: #fff;
+      border-color: var(--accent-indigo);
+    }
+
+    .journal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .journal-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .journal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .journal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .journal-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .source-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+      font-weight: 600;
+    }
+
+    .health-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .health-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .health-dot.filled {
+      background: var(--accent-indigo);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--text-primary);
+      color: var(--bg-surface-solid);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .grid-sidebar-layout, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .profile-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .mobile-header, .mobile-tabs {
+        display: flex;
+      }
+      .main-area {
+        padding: 20px 16px 40px;
+      }
+      .metrics-bar {
+        grid-template-columns: 1fr;
+      }
+      .module-title {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="brand-icon" style="width:34px;height:34px;border-radius:10px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </div>
+      <div>
+        <div style="font-size:0.95rem;font-weight:700;line-height:1.15;">AmorLogic</div>
+        <div style="font-size:0.68rem;color:var(--text-muted);">Relationship System Lab</div>
+      </div>
+    </div>
+    <div class="mobile-actions">
+      <button class="icon-btn" id="mobileThemeBtn" title="Ganti Tema" aria-label="Ganti Tema">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button class="icon-btn" id="mobileResetBtn" title="Reset All Data" aria-label="Reset All Data">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" id="mobileTabs">
+    <button class="mobile-tab active" data-tab="audit">1. Self-Audit</button>
+    <button class="mobile-tab" data-tab="simulator">2. Simulator</button>
+    <button class="mobile-tab" data-tab="scanner">3. Flag Scanner</button>
+    <button class="mobile-tab" data-tab="journal">4. Journal</button>
+  </nav>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <div class="brand-text">
+            <h1>AmorLogic</h1>
+            <span>Relationship System Lab</span>
+          </div>
+        </div>
+
+        <div class="nav-label">Modul Lab</div>
+        <nav class="nav-list" id="desktopNav">
+          <button class="nav-btn active" data-tab="audit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 22v-2"/><path d="m17 20.66-1-1.73"/><path d="M11 10.27 7 3.34"/><path d="m20.66 17-1.73-1"/><path d="m3.34 7 1.73 1"/><path d="M14 12h8"/><path d="M2 12h2"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m17 3.34-1 1.73"/><path d="m11 13.73-4 6.93"/></svg>
+            <span>Self-Audit & Boundary</span>
+            <span class="nav-badge">01</span>
+          </button>
+          <button class="nav-btn" data-tab="simulator">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+            <span>Scenario Simulator</span>
+            <span class="nav-badge">02</span>
+          </button>
+          <button class="nav-btn" data-tab="scanner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            <span>Flag Pattern Scanner</span>
+            <span class="nav-badge">03</span>
+          </button>
+          <button class="nav-btn" data-tab="journal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Observation Journal</span>
+            <span class="nav-badge" id="journalCountBadge">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="utility-btn" id="themeToggleBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="themeLabel">Mode Gelap</span>
+        </button>
+        <button class="utility-btn danger" id="resetAllBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset All Data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+
+      <!-- MODUL 1: SELF-AUDIT & BOUNDARY CONFIGURATOR -->
+      <section class="module-panel active" id="panel-audit">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Modul 01 • Baseline System</div>
+            <h2 class="module-title">Self-Audit & Boundary Configurator</h2>
+            <p class="module-subtitle">Kalibrasi parameter personal dan batas non-negosiasi untuk memetakan arsitektur dinamika hubungan yang paling kompatibel dengan sistem hidup Anda.</p>
+          </div>
+          <div class="save-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Tersimpan Otomatis
+          </div>
+        </div>
+
+        <div class="grid-sidebar-layout">
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <!-- Personal Parameters -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Personal Parameters</div>
+                  <div class="card-desc">Sesuaikan kapasitas energi, gaya komunikasi, dan toleransi friksi Anda.</div>
+                </div>
+              </div>
+
+              <div class="param-group">
+                <div class="slider-item">
+                  <div class="slider-top">
+                    <span class="slider-label">Kebutuhan Me-Time (Otonomi Ruang)</span>
+                    <span class="slider-value" id="val-meTime">55%</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="55" class="range-input" id="slider-meTime" />
+                  <div class="slider-scale"><span>0% (Sangat Terintegrasi)</span><span>100% (Otonomi Tinggi)</span></div>
+                </div>
+
+                <div class="slider-item">
+                  <div class="slider-top">
+                    <span class="slider-label">Prioritas Karier & Target Pribadi</span>
+                    <span class="slider-value" id="val-career">70%</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="70" class="range-input" id="slider-career" />
+                  <div class="slider-scale"><span>0% (Fokus Domestik/Relasi)</span><span>100% (Ambisi/Target Utama)</span></div>
+                </div>
+
+                <div class="slider-item">
+                  <div class="slider-top">
+                    <span class="slider-label">Gaya Komunikasi</span>
+                    <span class="slider-value" id="val-comm">35% (Direct/Logis)</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="35" class="range-input" id="slider-comm" />
+                  <div class="slider-scale"><span>0% Direct / Logis</span><span>100% Ekspresif / Emosional</span></div>
+                </div>
+
+                <div class="slider-item">
+                  <div class="slider-top">
+                    <span class="slider-label">Toleransi Konflik & Diskusi Friksi</span>
+                    <span class="slider-value" id="val-conflict">60%</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="60" class="range-input" id="slider-conflict" />
+                  <div class="slider-scale"><span>0% (Hindari Konfrontasi)</span><span>100% (Siap Bedah Masalah)</span></div>
+                </div>
+              </div>
+
+              <div class="toggle-list">
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <strong>Transparansi Jadwal & Energi Harian</strong>
+                    <span>Memberi kabar singkat saat kapasitas sosial sedang rendah.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-schedule" checked />
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <strong>Lingkaran Pertemanan Terpisah</strong>
+                    <span>Menjaga ruang sosial independen di luar pasangan.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-social" checked />
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+                <div class="toggle-row">
+                  <div class="toggle-info">
+                    <strong>Validasi Verbal Rutin</strong>
+                    <span>Membutuhkan afirmasi eksplisit secara berkala untuk rasa aman.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toggle-affirmation" />
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Non-Negotiables & Dealbreakers -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Non-Negotiables & Dealbreakers</div>
+                  <div class="card-desc">Standar minimum sistem yang tidak bisa dikompromikan.</div>
+                </div>
+              </div>
+              <div class="checklist" id="dealbreakerList"></div>
+              <form class="inline-form" id="addDealbreakerForm">
+                <input type="text" class="input-field" id="newDealbreakerInput" placeholder="Tambah batasan custom (mis. Tidak silent treatment)..." maxlength="70" />
+                <button type="submit" class="btn btn-primary">Tambah</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Output: System Profile Card -->
+          <div class="card profile-card" id="systemProfileCard">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 2: RELATIONSHIP SCENARIO SIMULATOR -->
+      <section class="module-panel" id="panel-simulator">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Modul 02 • Interactive Decision Tree</div>
+            <h2 class="module-title">Relationship Scenario Simulator</h2>
+            <p class="module-subtitle">Uji respons komunikasi Anda pada skenario nyata dan amati dampaknya terhadap keamanan emosional, kepercayaan, dan beban energi.</p>
+          </div>
+        </div>
+
+        <div class="scenario-grid" id="scenarioSelector"></div>
+
+        <!-- Real-time Metrics Bar -->
+        <div class="metrics-bar" id="simMetricsBar">
+          <div class="metric-box">
+            <div class="metric-top">
+              <span>Emotional Safety Score</span>
+              <span class="metric-val"><strong id="m-safety-val">70%</strong><span class="metric-delta" id="m-safety-delta"></span></span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="m-safety-bar" style="width:70%;background:var(--accent-indigo);"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-top">
+              <span>Trust Level</span>
+              <span class="metric-val"><strong id="m-trust-val">65%</strong><span class="metric-delta" id="m-trust-delta"></span></span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="m-trust-bar" style="width:65%;background:var(--green);"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-top">
+              <span>Energy Drain</span>
+              <span class="metric-val"><strong id="m-drain-val">20%</strong><span class="metric-delta" id="m-drain-delta"></span></span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="m-drain-bar" style="width:20%;background:var(--accent-rose);"></div></div>
+          </div>
+        </div>
+
+        <div class="sim-stage-box" id="simulatorStageBox"></div>
+      </section>
+
+      <!-- MODUL 3: RED FLAG VS GREEN FLAG ANALYZER -->
+      <section class="module-panel" id="panel-scanner">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Modul 03 • Pattern Scanner</div>
+            <h2 class="module-title">Red Flag vs. Green Flag Analyzer</h2>
+            <p class="module-subtitle">Evaluasi perilaku atau situasi spesifik secara objektif untuk membedakan dinamika sehat, area abu-abu, dan sinyal risiko sistemik.</p>
+          </div>
+        </div>
+
+        <div class="grid-sidebar-layout">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Behavior Log Input</div>
+                <div class="card-desc">Ketik situasi yang ingin dianalisis atau pilih salah satu preset studi kasus di bawah.</div>
+              </div>
+            </div>
+
+            <form id="scannerForm" style="display:flex;flex-direction:column;gap:12px;">
+              <textarea class="textarea-field" id="scannerInput" placeholder="Contoh: Dia selalu marah dan mendiamkan saya selama 2 hari setiap kali saya butuh waktu sendiri bersama teman..."></textarea>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  Analisis Pola
+                </button>
+                <button type="button" class="btn btn-secondary" id="clearScannerBtn">Bersihkan</button>
+              </div>
+            </form>
+
+            <div class="profile-section-title" style="margin-top:20px;">Preset Studi Kasus Perilaku (12 Kasus)</div>
+            <div class="preset-pills" id="presetPills"></div>
+          </div>
+
+          <div class="card" id="scannerOutputCard">
+            <div class="card-header">
+              <div class="card-title">Hasil Klasifikasi Sistem</div>
+            </div>
+            <div id="scannerResultArea">
+              <div class="empty-state">Pilih preset kasus atau masukkan deskripsi perilaku untuk melihat analisis psikologis, klasifikasi flag, dan tindakan yang disarankan.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 4: OBSERVATION & REFLECTION JOURNAL -->
+      <section class="module-panel" id="panel-journal">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker">Modul 04 • Case Study Database</div>
+            <h2 class="module-title">Observation & Reflection Journal</h2>
+            <p class="module-subtitle">Bangun basis data pembelajaran dari buku, film, atau observasi dinamika hubungan di sekitar Anda secara terstruktur.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="exportJsonBtn">Ekspor JSON</button>
+            <button class="btn btn-secondary" id="exportMdBtn">Ekspor Markdown</button>
+          </div>
+        </div>
+
+        <div class="grid-sidebar-layout">
+          <!-- Form Log New Case Study -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Log New Case Study</div>
+                <div class="card-desc">Catat pola dinamika dan kesimpulan logis yang Anda temukan.</div>
+              </div>
+            </div>
+
+            <form class="form-grid" id="journalForm">
+              <div>
+                <label class="field-label" for="j-title">Judul Kasus</label>
+                <input type="text" class="input-field" id="j-title" placeholder="Misal: Pola Push-Pull di Fase Awal" required />
+              </div>
+
+              <div>
+                <label class="field-label" for="j-source">Sumber Observasi</label>
+                <select class="select-field" id="j-source">
+                  <option value="Buku">Buku</option>
+                  <option value="Film / Serial">Film / Serial</option>
+                  <option value="Lingkungan">Lingkungan</option>
+                  <option value="Pengalaman Pribadi">Pengalaman Pribadi</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="field-label" for="j-tags">Pola yang Ditemukan (pisahkan dengan koma)</label>
+                <input type="text" class="input-field" id="j-tags" placeholder="komunikasi, batasan, attachment, konsistensi" />
+              </div>
+
+              <div>
+                <label class="field-label" for="j-conclusion">Kesimpulan Logis</label>
+                <textarea class="textarea-field" id="j-conclusion" placeholder="Apa akar masalah atau mekanisme sehat yang membuat dinamika ini berhasil/gagal?" required></textarea>
+              </div>
+
+              <div>
+                <label class="field-label">Rating Kesehatan Dinamika (1–5)</label>
+                <div class="rating-row" id="ratingRow">
+                  <button type="button" class="rate-btn" data-rate="1">1</button>
+                  <button type="button" class="rate-btn" data-rate="2">2</button>
+                  <button type="button" class="rate-btn active" data-rate="3">3</button>
+                  <button type="button" class="rate-btn" data-rate="4">4</button>
+                  <button type="button" class="rate-btn" data-rate="5">5</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Simpan ke Database</button>
+            </form>
+          </div>
+
+          <!-- List & Filter -->
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <div class="journal-toolbar" style="margin-bottom:10px;">
+                <input type="text" class="input-field" id="journalSearch" placeholder="Cari judul, sumber, atau kesimpulan..." style="flex:1;min-width:190px;" />
+              </div>
+              <div class="chip-wrap" id="journalTagFilters"></div>
+            </div>
+            <div class="journal-list" id="journalList"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-card">
+      <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:8px;">Reset Semua Data Lokal?</h3>
+      <p style="font-size:0.86rem;color:var(--text-secondary);">Tindakan ini akan mengembalikan seluruh parameter Self-Audit, progres Simulator, dan database Observation Journal ke kondisi awal.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancelResetBtn">Batal</button>
+        <button class="btn btn-rose" id="confirmResetBtn">Ya, Reset Semua</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'amorlogic_lab_state_v1';
+
+      const DEFAULT_DEALBREAKERS = [
+        { id: 'db1', label: 'Menghargai Batasan Pribadi', checked: true, custom: false },
+        { id: 'db2', label: 'Kejujuran Finansial', checked: true, custom: false },
+        { id: 'db3', label: 'Konsistensi Komunikasi', checked: true, custom: false },
+        { id: 'db4', label: 'Tidak Menggunakan Silent Treatment', checked: true, custom: false },
+        { id: 'db5', label: 'Kemandirian Emosional Dasar', checked: false, custom: false },
+        { id: 'db6', label: 'Keterbukaan Terhadap Diskusi Logis', checked: false, custom: false }
+      ];
+
+      const DEFAULT_JOURNAL = [
+        {
+          id: 'j-seed-1',
+          title: 'Asimetri Ekspektasi di Fase Awal',
+          source: 'Lingkungan',
+          tags: ['konsistensi', 'ekspektasi', 'komunikasi'],
+          conclusion: 'Intensitas komunikasi yang terlalu tinggi di 2 minggu pertama sering menciptakan ilusi kedekatan yang tidak sebanding dengan pengenalan karakter nyata.',
+          rating: 2,
+          createdAt: '2026-12-01'
+        },
+        {
+          id: 'j-seed-2',
+          title: 'Konflik Produktif dengan Aturan Time-Out',
+          source: 'Buku',
+          tags: ['konflik', 'regulasi', 'batasan'],
+          conclusion: 'Menyepakati jeda 20 menit saat emosi memuncak mencegah eskalasi defensif sekaligus menjaga kepastian bahwa diskusi tetap akan dilanjutkan.',
+          rating: 5,
+          createdAt: '2026-12-03'
+        }
+      ];
+
+      const DEFAULT_STATE = {
+        theme: 'light',
+        activeTab: 'audit',
+        audit: {
+          meTime: 55,
+          career: 70,
+          comm: 35,
+          conflict: 60,
+          toggles: {
+            schedule: true,
+            social: true,
+            affirmation: false
+          },
+          dealbreakers: DEFAULT_DEALBREAKERS
+        },
+        simulator: {
+          activeScenarioId: 'pdkt-lovebomb',
+          stepIndex: 0,
+          safety: 70,
+          trust: 65,
+          drain: 20,
+          lastDelta: null,
+          history: [],
+          completed: false
+        },
+        journal: DEFAULT_JOURNAL
+      };
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return clone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            ...clone(DEFAULT_STATE),
+            ...parsed,
+            audit: { ...clone(DEFAULT_STATE.audit), ...(parsed.audit || {}) },
+            simulator: { ...clone(DEFAULT_STATE.simulator), ...(parsed.simulator || {}) },
+            journal: Array.isArray(parsed.journal) ? parsed.journal : clone(DEFAULT_JOURNAL)
+          };
+        } catch {
+          return clone(DEFAULT_STATE);
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn('localStorage save failed', e);
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      // Theme
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const label = document.getElementById('themeLabel');
+        if (label) label.textContent = state.theme === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      }
+
+      // Navigation
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.module-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tabId}`));
+        document.querySelectorAll('.nav-btn, .mobile-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        saveState();
+      }
+
+      // ================= MODUL 1: SELF-AUDIT =================
+      function computeProfile() {
+        const { meTime, career, comm, conflict, toggles, dealbreakers } = state.audit;
+        const checkedCount = dealbreakers.filter(d => d.checked).length;
+
+        let archetype = 'Balanced Adaptive System';
+        let badge = 'Sistem Seimbang';
+        let summary = 'Anda menjaga keseimbangan antara kedekatan relasional dan ruang otonomi personal, dengan fleksibilitas komunikasi yang sehat.';
+
+        if (meTime >= 65 && career >= 65) {
+          archetype = 'Autonomous–Collaborative Architecture';
+          badge = 'Otonomi & Fokus Tinggi';
+          summary = 'Anda beroperasi optimal dengan pasangan yang mandiri secara emosional, memiliki target hidup jelas, dan menghargai ruang privat tanpa menuntut kedekatan konstan.';
+        } else if (comm >= 65 && meTime <= 45) {
+          archetype = 'High-Sync Expressive Partnership';
+          badge = 'Keterhubungan Ekspresif';
+          summary = 'Anda membutuhkan dinamika dengan frekuensi komunikasi hangat, keterbukaan afeksi yang jelas, dan kolaborasi keseharian yang rapat.';
+        } else if (comm <= 40 && conflict >= 60) {
+          archetype = 'Direct-Analytical Resolution System';
+          badge = 'Komunikasi Logis & Terstruktur';
+          summary = 'Anda cocok dengan pasangan yang mampu berdiskusi langsung pada inti masalah tanpa drama pasif-agresif dan memandang konflik sebagai bahan kalibrasi.';
+        } else if (conflict <= 35) {
+          archetype = 'Low-Friction Harmonious System';
+          badge = 'Sensitif Terhadap Eskalasi';
+          summary = 'Anda memerlukan pasangan yang tenang, tidak konfrontatif secara agresif, dan mampu menyampaikan kritik dengan nada yang aman secara emosional.';
+        }
+
+        const rhythm = meTime >= 65 ? 'Check-in terstruktur 1–2x/hari + quality time terencana' : 'Interaksi cair harian dengan ruang jeda fleksibel';
+        const commStyle = comm < 40 ? 'Direct & Solutif' : comm > 65 ? 'Ekspresif & Afirmatif' : 'Hibrid (Logis + Empatik)';
+        const frictionRisk = [];
+        if (meTime >= 70 && toggles.affirmation) frictionRisk.push('Kontradiksi antara butuh ruang jauh tapi tetap perlu afirmasi intens');
+        if (conflict <= 35) frictionRisk.push('Potensi menumpuk masalah demi menghindari diskusi tidak nyaman');
+        if (career >= 75 && !toggles.schedule) frictionRisk.push('Kesibukan tinggi tanpa transparansi jadwal rawan memicu salah paham');
+        if (frictionRisk.length === 0) frictionRisk.push('Risiko friksi rendah selama ekspektasi ritme dikomunikasikan sejak awal');
+
+        return { archetype, badge, summary, rhythm, commStyle, checkedCount, frictionRisk };
+      }
+
+      function renderAudit() {
+        const a = state.audit;
+        document.getElementById('slider-meTime').value = a.meTime;
+        document.getElementById('val-meTime').textContent = `${a.meTime}%`;
+
+        document.getElementById('slider-career').value = a.career;
+        document.getElementById('val-career').textContent = `${a.career}%`;
+
+        document.getElementById('slider-comm').value = a.comm;
+        const commTag = a.comm < 40 ? 'Direct/Logis' : a.comm > 60 ? 'Ekspresif/Emosional' : 'Seimbang';
+        document.getElementById('val-comm').textContent = `${a.comm}% (${commTag})`;
+
+        document.getElementById('slider-conflict').value = a.conflict;
+        document.getElementById('val-conflict').textContent = `${a.conflict}%`;
+
+        document.getElementById('toggle-schedule').checked = a.toggles.schedule;
+        document.getElementById('toggle-social').checked = a.toggles.social;
+        document.getElementById('toggle-affirmation').checked = a.toggles.affirmation;
+
+        // Dealbreakers
+        const list = document.getElementById('dealbreakerList');
+        list.innerHTML = '';
+        a.dealbreakers.forEach(item => {
+          const row = document.createElement('div');
+          row.className = `check-item ${item.checked ? 'checked' : ''}`;
+          row.innerHTML = `
+            <div class="check-left">
+              <span class="check-box">${item.checked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}</span>
+              <span>${escapeHtml(item.label)}</span>
+            </div>
+            ${item.custom ? `<button type="button" class="delete-mini" data-del="${item.id}" title="Hapus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>` : ''}
+          `;
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('[data-del]')) {
+              state.audit.dealbreakers = state.audit.dealbreakers.filter(d => d.id !== item.id);
+            } else {
+              item.checked = !item.checked;
+            }
+            saveState();
+            renderAudit();
+          });
+          list.appendChild(row);
+        });
+
+        // Profile Card
+        const prof = computeProfile();
+        const activeDbs = a.dealbreakers.filter(d => d.checked).slice(0, 5);
+        document.getElementById('systemProfileCard').innerHTML = `
+          <div class="archetype-badge">${prof.badge}</div>
+          <div style="font-size:0.74rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">System Profile Output</div>
+          <h3 class="archetype-title">${prof.archetype}</h3>
+          <p class="profile-summary">${prof.summary}</p>
+
+          <div class="spec-grid">
+            <div class="spec-box">
+              <span>Gaya Komunikasi</span>
+              <strong>${prof.commStyle}</strong>
+            </div>
+            <div class="spec-box">
+              <span>Standar Non-Negosiasi</span>
+              <strong>${prof.checkedCount} Parameter Aktif</strong>
+            </div>
+          </div>
+
+          <div class="profile-section-title">Ritme Interaksi Optimal</div>
+          <div style="font-size:0.84rem;color:var(--text-secondary);background:var(--bg-surface-solid);padding:10px 12px;border-radius:10px;border:1px solid var(--border-color);">
+            ${prof.rhythm}
+          </div>
+
+          <div class="profile-section-title">Titik Risiko Sistem</div>
+          <ul style="padding-left:18px;font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;">
+            ${prof.frictionRisk.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+
+          <div class="profile-section-title">Prioritas Batasan Aktif</div>
+          <div class="chip-wrap">
+            ${activeDbs.length ? activeDbs.map(d => `<span class="chip indigo">${escapeHtml(d.label)}</span>`).join('') : '<span class="chip">Belum ada batasan dipilih</span>'}
+          </div>
+        `;
+      }
+
+      // ================= MODUL 2: SCENARIO SIMULATOR =================
+      const SCENARIOS = [
+        {
+          id: 'pdkt-lovebomb',
+          tag: 'Fase Awal / PDKT',
+          title: 'Konsistensi vs. Love Bombing',
+          desc: 'Intensitas perhatian sangat tinggi di minggu pertama, lalu mulai tidak konsisten.',
+          initial: { safety: 70, trust: 60, drain: 20 },
+          stages: [
+            {
+              prompt: 'Baru 5 hari kenal, dia sudah mengirim pesan panjang setiap jam, menyebut Anda "belahan jiwa", dan mengajak merencanakan liburan 6 bulan ke depan.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Aku senang ngobrol sama kamu, tapi aku lebih nyaman kita kenalan bertahap dulu biar ekspektasinya realistis."',
+                  delta: { safety: 12, trust: 10, drain: -5 },
+                  note: 'Menetapkan pacing sehat sejak awal menguji apakah ketertarikannya tulus atau sekadar euforia sesaat.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Mengiyakan saja dengan emoji tertawa sambil diam-diam mulai membalas lebih lambat tanpa menjelaskan alasannya.',
+                  delta: { safety: -8, trust: -10, drain: 12 },
+                  note: 'Menghindari penetapan batas membuat pihak lain terus menaikkan intensitas sementara Anda memendam ketidaknyamanan.'
+                },
+                {
+                  label: 'Opsi Reaktif / Terbawa Arus',
+                  text: 'Ikut membalas dengan intensitas yang sama dan mulai membatalkan agenda pribadi demi selalu tersedia untuknya.',
+                  delta: { safety: -12, trust: -5, drain: 20 },
+                  note: 'Mengorbankan rutinitas pribadi di fase awal menciptakan ketergantungan cepat tanpa fondasi kepercayaan nyata.'
+                }
+              ]
+            },
+            {
+              prompt: 'Dua minggu kemudian, intensitasnya tiba-tiba turun drastis. Dia membalas singkat 12 jam sekali tanpa konteks, padahal sebelumnya sangat intens.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Aku perhatiin ritme komunikasi kita berubah cukup drastis minggu ini. Apakah lagi sibuk, atau memang ada yang perlu kita sesuaikan?"',
+                  delta: { safety: 10, trust: 12, drain: -5 },
+                  note: 'Mengamati pola secara objektif tanpa menuduh memberi ruang klarifikasi yang jelas.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Berpura-pura tidak peduli dan ikut bersikap dingin agar terlihat tidak butuh perhatian.',
+                  delta: { safety: -10, trust: -12, drain: 15 },
+                  note: 'Permainan tarik-ulur pasif menurunkan transparansi dan mempercepat kelelahan mental.'
+                },
+                {
+                  label: 'Opsi Reaktif / Cemas',
+                  text: 'Mengirim 6 pesan beruntun menanyakan apakah dia marah atau sudah bosan.',
+                  delta: { safety: -15, trust: -8, drain: 22 },
+                  note: 'Reaksi panik menyerahkan kendali emosi sepenuhnya pada respons pihak lain.'
+                }
+              ]
+            },
+            {
+              prompt: 'Dia menjawab: "Aku cuma lagi banyak kerjaan, kamu terlalu mikirin hal kecil." Padahal di media sosial dia aktif mengunggah aktivitas santai.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Aku menghargai kesibukanmu, tapi bagiku konsistensi dan kejujuran kecil itu penting. Kalau ritmenya memang tidak cocok, lebih baik kita jujur dari sekarang."',
+                  delta: { safety: 15, trust: 8, drain: -8 },
+                  note: 'Anda memvalidasi data nyata (ketidaksinkronan kata dan tindakan) dan menjaga standar sistem pribadi.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Meminta maaf karena merasa sudah merepotkan dan berjanji tidak akan membahasnya lagi.',
+                  delta: { safety: -18, trust: -15, drain: 18 },
+                  note: 'Meminta maaf atas kebutuhan dasar akan kejelasan memicu pola gaslighting ringan di masa depan.'
+                },
+                {
+                  label: 'Opsi Reaktif / Konfrontatif',
+                  text: 'Mengirim tangkapan layar aktivitas media sosialnya dengan nada sarkastik.',
+                  delta: { safety: -14, trust: -16, drain: 20 },
+                  note: 'Konfrontasi sarkastik memicu sikap defensif dan mengaburkan inti masalah ketidakkonsistenan.'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'career-priority',
+          tag: 'Prioritas Waktu & Karier',
+          title: 'Konflik Ambisi & Waktu Bersama',
+          desc: 'Anda mendapat proyek penting bertepatan dengan ekspektasi waktu luang pasangan.',
+          initial: { safety: 75, trust: 75, drain: 25 },
+          stages: [
+            {
+              prompt: 'Anda baru saja ditawari proyek strategis selama 1 bulan ke depan yang membuat jam kerja malam dan akhir pekan Anda berkurang drastis untuk pasangan.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: 'Mengajak duduk 15 menit untuk memaparkan jadwal 4 minggu ke depan dan langsung mengunci slot quality time yang pasti.',
+                  delta: { safety: 12, trust: 14, drain: -5 },
+                  note: 'Transparansi jadwal mengubah ketidakpastian menjadi sistem yang bisa diprediksi pasangan.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Langsung mengambil proyek dan baru memberi tahu pasangan saat sudah mulai membatalkan rencana kencan.',
+                  delta: { safety: -14, trust: -18, drain: 15 },
+                  note: 'Kejutan mendadak membuat pasangan merasa tidak dilibatkan sebagai mitra.'
+                },
+                {
+                  label: 'Opsi Reaktif / Over-Compensating',
+                  text: 'Menjanjikan bahwa waktu bersama tidak akan berubah sama sekali meski Anda tahu beban kerja naik dua kali lipat.',
+                  delta: { safety: -8, trust: -12, drain: 25 },
+                  note: 'Janji yang tidak realistis hampir pasti berakhir pada kekecewaan dan burnout.'
+                }
+              ]
+            },
+            {
+              prompt: 'Di minggu kedua, pasangan mengeluh: "Rasanya aku cuma jadi prioritas sisa setelah pekerjaanmu selesai."',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Aku dengar kamu merasa tersisihkan minggu ini. Proyek ini selesai tanggal 28, dan malam ini aku fokus penuh buat kita tanpa gadget."',
+                  delta: { safety: 14, trust: 12, drain: -6 },
+                  note: 'Memvalidasi perasaan pasangan sambil memberi batas waktu yang terukur meredakan kecemasan.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: '"Ini kan cuma sebulan, harusnya kamu ngerti aku kerja juga buat masa depan."',
+                  delta: { safety: -12, trust: -10, drain: 12 },
+                  note: 'Logika defensif tanpa empati membuat pasangan merasa perasaannya tidak valid.'
+                },
+                {
+                  label: 'Opsi Reaktif / Cemas',
+                  text: 'Panik dan langsung membatalkan rapat penting besok pagi agar pasangan tidak marah.',
+                  delta: { safety: -6, trust: -4, drain: 22 },
+                  note: 'Mengorbankan komitmen profesional secara impulsif menimbulkan stres baru di area lain.'
+                }
+              ]
+            },
+            {
+              prompt: 'Pasangan mengusulkan aturan baru: minimal 2 malam per minggu bebas dari pembahasan kerja dan notifikasi.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Sepakat. Kita kunci Selasa dan Sabtu malam sebagai waktu bebas kerja, dengan catatan jika ada darurat kantor aku info lebih dulu."',
+                  delta: { safety: 12, trust: 14, drain: -8 },
+                  note: 'Kesepakatan spesifik dengan protokol pengecualian yang jelas sangat berkelanjutan.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: '"Lihat nanti ya, kerjaanku susah ditebak jadwalnya."',
+                  delta: { safety: -10, trust: -12, drain: 10 },
+                  note: 'Ketidakjelasan komitmen menjaga friksi tetap menggantung.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: '"Kenapa harus kaku banget pakai aturan segala? Harusnya spontan aja."',
+                  delta: { safety: -10, trust: -8, drain: 14 },
+                  note: 'Menolak struktur saat kapasitas waktu terbatas hanya memperpanjang miskomunikasi.'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'chat-miscomm',
+          tag: 'Komunikasi Digital',
+          title: 'Miskomunikasi via Chat saat Sibuk',
+          desc: 'Pesan teks singkat terbaca dingin dan memicu asumsi negatif di tengah hari kerja.',
+          initial: { safety: 72, trust: 70, drain: 20 },
+          stages: [
+            {
+              prompt: 'Anda mengirim pesan tentang rencana akhir pekan. Pasangan hanya membalas: "Terserah kamu aja." di sela jam sibuk.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Oke, kelihatannya lagi sibuk ya. Nanti jam 7 malam pas senggang kita bahas 5 menit biar sama-sama enak."',
+                  delta: { safety: 10, trust: 10, drain: -6 },
+                  note: 'Menunda diskusi ke kanal suara/waktu tenang mencegah bias interpretasi teks.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Langsung membatalkan rencana akhir pekan secara sepihak tanpa konfirmasi lagi.',
+                  delta: { safety: -12, trust: -12, drain: 12 },
+                  note: 'Mengambil keputusan sepihak berdasarkan asumsi memperbesar jarak emosional.'
+                },
+                {
+                  label: 'Opsi Reaktif / Cemas',
+                  text: 'Membalas: "Kenapa sih jawabnya ketus gitu? Kalau nggak mau jalan bilang aja."',
+                  delta: { safety: -15, trust: -10, drain: 20 },
+                  note: 'Memproyeksikan nada emosional ke teks pendek memicu konflik yang sebenarnya belum tentu ada.'
+                }
+              ]
+            },
+            {
+              prompt: 'Sorenya, pasangan baru sadar pesannya terbaca ketus karena sedang terburu-buru masuk rapat, namun dia merasa Anda langsung menuduh/menjauh.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Thanks udah jelasin konteksnya. Lain kali kalau lagi buru-buru cukup kirim kode singkat kayak \'lagi rapat, bahas nanti\' biar aku nggak salah tangkap."',
+                  delta: { safety: 14, trust: 14, drain: -8 },
+                  note: 'Menciptakan protokol komunikasi mikro (micro-protocol) mencegah masalah serupa terulang.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: '"Ya udah nggak usah dibahas lagi, udah lewat juga."',
+                  delta: { safety: -6, trust: -5, drain: 8 },
+                  note: 'Masalah selesai di permukaan, tapi tanpa perbaikan sistem untuk kejadian berikutnya.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: '"Tetap aja kamu harusnya mikir perasaan orang yang baca sebelum pencet kirim."',
+                  delta: { safety: -12, trust: -10, drain: 16 },
+                  note: 'Memperpanjang perdebatan soal niat saat konteks sudah dijelaskan hanya menguras energi.'
+                }
+              ]
+            },
+            {
+              prompt: 'Pasangan setuju dengan protokol baru dan menanyakan apakah ada hal lain yang sering membuat Anda tidak nyaman di chat.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: 'Menyampaikan dengan tenang bahwa diskusi sensitif sebaiknya tidak pernah dilakukan lewat teks, melainkan telepon atau tatap muka.',
+                  delta: { safety: 12, trust: 12, drain: -6 },
+                  note: 'Memisahkan kanal komunikasi berdasarkan tingkat sensitivitas adalah praktik higiene relasi yang efektif.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: '"Nggak ada kok, semuanya aman." (padahal ada beberapa hal yang mengganjal).',
+                  delta: { safety: -8, trust: -8, drain: 10 },
+                  note: 'Melewatkan undangan diskusi terbuka membuat isu kecil menumpuk.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: 'Langsung mengeluarkan daftar 7 kesalahan chat pasangan selama 3 bulan terakhir.',
+                  delta: { safety: -16, trust: -12, drain: 22 },
+                  note: 'Kitchen-sinking (menumpuk semua keluhan lama sekaligus) membuat pasangan kewalahan dan defensif.'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'commitment-future',
+          tag: 'Ekspektasi Masa Depan',
+          title: 'Kalibrasi Komitmen & Arah Relasi',
+          desc: 'Setelah 8 bulan bersama, mulai muncul perbedaan pandangan soal target 2 tahun ke depan.',
+          initial: { safety: 68, trust: 72, drain: 25 },
+          stages: [
+            {
+              prompt: 'Anda ingin kejelasan arah hubungan dalam 1–2 tahun ke depan, sementara pasangan tampak selalu mengalihkan topik jika membahas masa depan.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Kita sudah 8 bulan bareng. Aku ingin kita luangkan waktu akhir pekan ini untuk menyamakan visi 1–2 tahun ke depan, tanpa tekanan, cuma butuh kejelasan."',
+                  delta: { safety: 12, trust: 14, drain: -4 },
+                  note: 'Menjadwalkan pembicaraan visi dengan nada netral mengurangi resistensi.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Menunggu beberapa bulan lagi berharap pasangan akan berinisiatif membahasnya duluan.',
+                  delta: { safety: -10, trust: -12, drain: 16 },
+                  note: 'Menunda kejelasan visi hanya memperbesar biaya emosional jika ternyata tujuannya berbeda.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: 'Memberi ultimatum mendadak lewat pesan teks: "Kalau kamu nggak serius, kita putus aja sekarang."',
+                  delta: { safety: -18, trust: -16, drain: 24 },
+                  note: 'Ultimatum impulsif memaksa kepatuhan berbasis ketakutan, bukan keselarasan visi.'
+                }
+              ]
+            },
+            {
+              prompt: 'Dalam diskusi, pasangan jujur bahwa dia masih fokus merapikan kondisi finansial dan belum siap berkomitmen penuh dalam 2 tahun dekat.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: '"Aku menghargai kejujuranmu. Mari kita cek apakah timeline kita masih bisa bertemu di tengah, atau memang ada perbedaan target yang fundamental."',
+                  delta: { safety: 14, trust: 16, drain: -6 },
+                  note: 'Kejujuran pasangan adalah data berharga untuk mengambil keputusan rasional bersama.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: 'Mengangguk setuju meski sebenarnya target pribadi Anda sangat berbeda dan mulai merasa cemas.',
+                  delta: { safety: -14, trust: -10, drain: 20 },
+                  note: 'Mengorbankan non-negotiables demi mempertahankan status quo memicu resentmen jangka panjang.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: '"Berarti selama 8 bulan ini kamu cuma main-main dan buang-buang waktuku?"',
+                  delta: { safety: -16, trust: -14, drain: 22 },
+                  note: 'Menyerang kejujuran pasangan membuat komunikasi terbuka di masa depan menjadi tidak aman.'
+                }
+              ]
+            },
+            {
+              prompt: 'Kalian membahas opsi evaluasi berkala (misal check-in setiap 6 bulan) atau penyesuaian batasan komitmen.',
+              options: [
+                {
+                  label: 'Opsi Asertif',
+                  text: 'Menetapkan milestone konkret yang sama-sama dipantau, atau berpisah secara baik-baik jika garis waktunya memang tidak kompatibel.',
+                  delta: { safety: 15, trust: 15, drain: -10 },
+                  note: 'Keputusan berbasis kompatibilitas sistem menghormati waktu dan kesehatan mental kedua pihak.'
+                },
+                {
+                  label: 'Opsi Menghindar',
+                  text: '"Ya udah jalani aja dulu sambil lihat nanti gimana."',
+                  delta: { safety: -8, trust: -10, drain: 14 },
+                  note: 'Tanpa parameter evaluasi, hubungan berjalan dalam ambiguitas.'
+                },
+                {
+                  label: 'Opsi Reaktif',
+                  text: 'Memaksa pasangan menandatangani atau berjanji tanggal pasti saat itu juga meski dia belum siap.',
+                  delta: { safety: -14, trust: -15, drain: 20 },
+                  note: 'Memaksakan komitmen yang belum siap hanya menunda krisis ke tahap yang lebih berat.'
+                }
+              ]
+            }
+          ]
+        }
+      ];
+
+      function clamp(n, min = 0, max = 100) {
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function selectScenario(id) {
+        const sc = SCENARIOS.find(s => s.id === id) || SCENARIOS[0];
+        state.simulator = {
+          activeScenarioId: sc.id,
+          stepIndex: 0,
+          safety: sc.initial.safety,
+          trust: sc.initial.trust,
+          drain: sc.initial.drain,
+          lastDelta: null,
+          history: [],
+          completed: false
+        };
+        saveState();
+        renderSimulator();
+      }
+
+      function chooseSimOption(optIndex) {
+        const sc = SCENARIOS.find(s => s.id === state.simulator.activeScenarioId) || SCENARIOS[0];
+        const stage = sc.stages[state.simulator.stepIndex];
+        const opt = stage.options[optIndex];
+        if (!opt) return;
+
+        state.simulator.safety = clamp(state.simulator.safety + opt.delta.safety);
+        state.simulator.trust = clamp(state.simulator.trust + opt.delta.trust);
+        state.simulator.drain = clamp(state.simulator.drain + opt.delta.drain);
+        state.simulator.lastDelta = opt.delta;
+        state.simulator.history.push({
+          stagePrompt: stage.prompt,
+          choiceLabel: opt.label,
+          choiceText: opt.text,
+          note: opt.note
+        });
+
+        if (state.simulator.stepIndex + 1 >= sc.stages.length) {
+          state.simulator.completed = true;
+        } else {
+          state.simulator.stepIndex += 1;
+        }
+        saveState();
+        renderSimulator();
+      }
+
+      function renderDeltaBadge(val, inverse = false) {
+        if (val === null || val === undefined || val === 0) return '';
+        const isGood = inverse ? val < 0 : val > 0;
+        const sign = val > 0 ? `+${val}` : `${val}`;
+        return `<span class="metric-delta ${isGood ? 'delta-pos' : 'delta-neg'}">${sign}%</span>`;
+      }
+
+      function renderSimulator() {
+        const sim = state.simulator;
+        const sc = SCENARIOS.find(s => s.id === sim.activeScenarioId) || SCENARIOS[0];
+
+        // Selector
+        const sel = document.getElementById('scenarioSelector');
+        sel.innerHTML = '';
+        SCENARIOS.forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = `scenario-card ${item.id === sc.id ? 'active' : ''}`;
+          btn.innerHTML = `
+            <span class="scenario-tag">${item.tag}</span>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+          `;
+          btn.addEventListener('click', () => selectScenario(item.id));
+          sel.appendChild(btn);
+        });
+
+        // Metrics Bar
+        document.getElementById('m-safety-val').textContent = `${sim.safety}%`;
+        document.getElementById('m-safety-bar').style.width = `${sim.safety}%`;
+        document.getElementById('m-safety-delta').innerHTML = sim.lastDelta ? renderDeltaBadge(sim.lastDelta.safety) : '';
+
+        document.getElementById('m-trust-val').textContent = `${sim.trust}%`;
+        document.getElementById('m-trust-bar').style.width = `${sim.trust}%`;
+        document.getElementById('m-trust-delta').innerHTML = sim.lastDelta ? renderDeltaBadge(sim.lastDelta.trust) : '';
+
+        document.getElementById('m-drain-val').textContent = `${sim.drain}%`;
+        document.getElementById('m-drain-bar').style.width = `${sim.drain}%`;
+        document.getElementById('m-drain-delta').innerHTML = sim.lastDelta ? renderDeltaBadge(sim.lastDelta.drain, true) : '';
+
+        // Stage Box
+        const box = document.getElementById('simulatorStageBox');
+        if (!sim.completed) {
+          const stage = sc.stages[sim.stepIndex];
+          const dots = sc.stages.map((_, i) => `<span class="stage-dot ${i < sim.stepIndex ? 'done' : i === sim.stepIndex ? 'current' : ''}"></span>`).join('');
+          box.innerHTML = `
+            <div class="stage-progress">
+              <span>${sc.title} • Tahap ${sim.stepIndex + 1} dari ${sc.stages.length}</span>
+              <div class="stage-dots">${dots}</div>
+            </div>
+            <div class="dialogue-bubble">${stage.prompt}</div>
+            <div class="options-stack" id="simOptionsStack"></div>
+          `;
+          const stack = document.getElementById('simOptionsStack');
+          stage.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `<span class="option-type">${opt.label}</span><span class="option-text">${opt.text}</span>`;
+            btn.addEventListener('click', () => chooseSimOption(idx));
+            stack.appendChild(btn);
+          });
+        } else {
+          // Post-Mortem Analysis
+          const assertiveCount = sim.history.filter(h => h.choiceLabel.includes('Asertif')).length;
+          let verdictTitle = 'Dinamika Cukup Stabil, Perlu Kalibrasi Batasan';
+          let verdictText = 'Anda memiliki beberapa respons konstruktif, namun masih ada momen penghindaran atau reaksi impulsif yang meningkatkan beban energi.';
+          if (assertiveCount === sc.stages.length) {
+            verdictTitle = 'Pola Komunikasi Optimal & Asertif';
+            verdictText = 'Seluruh keputusan Anda menjaga kejelasan batasan, meminimalkan asumsi, dan melindungi keamanan emosional tanpa mengorbankan integritas diri.';
+          } else if (assertiveCount === 0) {
+            verdictTitle = 'Risiko Friksi & Kelelahan Emosional Tinggi';
+            verdictText = 'Dominasi respons menghindar atau reaktif membuat akar masalah tidak terselesaikan dan menguras energi mental secara signifikan.';
+          }
+
+          box.innerHTML = `
+            <div class="post-mortem">
+              <div class="stage-progress">
+                <span>Post-Mortem Analysis • ${sc.title}</span>
+                <span class="save-pill">Simulasi Selesai</span>
+              </div>
+              <div class="pm-banner">
+                <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:4px;">${verdictTitle}</h3>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">${verdictText}</p>
+              </div>
+              <div class="profile-section-title">Rekam Jejak Keputusan & Dampak Logis</div>
+              <div class="pm-list">
+                ${sim.history.map((h, i) => `
+                  <div class="pm-step">
+                    <div style="font-size:0.74rem;font-weight:700;color:var(--accent-indigo);margin-bottom:4px;">Tahap ${i + 1} — ${h.choiceLabel}</div>
+                    <div style="font-weight:500;margin-bottom:6px;">"${h.choiceText}"</div>
+                    <div style="color:var(--text-secondary);font-size:0.82rem;"><strong>Dampak:</strong> ${h.note}</div>
+                  </div>
+                `).join('')}
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="retryScenarioBtn">Ulangi Skenario Ini</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('retryScenarioBtn').addEventListener('click', () => selectScenario(sc.id));
+        }
+      }
+
+      // ================= MODUL 3: FLAG SCANNER =================
+      const PRESET_FLAGS = [
+        {
+          id: 'p1',
+          short: 'Mendengar keluhan tanpa defensif',
+          text: 'Saat saya menyampaikan rasa kecewa, dia mendengarkan sampai selesai tanpa memotong atau langsung membela diri.',
+          flag: 'green',
+          label: 'Green Flag • Sehat',
+          reason: 'Kapasitas regulasi emosi yang matang memungkinkan seseorang memisahkan kritik terhadap perilaku dari serangan terhadap ego pribadi.',
+          action: 'Apresiasi pola komunikasi ini dan pastikan Anda juga memberikan ruang dengar yang sama saat dia menyampaikan masukan.'
+        },
+        {
+          id: 'p2',
+          short: 'Silent treatment 2 hari saat konflik',
+          text: 'Setiap ada perbedaan pendapat, dia menghilang dan mendiamkan saya 2 hari penuh tanpa memberi kabar kapan siap bicara.',
+          flag: 'red',
+          label: 'Red Flag • Berisiko',
+          reason: 'Silent treatment berbeda dengan jeda terstruktur (time-out); ia menciptakan ketidakpastian hukuman psikologis dan menghambat resolusi.',
+          action: 'Tetapkan batas jelas: bedakan antara butuh waktu tenang (dengan estimasi waktu kembali) dan penghindaran total.'
+        },
+        {
+          id: 'p3',
+          short: 'Sibuk mendadak tanpa konteks',
+          text: 'Dia sering membatalkan janji 1 jam sebelumnya karena alasan mendadak, namun tetap terlihat santai di media sosial.',
+          flag: 'yellow',
+          label: 'Yellow Flag • Perlu Klarifikasi',
+          reason: 'Ketidaksinkronan antara alasan dan realitas yang terlihat bisa menandakan manajemen waktu buruk atau prioritas yang tidak jujur.',
+          action: 'Lakukan observasi pola dalam 2–3 minggu dan komunikasikan bahwa pembatalan mendadak berdampak pada waktu Anda.'
+        },
+        {
+          id: 'p4',
+          short: 'Menghormati waktu sendiri (Me-Time)',
+          text: 'Dia mendukung saya mengambil waktu sendiri di akhir pekan untuk hobi atau istirahat tanpa membuat saya merasa bersalah.',
+          flag: 'green',
+          label: 'Green Flag • Sehat',
+          reason: 'Menghargai otonomi individu mencegah ketergantungan berlebih (enmeshment) dan menjaga energi relasi tetap segar.',
+          action: 'Jaga kepercayaan ini dengan tetap menginformasikan agenda secara singkat agar ritme tetap terprediksi.'
+        },
+        {
+          id: 'p5',
+          short: 'Meminta akses penuh ke ponsel & akun',
+          text: 'Dia menuntut password semua media sosial dan lokasi real-time dengan alasan "kalau tidak ada yang disembunyikan, kenapa takut?"',
+          flag: 'red',
+          label: 'Red Flag • Berisiko',
+          reason: 'Mengaburkan privasi dengan ketidakjujuran adalah bentuk kontrol berbasis kecemasan yang mengikis otonomi personal.',
+          action: 'Tegaskan bahwa kepercayaan dibangun lewat konsistensi perilaku, bukan pengawasan digital 24 jam.'
+        },
+        {
+          id: 'p6',
+          short: 'Menunda bicara soal status setelah 6 bulan',
+          text: 'Sudah berjalan 6 bulan sangat dekat, tapi setiap ditanya arah hubungan dia selalu menjawab "jalani aja dulu".',
+          flag: 'yellow',
+          label: 'Yellow Flag • Perlu Observasi',
+          reason: 'Ambiguitas berkepanjangan berisiko menciptakan investasi emosional asimetris jika ekspektasi kedua pihak berbeda.',
+          action: 'Ajukan diskusi kalibrasi dengan tenggat waktu yang sehat untuk memastikan keselarasan tujuan.'
+        },
+        {
+          id: 'p7',
+          short: 'Mengakui salah & memperbaiki tindakan',
+          text: 'Ketika melanggar kesepakatan kecil, dia mengakui kesalahannya secara spesifik dan mengubah perilakunya di kesempatan berikutnya.',
+          flag: 'green',
+          label: 'Green Flag • Sehat',
+          reason: 'Akuntabilitas sejati terlihat dari perubahan perilaku nyata, bukan sekadar permintaan maaf verbal yang berulang.',
+          action: 'Catat ini sebagai indikator integritas tinggi dan bangun sistem umpan balik dua arah yang ringan.'
+        },
+        {
+          id: 'p8',
+          short: 'Meremehkan pencapaian & target karier',
+          text: 'Dia sering melontarkan candaan yang mengecilkan target karier atau ambisi belajar Anda di depan teman-temannya.',
+          flag: 'red',
+          label: 'Red Flag • Berisiko',
+          reason: 'Sarkasme yang merendahkan di ruang publik menandakan kompetisi tidak sehat atau ketidakamanan terhadap pertumbuhan pasangan.',
+          action: 'Tegur secara langsung dan tegas secara privat. Jika pola berulang, evaluasi ulang kelayakan relasi.'
+        },
+        {
+          id: 'p9',
+          short: 'Terbuka soal kondisi finansial dasar',
+          text: 'Dia bersedia berdiskusi secara objektif tentang gaya hidup, batasan pengeluaran kencan, dan kebiasaan menabung.',
+          flag: 'green',
+          label: 'Green Flag • Sehat',
+          reason: 'Literasi dan keterbukaan finansial mencegah salah satu sumber konflik terbesar dalam hubungan jangka panjang.',
+          action: 'Lanjutkan transparansi finansial yang proporsional dengan tahap hubungan saat ini.'
+        },
+        {
+          id: 'p10',
+          short: 'Sering membandingkan dengan mantan',
+          text: 'Dalam beberapa diskusi, dia masih sering membandingkan cara Anda bersikap dengan mantan pasangannya.',
+          flag: 'yellow',
+          label: 'Yellow Flag • Perlu Klarifikasi',
+          reason: 'Perbandingan berulang menunjukkan proses penutupan emosional (closure) dari relasi sebelumnya mungkin belum tuntas.',
+          action: 'Sampaikan bahwa Anda ingin dinilai sebagai individu utuh, bukan pengganti atau pembanding masa lalu.'
+        },
+        {
+          id: 'p11',
+          short: 'Love bombing di awal lalu menjauh',
+          text: 'Memberi janji masa depan besar di minggu pertama, lalu menjadi dingin begitu Anda mulai menunjukkan ketertarikan balik.',
+          flag: 'red',
+          label: 'Red Flag • Berisiko',
+          reason: 'Siklus idealisasi cepat lalu penarikan diri menciptakan ketergantungan dopamin (intermittent reinforcement) yang melelahkan.',
+          action: 'Tarik diri dari pola pengejaran dan nilai konsistensi tindakan jangka menengah sebelum berinvestasi lebih jauh.'
+        },
+        {
+          id: 'p12',
+          short: 'Menjaga kerahasiaan masalah internal',
+          text: 'Saat bertengkar, dia tidak mengumbar masalah pribadi kalian ke media sosial atau grup pertemanan.',
+          flag: 'green',
+          label: 'Green Flag • Sehat',
+          reason: 'Menjaga batas privat konflik melindungi rasa aman dan martabat kedua pihak dalam jangka panjang.',
+          action: 'Pertahankan kesepakatan bahwa masalah internal diselesaikan di ruang privat atau dengan pihak profesional bila perlu.'
+        }
+      ];
+
+      function analyzeCustomText(text) {
+        const lower = text.toLowerCase();
+        const redKeywords = ['silent treatment', 'mendiamkan', 'kasar', 'bentak', 'ancaman', 'password', 'lacak', 'mengontrol', 'cemburu buta', 'bohong', 'selingkuh', 'gaslight', 'merendahkan', 'love bomb', 'paksa', 'manipulasi', 'marah-marah'];
+        const greenKeywords = ['mendengarkan', 'jujur', 'konsisten', 'menghargai', 'batasan', 'terbuka', 'minta maaf', 'memperbaiki', 'aman', 'diskusi', 'kompromi', 'support', 'mendukung', 'transparan'];
+        const yellowKeywords = ['batal', 'terserah', 'sibuk', 'ragu', 'banding', 'mantan', 'bingung', 'belum siap', 'jalani aja', 'jarang', 'dingin'];
+
+        const redHits = redKeywords.filter(k => lower.includes(k)).length;
+        const greenHits = greenKeywords.filter(k => lower.includes(k)).length;
+        const yellowHits = yellowKeywords.filter(k => lower.includes(k)).length;
+
+        if (redHits > greenHits && redHits >= 1) {
+          return {
+            flag: 'red',
+            label: 'Red Flag • Berisiko',
+            reason: 'Deskripsi mengandung indikator pelanggaran batasan personal, kontrol berlebih, atau pola komunikasi destruktif yang berisiko menurunkan keamanan emosional.',
+            action: 'Dokumentasikan frekuensi kejadiannya, pasang batasan tegas secara verbal, dan evaluasi apakah perilaku tersebut berubah setelah dikomunikasikan.'
+          };
+        }
+        if (greenHits > redHits && greenHits >= 1) {
+          return {
+            flag: 'green',
+            label: 'Green Flag • Sehat',
+            reason: 'Pola yang Anda catat menunjukkan adanya regulasi emosi, keterbukaan komunikasi, atau penghormatan terhadap otonomi dalam sistem hubungan.',
+            action: 'Pertahankan dinamika positif ini dan berikan umpan balik apresiatif agar kebiasaan sehat tersebut terus terkalibrasi.'
+          };
+        }
+        if (yellowHits >= 1 || text.length > 0) {
+          return {
+            flag: 'yellow',
+            label: 'Yellow Flag • Perlu Observasi / Klarifikasi',
+            reason: 'Perilaku ini belum tentu destruktif secara mutlak, namun mengandung ambiguitas atau ketidaksinkronan konteks yang perlu diuji melalui dialog langsung.',
+            action: 'Ajukan pertanyaan klarifikasi berbasis fakta tanpa menuduh, lalu amati konsistensi responsnya dalam 2–3 minggu ke depan.'
+          };
+        }
+        return null;
+      }
+
+      function renderFlagResult(result, sourceText) {
+        const area = document.getElementById('scannerResultArea');
+        if (!result) return;
+        const cls = result.flag === 'green' ? 'flag-green' : result.flag === 'red' ? 'flag-red' : 'flag-yellow';
+        area.innerHTML = `
+          <div class="flag-result">
+            <div class="flag-badge ${cls}">${result.label}</div>
+            <div style="font-size:0.84rem;color:var(--text-secondary);font-style:italic;margin-bottom:10px;">"${escapeHtml(sourceText)}"</div>
+            <div class="analysis-block">
+              <h4>Alasan Psikologis & Logis</h4>
+              <p>${result.reason}</p>
+            </div>
+            <div class="analysis-block">
+              <h4>Recommended Action</h4>
+              <p>${result.action}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function initScanner() {
+        const container = document.getElementById('presetPills');
+        container.innerHTML = '';
+        PRESET_FLAGS.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-pill';
+          btn.textContent = p.short;
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.preset-pill').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('scannerInput').value = p.text;
+            renderFlagResult(p, p.text);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      // ================= MODUL 4: JOURNAL =================
+      let selectedRating = 3;
+      let activeTagFilter = 'Semua';
+
+      function renderJournal() {
+        document.getElementById('journalCountBadge').textContent = state.journal.length;
+        const search = (document.getElementById('journalSearch').value || '').toLowerCase().trim();
+
+        // Collect all tags
+        const tagSet = new Set(['Semua']);
+        state.journal.forEach(item => (item.tags || []).forEach(t => tagSet.add(t)));
+        if (!tagSet.has(activeTagFilter)) activeTagFilter = 'Semua';
+
+        const filterWrap = document.getElementById('journalTagFilters');
+        filterWrap.innerHTML = '';
+        tagSet.forEach(tag => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `preset-pill ${activeTagFilter === tag ? 'active' : ''}`;
+          btn.textContent = tag === 'Semua' ? 'Semua Tag' : `#${tag}`;
+          btn.addEventListener('click', () => {
+            activeTagFilter = tag;
+            renderJournal();
+          });
+          filterWrap.appendChild(btn);
+        });
+
+        const filtered = state.journal.filter(item => {
+          const matchesTag = activeTagFilter === 'Semua' || (item.tags || []).includes(activeTagFilter);
+          const matchesSearch = !search ||
+            item.title.toLowerCase().includes(search) ||
+            item.source.toLowerCase().includes(search) ||
+            item.conclusion.toLowerCase().includes(search) ||
+            (item.tags || []).some(t => t.toLowerCase().includes(search));
+          return matchesTag && matchesSearch;
+        });
+
+        const list = document.getElementById('journalList');
+        if (!filtered.length) {
+          list.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Belum ada catatan yang cocok dengan filter saat ini.</div>`;
+          return;
+        }
+
+        list.innerHTML = '';
+        filtered.forEach(item => {
+          const card = document.createElement('article');
+          card.className = 'journal-card';
+          const dots = [1, 2, 3, 4, 5].map(n => `<span class="health-dot ${n <= item.rating ? 'filled' : ''}"></span>`).join('');
+          card.innerHTML = `
+            <div>
+              <div class="journal-meta">
+                <span class="source-pill">${escapeHtml(item.source)}</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="health-dots" title="Rating Kesehatan: ${item.rating}/5">${dots}</span>
+                  <button type="button" class="delete-mini" data-jdel="${item.id}" title="Hapus Catatan">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+              <h3 style="font-size:0.96rem;font-weight:600;margin:10px 0 6px;line-height:1.35;">${escapeHtml(item.title)}</h3>
+              <p style="font-size:0.83rem;color:var(--text-secondary);">${escapeHtml(item.conclusion)}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border-color);">
+              <div class="chip-wrap">
+                ${(item.tags || []).map(t => `<span class="chip">#${escapeHtml(t)}</span>`).join('')}
+              </div>
+              <span style="font-size:0.7rem;color:var(--text-muted);">${item.createdAt || ''}</span>
+            </div>
+          `;
+          card.querySelector('[data-jdel]').addEventListener('click', () => {
+            state.journal = state.journal.filter(j => j.id !== item.id);
+            saveState();
+            renderJournal();
+            showToast('Catatan dihapus');
+          });
+          list.appendChild(card);
+        });
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // ================= EVENT BINDINGS =================
+      document.querySelectorAll('.nav-btn, .mobile-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('mobileThemeBtn').addEventListener('click', toggleTheme);
+
+      // Sliders & Toggles
+      ['meTime', 'career', 'comm', 'conflict'].forEach(key => {
+        document.getElementById(`slider-${key}`).addEventListener('input', (e) => {
+          state.audit[key] = Number(e.target.value);
+          saveState();
+          renderAudit();
+        });
+      });
+
+      ['schedule', 'social', 'affirmation'].forEach(key => {
+        document.getElementById(`toggle-${key}`).addEventListener('change', (e) => {
+          state.audit.toggles[key] = e.target.checked;
+          saveState();
+          renderAudit();
+        });
+      });
+
+      document.getElementById('addDealbreakerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newDealbreakerInput');
+        const val = input.value.trim();
+        if (!val) return;
+        state.audit.dealbreakers.push({
+          id: `db-${Date.now()}`,
+          label: val,
+          checked: true,
+          custom: true
+        });
+        input.value = '';
+        saveState();
+        renderAudit();
+        showToast('Batasan baru ditambahkan');
+      });
+
+      // Scanner Form
+      document.getElementById('scannerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = document.getElementById('scannerInput').value.trim();
+        if (!text) {
+          showToast('Masukkan deskripsi perilaku terlebih dahulu');
+          return;
+        }
+        const presetMatch = PRESET_FLAGS.find(p => p.text.toLowerCase() === text.toLowerCase());
+        const result = presetMatch || analyzeCustomText(text);
+        renderFlagResult(result, text);
+      });
+
+      document.getElementById('clearScannerBtn').addEventListener('click', () => {
+        document.getElementById('scannerInput').value = '';
+        document.querySelectorAll('.preset-pill').forEach(el => el.classList.remove('active'));
+        document.getElementById('scannerResultArea').innerHTML = `<div class="empty-state">Pilih preset kasus atau masukkan deskripsi perilaku untuk melihat analisis psikologis, klasifikasi flag, dan tindakan yang disarankan.</div>`;
+      });
+
+      // Journal Form & Export
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedRating = Number(btn.dataset.rate);
+          document.querySelectorAll('.rate-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === selectedRating));
+        });
+      });
+
+      document.getElementById('journalForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('j-title').value.trim();
+        const source = document.getElementById('j-source').value;
+        const tagsRaw = document.getElementById('j-tags').value;
+        const conclusion = document.getElementById('j-conclusion').value.trim();
+        if (!title || !conclusion) return;
+
+        const tags = tagsRaw.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+        state.journal.unshift({
+          id: `j-${Date.now()}`,
+          title,
+          source,
+          tags: tags.length ? tags : ['observasi'],
+          conclusion,
+          rating: selectedRating,
+          createdAt: new Date().toISOString().slice(0, 10)
+        });
+        saveState();
+        renderJournal();
+        e.target.reset();
+        showToast('Studi kasus tersimpan');
+      });
+
+      document.getElementById('journalSearch').addEventListener('input', renderJournal);
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        downloadFile('amorlogic-journal.json', JSON.stringify(state.journal, null, 2), 'application/json');
+        showToast('Diekspor ke JSON');
+      });
+
+      document.getElementById('exportMdBtn').addEventListener('click', () => {
+        const md = [
+          '# AmorLogic — Observation & Reflection Journal',
+          '',
+          ...state.journal.map(j => [
+            `## ${j.title}`,
+            `- **Sumber:** ${j.source}`,
+            `- **Rating Kesehatan:** ${j.rating}/5`,
+            `- **Tag:** ${(j.tags || []).map(t => `#${t}`).join(', ')}`,
+            `- **Tanggal:** ${j.createdAt || '-'}`,
+            '',
+            `${j.conclusion}`,
+            '',
+            '---',
+            ''
+          ].join('\n'))
+        ].join('\n');
+        downloadFile('amorlogic-journal.md', md, 'text/markdown');
+        showToast('Diekspor ke Markdown');
+      });
+
+      // Reset Modal
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('resetAllBtn').addEventListener('click', () => resetModal.classList.add('open'));
+      document.getElementById('mobileResetBtn').addEventListener('click', () => resetModal.classList.add('open'));
+      document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.remove('open'));
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = clone(DEFAULT_STATE);
+        saveState();
+        applyTheme();
+        switchTab('audit');
+        renderAudit();
+        renderSimulator();
+        renderJournal();
+        resetModal.classList.remove('open');
+        showToast('Seluruh data berhasil direset');
+      });
+
+      // Initial Render
+      applyTheme();
+      switchTab(state.activeTab || 'audit');
+      renderAudit();
+      renderSimulator();
+      initScanner();
+      renderJournal();
+    })();
+  </script>
+</body>
+</html>
