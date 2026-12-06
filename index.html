@@ -1486,6 +1486,7 @@
       </div>
     </div>
     <div class="mobile-actions">
+      <button class="icon-btn" id="mobileLangBtn" title="Switch Language (ID/EN)" aria-label="Switch Language" style="width:auto;padding:0 10px;font-size:0.75rem;font-weight:700;">ID</button>
       <button class="icon-btn" id="mobileGuideBtn" title="Panduan Pengguna" aria-label="Panduan Pengguna">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
       </button>
@@ -1545,9 +1546,13 @@
       </div>
 
       <div class="sidebar-footer">
+        <button class="utility-btn" id="langToggleBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span id="langLabel">Bahasa: ID / EN</span>
+        </button>
         <button class="utility-btn" id="guideBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-          <span>Panduan Pengguna</span>
+          <span data-i18n="nav.guide">Panduan Pengguna</span>
         </button>
         <button class="utility-btn" id="themeToggleBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -1567,13 +1572,13 @@
       <section class="module-panel active" id="panel-audit">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Modul 01 • Baseline System</div>
-            <h2 class="module-title">Self-Audit & Boundary Configurator</h2>
-            <p class="module-subtitle">Kalibrasi parameter personal dan batas non-negosiasi untuk memetakan arsitektur dinamika hubungan yang paling kompatibel dengan sistem hidup Anda.</p>
+            <div class="module-kicker" data-i18n="m1.kicker">Modul 01 • Baseline System</div>
+            <h2 class="module-title">Self-Audit &amp; Boundary Configurator</h2>
+            <p class="module-subtitle" data-i18n="m1.subtitle">Kalibrasi parameter personal dan batas non-negosiasi untuk memetakan arsitektur dinamika hubungan yang paling kompatibel dengan sistem hidup Anda.</p>
           </div>
           <div class="save-pill">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            Tersimpan Otomatis
+            <span data-i18n="common.autosaved">Tersimpan Otomatis</span>
           </div>
         </div>
 
@@ -1584,53 +1589,53 @@
               <div class="card-header">
                 <div>
                   <div class="card-title">Personal Parameters</div>
-                  <div class="card-desc">Sesuaikan kapasitas energi, gaya komunikasi, dan toleransi friksi Anda.</div>
+                  <div class="card-desc" data-i18n="m1.paramDesc">Sesuaikan kapasitas energi, gaya komunikasi, dan toleransi friksi Anda.</div>
                 </div>
               </div>
 
               <div class="param-group">
                 <div class="slider-item">
                   <div class="slider-top">
-                    <span class="slider-label">Kebutuhan Me-Time (Otonomi Ruang)</span>
+                    <span class="slider-label" data-i18n="m1.meTime">Kebutuhan Me-Time (Otonomi Ruang)</span>
                     <span class="slider-value" id="val-meTime">55%</span>
                   </div>
                   <input type="range" min="0" max="100" value="55" class="range-input" id="slider-meTime" />
-                  <div class="slider-scale"><span>0% (Sangat Terintegrasi)</span><span>100% (Otonomi Tinggi)</span></div>
+                  <div class="slider-scale"><span data-i18n="m1.meTimeMin">0% (Sangat Terintegrasi)</span><span data-i18n="m1.meTimeMax">100% (Otonomi Tinggi)</span></div>
                 </div>
 
                 <div class="slider-item">
                   <div class="slider-top">
-                    <span class="slider-label">Prioritas Karier & Target Pribadi</span>
+                    <span class="slider-label" data-i18n="m1.career">Prioritas Karier &amp; Target Pribadi</span>
                     <span class="slider-value" id="val-career">70%</span>
                   </div>
                   <input type="range" min="0" max="100" value="70" class="range-input" id="slider-career" />
-                  <div class="slider-scale"><span>0% (Fokus Domestik/Relasi)</span><span>100% (Ambisi/Target Utama)</span></div>
+                  <div class="slider-scale"><span data-i18n="m1.careerMin">0% (Fokus Domestik/Relasi)</span><span data-i18n="m1.careerMax">100% (Ambisi/Target Utama)</span></div>
                 </div>
 
                 <div class="slider-item">
                   <div class="slider-top">
-                    <span class="slider-label">Gaya Komunikasi</span>
+                    <span class="slider-label" data-i18n="m1.comm">Gaya Komunikasi</span>
                     <span class="slider-value" id="val-comm">35% (Direct/Logis)</span>
                   </div>
                   <input type="range" min="0" max="100" value="35" class="range-input" id="slider-comm" />
-                  <div class="slider-scale"><span>0% Direct / Logis</span><span>100% Ekspresif / Emosional</span></div>
+                  <div class="slider-scale"><span data-i18n="m1.commMin">0% Direct / Logis</span><span data-i18n="m1.commMax">100% Ekspresif / Emosional</span></div>
                 </div>
 
                 <div class="slider-item">
                   <div class="slider-top">
-                    <span class="slider-label">Toleransi Konflik & Diskusi Friksi</span>
+                    <span class="slider-label" data-i18n="m1.conflict">Toleransi Konflik &amp; Diskusi Friksi</span>
                     <span class="slider-value" id="val-conflict">60%</span>
                   </div>
                   <input type="range" min="0" max="100" value="60" class="range-input" id="slider-conflict" />
-                  <div class="slider-scale"><span>0% (Hindari Konfrontasi)</span><span>100% (Siap Bedah Masalah)</span></div>
+                  <div class="slider-scale"><span data-i18n="m1.conflictMin">0% (Hindari Konfrontasi)</span><span data-i18n="m1.conflictMax">100% (Siap Bedah Masalah)</span></div>
                 </div>
               </div>
 
               <div class="toggle-list">
                 <div class="toggle-row">
                   <div class="toggle-info">
-                    <strong>Transparansi Jadwal & Energi Harian</strong>
-                    <span>Memberi kabar singkat saat kapasitas sosial sedang rendah.</span>
+                    <strong data-i18n="m1.t1Title">Transparansi Jadwal &amp; Energi Harian</strong>
+                    <span data-i18n="m1.t1Desc">Memberi kabar singkat saat kapasitas sosial sedang rendah.</span>
                   </div>
                   <label class="switch">
                     <input type="checkbox" id="toggle-schedule" checked />
@@ -1639,8 +1644,8 @@
                 </div>
                 <div class="toggle-row">
                   <div class="toggle-info">
-                    <strong>Lingkaran Pertemanan Terpisah</strong>
-                    <span>Menjaga ruang sosial independen di luar pasangan.</span>
+                    <strong data-i18n="m1.t2Title">Lingkaran Pertemanan Terpisah</strong>
+                    <span data-i18n="m1.t2Desc">Menjaga ruang sosial independen di luar pasangan.</span>
                   </div>
                   <label class="switch">
                     <input type="checkbox" id="toggle-social" checked />
@@ -1649,8 +1654,8 @@
                 </div>
                 <div class="toggle-row">
                   <div class="toggle-info">
-                    <strong>Validasi Verbal Rutin</strong>
-                    <span>Membutuhkan afirmasi eksplisit secara berkala untuk rasa aman.</span>
+                    <strong data-i18n="m1.t3Title">Validasi Verbal Rutin</strong>
+                    <span data-i18n="m1.t3Desc">Membutuhkan afirmasi eksplisit secara berkala untuk rasa aman.</span>
                   </div>
                   <label class="switch">
                     <input type="checkbox" id="toggle-affirmation" />
@@ -1664,14 +1669,14 @@
             <div class="card">
               <div class="card-header">
                 <div>
-                  <div class="card-title">Non-Negotiables & Dealbreakers</div>
-                  <div class="card-desc">Standar minimum sistem yang tidak bisa dikompromikan.</div>
+                  <div class="card-title">Non-Negotiables &amp; Dealbreakers</div>
+                  <div class="card-desc" data-i18n="m1.dbDesc">Standar minimum sistem yang tidak bisa dikompromikan.</div>
                 </div>
               </div>
               <div class="checklist" id="dealbreakerList"></div>
               <form class="inline-form" id="addDealbreakerForm">
-                <input type="text" class="input-field" id="newDealbreakerInput" placeholder="Tambah batasan custom (mis. Tidak silent treatment)..." maxlength="70" />
-                <button type="submit" class="btn btn-primary">Tambah</button>
+                <input type="text" class="input-field" id="newDealbreakerInput" data-i18n-placeholder="m1.dbPlaceholder" placeholder="Tambah batasan custom (mis. Tidak silent treatment)..." maxlength="70" />
+                <button type="submit" class="btn btn-primary" data-i18n="common.add">Tambah</button>
               </form>
             </div>
 
@@ -1680,35 +1685,35 @@
               <div class="card-header">
                 <div>
                   <div class="card-title">Compatibility Gap Analyzer</div>
-                  <div class="card-desc">Simulasikan estimasi parameter pasangan untuk melihat titik selaras &amp; friksi potensial.</div>
+                  <div class="card-desc" data-i18n="m1.compatDesc">Simulasikan estimasi parameter pasangan untuk melihat titik selaras &amp; friksi potensial.</div>
                 </div>
                 <span class="compat-score-pill" id="compatScoreBadge">82% Match</span>
               </div>
               <div class="param-group">
                 <div class="slider-item">
                   <div class="slider-top">
-                    <span class="slider-label">Me-Time Pasangan</span>
+                    <span class="slider-label" data-i18n="m1.pMeTime">Me-Time Pasangan</span>
                     <span class="slider-value" id="val-pMeTime">50%</span>
                   </div>
                   <input type="range" min="0" max="100" value="50" class="range-input" id="slider-pMeTime" />
                 </div>
                 <div class="slider-item">
                   <div class="slider-top">
-                    <span class="slider-label">Prioritas Karier Pasangan</span>
+                    <span class="slider-label" data-i18n="m1.pCareer">Prioritas Karier Pasangan</span>
                     <span class="slider-value" id="val-pCareer">60%</span>
                   </div>
                   <input type="range" min="0" max="100" value="60" class="range-input" id="slider-pCareer" />
                 </div>
                 <div class="slider-item">
                   <div class="slider-top">
-                    <span class="slider-label">Gaya Komunikasi Pasangan</span>
+                    <span class="slider-label" data-i18n="m1.pComm">Gaya Komunikasi Pasangan</span>
                     <span class="slider-value" id="val-pComm">50%</span>
                   </div>
                   <input type="range" min="0" max="100" value="50" class="range-input" id="slider-pComm" />
                 </div>
                 <div class="slider-item">
                   <div class="slider-top">
-                    <span class="slider-label">Toleransi Konflik Pasangan</span>
+                    <span class="slider-label" data-i18n="m1.pConflict">Toleransi Konflik Pasangan</span>
                     <span class="slider-value" id="val-pConflict">55%</span>
                   </div>
                   <input type="range" min="0" max="100" value="55" class="range-input" id="slider-pConflict" />
@@ -1729,9 +1734,9 @@
       <section class="module-panel" id="panel-simulator">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Modul 02 • Interactive Decision Tree</div>
+            <div class="module-kicker" data-i18n="m2.kicker">Modul 02 • Interactive Decision Tree</div>
             <h2 class="module-title">Relationship Scenario Simulator</h2>
-            <p class="module-subtitle">Uji respons komunikasi Anda pada skenario nyata dan amati dampaknya terhadap keamanan emosional, kepercayaan, dan beban energi.</p>
+            <p class="module-subtitle" data-i18n="m2.subtitle">Uji respons komunikasi Anda pada skenario nyata dan amati dampaknya terhadap keamanan emosional, kepercayaan, dan beban energi.</p>
           </div>
         </div>
 
@@ -1768,10 +1773,10 @@
         <div class="card" style="margin-top:20px;">
           <div class="card-header">
             <div>
-              <div class="card-title">Riwayat Simulasi Selesai</div>
-              <div class="card-desc">Rekam jejak skor akhir dari skenario yang telah Anda selesaikan.</div>
+              <div class="card-title" data-i18n="m2.histTitle">Riwayat Simulasi Selesai</div>
+              <div class="card-desc" data-i18n="m2.histDesc">Rekam jejak skor akhir dari skenario yang telah Anda selesaikan.</div>
             </div>
-            <button type="button" class="btn btn-secondary" id="clearSimHistoryBtn" style="padding:6px 12px;font-size:0.76rem;">Bersihkan Riwayat</button>
+            <button type="button" class="btn btn-secondary" id="clearSimHistoryBtn" style="padding:6px 12px;font-size:0.76rem;" data-i18n="m2.clearHist">Bersihkan Riwayat</button>
           </div>
           <div class="history-list" id="simHistoryList"></div>
         </div>
@@ -1781,43 +1786,43 @@
       <section class="module-panel" id="panel-scanner">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Modul 03 • Pattern Scanner</div>
+            <div class="module-kicker" data-i18n="m3.kicker">Modul 03 • Pattern Scanner</div>
             <h2 class="module-title">Red Flag vs. Green Flag Analyzer</h2>
-            <p class="module-subtitle">Evaluasi perilaku atau situasi spesifik secara objektif untuk membedakan dinamika sehat, area abu-abu, dan sinyal risiko sistemik.</p>
+            <p class="module-subtitle" data-i18n="m3.subtitle">Evaluasi perilaku atau situasi spesifik secara objektif untuk membedakan dinamika sehat, area abu-abu, dan sinyal risiko sistemik.</p>
           </div>
         </div>
 
         <div class="grid-sidebar-layout">
           <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Behavior Log Input</div>
-                <div class="card-desc">Ketik situasi yang ingin dianalisis atau pilih salah satu preset studi kasus di bawah.</div>
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Behavior Log Input</div>
+                  <div class="card-desc" data-i18n="m3.inputDesc">Ketik situasi yang ingin dianalisis atau pilih salah satu preset studi kasus di bawah.</div>
+                </div>
               </div>
-            </div>
 
             <form id="scannerForm" style="display:flex;flex-direction:column;gap:12px;">
-              <textarea class="textarea-field" id="scannerInput" placeholder="Contoh: Dia selalu marah dan mendiamkan saya selama 2 hari setiap kali saya butuh waktu sendiri bersama teman..."></textarea>
+              <textarea class="textarea-field" id="scannerInput" data-i18n-placeholder="m3.placeholder" placeholder="Contoh: Dia selalu marah dan mendiamkan saya selama 2 hari setiap kali saya butuh waktu sendiri bersama teman..."></textarea>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button type="submit" class="btn btn-primary">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  Analisis Pola
+                  <span data-i18n="m3.analyzeBtn">Analisis Pola</span>
                 </button>
-                <button type="button" class="btn btn-secondary" id="clearScannerBtn">Bersihkan</button>
+                <button type="button" class="btn btn-secondary" id="clearScannerBtn" data-i18n="common.clear">Bersihkan</button>
               </div>
             </form>
 
-            <div class="profile-section-title" style="margin-top:20px;">Preset Studi Kasus Perilaku (12 Kasus)</div>
+            <div class="profile-section-title" style="margin-top:20px;" data-i18n="m3.presetsTitle">Preset Studi Kasus Perilaku (12 Kasus)</div>
             <div class="preset-pills" id="presetPills"></div>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:20px;">
             <div class="card" id="scannerOutputCard">
               <div class="card-header">
-                <div class="card-title">Hasil Klasifikasi Sistem</div>
+                <div class="card-title" data-i18n="m3.outputTitle">Hasil Klasifikasi Sistem</div>
               </div>
               <div id="scannerResultArea">
-                <div class="empty-state">Pilih preset kasus atau masukkan deskripsi perilaku untuk melihat analisis psikologis, klasifikasi flag, dan tindakan yang disarankan.</div>
+                <div class="empty-state" data-i18n="m3.empty">Pilih preset kasus atau masukkan deskripsi perilaku untuk melihat analisis psikologis, klasifikasi flag, dan tindakan yang disarankan.</div>
               </div>
             </div>
 
@@ -1826,9 +1831,9 @@
               <div class="card-header">
                 <div>
                   <div class="card-title">Behavior Log Tracker</div>
-                  <div class="card-desc">Pantau frekuensi pola yang pernah Anda analisis.</div>
+                  <div class="card-desc" data-i18n="m3.trackerDesc">Pantau frekuensi pola yang pernah Anda analisis.</div>
                 </div>
-                <button type="button" class="btn btn-secondary" id="clearScanHistoryBtn" style="padding:6px 12px;font-size:0.76rem;">Hapus Log</button>
+                <button type="button" class="btn btn-secondary" id="clearScanHistoryBtn" style="padding:6px 12px;font-size:0.76rem;" data-i18n="m3.clearLog">Hapus Log</button>
               </div>
               <div class="tracker-counters" id="scanCounters"></div>
               <div class="history-list" id="scanHistoryList"></div>
@@ -1841,56 +1846,56 @@
       <section class="module-panel" id="panel-journal">
         <div class="module-header">
           <div>
-            <div class="module-kicker">Modul 04 • Case Study Database</div>
-            <h2 class="module-title">Observation & Reflection Journal</h2>
-            <p class="module-subtitle">Bangun basis data pembelajaran dari buku, film, atau observasi dinamika hubungan di sekitar Anda secara terstruktur.</p>
+            <div class="module-kicker" data-i18n="m4.kicker">Modul 04 • Case Study Database</div>
+            <h2 class="module-title">Observation &amp; Reflection Journal</h2>
+            <p class="module-subtitle" data-i18n="m4.subtitle">Bangun basis data pembelajaran dari buku, film, atau observasi dinamika hubungan di sekitar Anda secara terstruktur.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
-            <button class="btn btn-secondary" id="importJsonBtn">Impor JSON</button>
-            <button class="btn btn-secondary" id="exportJsonBtn">Ekspor JSON</button>
-            <button class="btn btn-secondary" id="exportMdBtn">Ekspor Markdown</button>
+            <button class="btn btn-secondary" id="importJsonBtn" data-i18n="m4.importJson">Impor JSON</button>
+            <button class="btn btn-secondary" id="exportJsonBtn" data-i18n="m4.exportJson">Ekspor JSON</button>
+            <button class="btn btn-secondary" id="exportMdBtn" data-i18n="m4.exportMd">Ekspor Markdown</button>
           </div>
         </div>
 
         <div class="grid-sidebar-layout">
           <!-- Form Log New Case Study -->
           <div class="card">
-            <div class="card-header">
-              <div>
-                <div class="card-title">Log New Case Study</div>
-                <div class="card-desc">Catat pola dinamika dan kesimpulan logis yang Anda temukan.</div>
-              </div>
-            </div>
-
-            <form class="form-grid" id="journalForm">
-              <div>
-                <label class="field-label" for="j-title">Judul Kasus</label>
-                <input type="text" class="input-field" id="j-title" placeholder="Misal: Pola Push-Pull di Fase Awal" required />
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Log New Case Study</div>
+                  <div class="card-desc" data-i18n="m4.formDesc">Catat pola dinamika dan kesimpulan logis yang Anda temukan.</div>
+                </div>
               </div>
 
-              <div>
-                <label class="field-label" for="j-source">Sumber Observasi</label>
-                <select class="select-field" id="j-source">
-                  <option value="Buku">Buku</option>
-                  <option value="Film / Serial">Film / Serial</option>
-                  <option value="Lingkungan">Lingkungan</option>
-                  <option value="Pengalaman Pribadi">Pengalaman Pribadi</option>
-                </select>
-              </div>
+              <form class="form-grid" id="journalForm">
+                <div>
+                  <label class="field-label" for="j-title" data-i18n="m4.titleLabel">Judul Kasus</label>
+                  <input type="text" class="input-field" id="j-title" data-i18n-placeholder="m4.titlePh" placeholder="Misal: Pola Push-Pull di Fase Awal" required />
+                </div>
 
-              <div>
-                <label class="field-label" for="j-tags">Pola yang Ditemukan (pisahkan dengan koma)</label>
-                <input type="text" class="input-field" id="j-tags" placeholder="komunikasi, batasan, attachment, konsistensi" />
-              </div>
+                <div>
+                  <label class="field-label" for="j-source" data-i18n="m4.sourceLabel">Sumber Observasi</label>
+                  <select class="select-field" id="j-source">
+                    <option value="Buku" data-i18n="m4.srcBook">Buku</option>
+                    <option value="Film / Serial" data-i18n="m4.srcFilm">Film / Serial</option>
+                    <option value="Lingkungan" data-i18n="m4.srcEnv">Lingkungan</option>
+                    <option value="Pengalaman Pribadi" data-i18n="m4.srcSelf">Pengalaman Pribadi</option>
+                  </select>
+                </div>
 
-              <div>
-                <label class="field-label" for="j-conclusion">Kesimpulan Logis</label>
-                <textarea class="textarea-field" id="j-conclusion" placeholder="Apa akar masalah atau mekanisme sehat yang membuat dinamika ini berhasil/gagal?" required></textarea>
-              </div>
+                <div>
+                  <label class="field-label" for="j-tags" data-i18n="m4.tagsLabel">Pola yang Ditemukan (pisahkan dengan koma)</label>
+                  <input type="text" class="input-field" id="j-tags" data-i18n-placeholder="m4.tagsPh" placeholder="komunikasi, batasan, attachment, konsistensi" />
+                </div>
 
-              <div>
-                <label class="field-label">Rating Kesehatan Dinamika (1–5)</label>
+                <div>
+                  <label class="field-label" for="j-conclusion" data-i18n="m4.concLabel">Kesimpulan Logis</label>
+                  <textarea class="textarea-field" id="j-conclusion" data-i18n-placeholder="m4.concPh" placeholder="Apa akar masalah atau mekanisme sehat yang membuat dinamika ini berhasil/gagal?" required></textarea>
+                </div>
+
+                <div>
+                  <label class="field-label" data-i18n="m4.ratingLabel">Rating Kesehatan Dinamika (1–5)</label>
                 <div class="rating-row" id="ratingRow">
                   <button type="button" class="rate-btn" data-rate="1">1</button>
                   <button type="button" class="rate-btn" data-rate="2">2</button>
@@ -1913,7 +1918,7 @@
             <div class="insights-bar" id="journalInsightsBar"></div>
             <div class="card" style="margin-bottom:16px;">
               <div class="journal-toolbar" style="margin-bottom:10px;">
-                <input type="text" class="input-field" id="journalSearch" placeholder="Cari judul, sumber, atau kesimpulan..." style="flex:1;min-width:190px;" />
+                <input type="text" class="input-field" id="journalSearch" data-i18n-placeholder="m4.searchPh" placeholder="Cari judul, sumber, atau kesimpulan..." style="flex:1;min-width:190px;" />
               </div>
               <div class="chip-wrap" id="journalTagFilters"></div>
             </div>
@@ -1928,11 +1933,11 @@
   <!-- Reset Confirmation Modal -->
   <div class="modal-backdrop" id="resetModal">
     <div class="modal-card">
-      <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:8px;">Reset Semua Data Lokal?</h3>
-      <p style="font-size:0.86rem;color:var(--text-secondary);">Tindakan ini akan mengembalikan seluruh parameter Self-Audit, progres Simulator, dan database Observation Journal ke kondisi awal.</p>
+      <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:8px;" data-i18n="reset.title">Reset Semua Data Lokal?</h3>
+      <p style="font-size:0.86rem;color:var(--text-secondary);" data-i18n="reset.desc">Tindakan ini akan mengembalikan seluruh parameter Self-Audit, progres Simulator, dan database Observation Journal ke kondisi awal.</p>
       <div class="modal-actions">
-        <button class="btn btn-secondary" id="cancelResetBtn">Batal</button>
-        <button class="btn btn-rose" id="confirmResetBtn">Ya, Reset Semua</button>
+        <button class="btn btn-secondary" id="cancelResetBtn" data-i18n="common.cancel">Batal</button>
+        <button class="btn btn-rose" id="confirmResetBtn" data-i18n="reset.confirm">Ya, Reset Semua</button>
       </div>
     </div>
   </div>
@@ -1943,56 +1948,13 @@
       <div class="guide-header">
         <div>
           <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent-indigo);">User Guide</div>
-          <h3 style="font-size:1.08rem;font-weight:700;">Cara Menggunakan AmorLogic</h3>
+          <h3 style="font-size:1.08rem;font-weight:700;" data-i18n="guide.title">Cara Menggunakan AmorLogic</h3>
         </div>
         <button class="icon-btn" id="closeGuideBtn" aria-label="Tutup Panduan">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
-      <div class="guide-body">
-        <p style="font-size:0.85rem;color:var(--text-secondary);">
-          <strong>AmorLogic</strong> membantu Anda memetakan dinamika hubungan seperti menguji sebuah sistem secara objektif. Anda dapat mengikuti alur 4 modul berikut secara berurutan atau langsung memilih modul yang dibutuhkan.
-        </p>
-
-        <div class="guide-step">
-          <div class="guide-step-title"><span class="guide-num">1</span> Self-Audit &amp; Boundary Configurator</div>
-          <ul>
-            <li>Geser <strong>4 slider parameter personal</strong> (<em>Me-Time</em>, <em>Prioritas Karier</em>, <em>Gaya Komunikasi</em>, <em>Toleransi Konflik</em>) dan atur <strong>3 toggle</strong> sesuai preferensi Anda.</li>
-            <li>Centang daftar <strong>Non-Negotiables &amp; Dealbreakers</strong> atau tambahkan batasan custom lewat kolom input.</li>
-            <li>Gunakan <strong>Compatibility Gap Analyzer</strong> untuk membandingkan parameter Anda dengan estimasi parameter pasangan, dan salin ringkasan lewat tombol <strong>Salin Ringkasan Profil</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="guide-step">
-          <div class="guide-step-title"><span class="guide-num">2</span> Relationship Scenario Simulator</div>
-          <ul>
-            <li>Pilih salah satu dari <strong>6 studi kasus</strong> di bagian atas untuk memulai simulasi percabangan.</li>
-            <li>Pilih respons (<em>Asertif</em>, <em>Menghindar</em>, atau <em>Reaktif</em>) dan pantau perubahan <strong>Emotional Safety Score</strong>, <strong>Trust Level</strong>, serta <strong>Energy Drain</strong> secara real-time.</li>
-            <li>Di akhir skenario, baca <strong>Post-Mortem Analysis</strong> yang terkalibrasi dengan profil Self-Audit Anda, lalu simpan ke Journal atau pantau <strong>Riwayat Simulasi</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="guide-step">
-          <div class="guide-step-title"><span class="guide-num">3</span> Red Flag vs. Green Flag Analyzer</div>
-          <ul>
-            <li>Klik salah satu dari <strong>12 preset studi kasus</strong> atau ketik langsung situasi pada kolom <strong>Behavior Log Input</strong>, lalu tekan <strong>Analisis Pola</strong>.</li>
-            <li>Sistem akan mengklasifikasikan pola ke dalam <strong>Green / Yellow / Red Flag</strong>, menyediakannya untuk dicatat ke Journal, dan merekam frekuensi pola di <strong>Behavior Log Tracker</strong>.</li>
-          </ul>
-        </div>
-
-        <div class="guide-step">
-          <div class="guide-step-title"><span class="guide-num">4</span> Observation &amp; Reflection Journal</div>
-          <ul>
-            <li>Catat atau edit studi kasus melalui form <strong>Log New Case Study</strong> lengkap dengan tag dan rating kesehatan (1–5).</li>
-            <li>Pantau <strong>Pattern Insights</strong>, gunakan filter tag/pencarian, serta <strong>Impor / Ekspor JSON</strong> atau <strong>Ekspor Markdown</strong>.</li>
-          </ul>
-        </div>
-
-        <div style="font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:4px;">
-          <span>Data tersimpan otomatis di browser (<code>localStorage</code>).</span>
-          <span>Gunakan tombol <strong>Reset All Data</strong> untuk mengulang dari awal.</span>
-        </div>
-      </div>
+      <div class="guide-body" id="guideBody"></div>
     </div>
   </div>
 
@@ -2034,6 +1996,7 @@
 
       const DEFAULT_STATE = {
         theme: 'light',
+        lang: 'id',
         activeTab: 'audit',
         audit: {
           meTime: 55,
@@ -2097,6 +2060,278 @@
 
       let state = loadState();
 
+      const L = (idText, enText) => (state.lang === 'en' ? enText : idText);
+
+      const I18N = {
+        id: {
+          'nav.guide': 'Panduan Pengguna',
+          'common.autosaved': 'Tersimpan Otomatis',
+          'common.add': 'Tambah',
+          'common.clear': 'Bersihkan',
+          'common.cancel': 'Batal',
+          'm1.kicker': 'Modul 01 • Baseline System',
+          'm1.subtitle': 'Kalibrasi parameter personal dan batas non-negosiasi untuk memetakan arsitektur dinamika hubungan yang paling kompatibel dengan sistem hidup Anda.',
+          'm1.paramDesc': 'Sesuaikan kapasitas energi, gaya komunikasi, dan toleransi friksi Anda.',
+          'm1.meTime': 'Kebutuhan Me-Time (Otonomi Ruang)',
+          'm1.meTimeMin': '0% (Sangat Terintegrasi)',
+          'm1.meTimeMax': '100% (Otonomi Tinggi)',
+          'm1.career': 'Prioritas Karier & Target Pribadi',
+          'm1.careerMin': '0% (Fokus Domestik/Relasi)',
+          'm1.careerMax': '100% (Ambisi/Target Utama)',
+          'm1.comm': 'Gaya Komunikasi',
+          'm1.commMin': '0% Direct / Logis',
+          'm1.commMax': '100% Ekspresif / Emosional',
+          'm1.conflict': 'Toleransi Konflik & Diskusi Friksi',
+          'm1.conflictMin': '0% (Hindari Konfrontasi)',
+          'm1.conflictMax': '100% (Siap Bedah Masalah)',
+          'm1.t1Title': 'Transparansi Jadwal & Energi Harian',
+          'm1.t1Desc': 'Memberi kabar singkat saat kapasitas sosial sedang rendah.',
+          'm1.t2Title': 'Lingkaran Pertemanan Terpisah',
+          'm1.t2Desc': 'Menjaga ruang sosial independen di luar pasangan.',
+          'm1.t3Title': 'Validasi Verbal Rutin',
+          'm1.t3Desc': 'Membutuhkan afirmasi eksplisit secara berkala untuk rasa aman.',
+          'm1.dbDesc': 'Standar minimum sistem yang tidak bisa dikompromikan.',
+          'm1.dbPlaceholder': 'Tambah batasan custom (mis. Tidak silent treatment)...',
+          'm1.compatDesc': 'Simulasikan estimasi parameter pasangan untuk melihat titik selaras & friksi potensial.',
+          'm1.pMeTime': 'Me-Time Pasangan',
+          'm1.pCareer': 'Prioritas Karier Pasangan',
+          'm1.pComm': 'Gaya Komunikasi Pasangan',
+          'm1.pConflict': 'Toleransi Konflik Pasangan',
+          'm2.kicker': 'Modul 02 • Interactive Decision Tree',
+          'm2.subtitle': 'Uji respons komunikasi Anda pada skenario nyata dan amati dampaknya terhadap keamanan emosional, kepercayaan, dan beban energi.',
+          'm2.histTitle': 'Riwayat Simulasi Selesai',
+          'm2.histDesc': 'Rekam jejak skor akhir dari skenario yang telah Anda selesaikan.',
+          'm2.clearHist': 'Bersihkan Riwayat',
+          'm3.kicker': 'Modul 03 • Pattern Scanner',
+          'm3.subtitle': 'Evaluasi perilaku atau situasi spesifik secara objektif untuk membedakan dinamika sehat, area abu-abu, dan sinyal risiko sistemik.',
+          'm3.inputDesc': 'Ketik situasi yang ingin dianalisis atau pilih salah satu preset studi kasus di bawah.',
+          'm3.placeholder': 'Contoh: Dia selalu marah dan mendiamkan saya selama 2 hari setiap kali saya butuh waktu sendiri bersama teman...',
+          'm3.analyzeBtn': 'Analisis Pola',
+          'm3.presetsTitle': 'Preset Studi Kasus Perilaku (12 Kasus)',
+          'm3.outputTitle': 'Hasil Klasifikasi Sistem',
+          'm3.empty': 'Pilih preset kasus atau masukkan deskripsi perilaku untuk melihat analisis psikologis, klasifikasi flag, dan tindakan yang disarankan.',
+          'm3.trackerDesc': 'Pantau frekuensi pola yang pernah Anda analisis.',
+          'm3.clearLog': 'Hapus Log',
+          'm4.kicker': 'Modul 04 • Case Study Database',
+          'm4.subtitle': 'Bangun basis data pembelajaran dari buku, film, atau observasi dinamika hubungan di sekitar Anda secara terstruktur.',
+          'm4.importJson': 'Impor JSON',
+          'm4.exportJson': 'Ekspor JSON',
+          'm4.exportMd': 'Ekspor Markdown',
+          'm4.formDesc': 'Catat pola dinamika dan kesimpulan logis yang Anda temukan.',
+          'm4.titleLabel': 'Judul Kasus',
+          'm4.titlePh': 'Misal: Pola Push-Pull di Fase Awal',
+          'm4.sourceLabel': 'Sumber Observasi',
+          'm4.srcBook': 'Buku',
+          'm4.srcFilm': 'Film / Serial',
+          'm4.srcEnv': 'Lingkungan',
+          'm4.srcSelf': 'Pengalaman Pribadi',
+          'm4.tagsLabel': 'Pola yang Ditemukan (pisahkan dengan koma)',
+          'm4.tagsPh': 'komunikasi, batasan, attachment, konsistensi',
+          'm4.concLabel': 'Kesimpulan Logis',
+          'm4.concPh': 'Apa akar masalah atau mekanisme sehat yang membuat dinamika ini berhasil/gagal?',
+          'm4.ratingLabel': 'Rating Kesehatan Dinamika (1–5)',
+          'm4.searchPh': 'Cari judul, sumber, atau kesimpulan...',
+          'reset.title': 'Reset Semua Data Lokal?',
+          'reset.desc': 'Tindakan ini akan mengembalikan seluruh parameter Self-Audit, progres Simulator, dan database Observation Journal ke kondisi awal.',
+          'reset.confirm': 'Ya, Reset Semua',
+          'guide.title': 'Cara Menggunakan AmorLogic'
+        },
+        en: {
+          'nav.guide': 'User Guide',
+          'common.autosaved': 'Auto-Saved',
+          'common.add': 'Add',
+          'common.clear': 'Clear',
+          'common.cancel': 'Cancel',
+          'm1.kicker': 'Module 01 • Baseline System',
+          'm1.subtitle': 'Calibrate your personal parameters and non-negotiable boundaries to map the most compatible relationship architecture for your life system.',
+          'm1.paramDesc': 'Adjust your energy capacity, communication style, and friction tolerance.',
+          'm1.meTime': 'Me-Time Need (Personal Autonomy)',
+          'm1.meTimeMin': '0% (Highly Integrated)',
+          'm1.meTimeMax': '100% (High Autonomy)',
+          'm1.career': 'Career & Personal Goals Priority',
+          'm1.careerMin': '0% (Domestic/Relation Focus)',
+          'm1.careerMax': '100% (Primary Ambition/Goals)',
+          'm1.comm': 'Communication Style',
+          'm1.commMin': '0% Direct / Logical',
+          'm1.commMax': '100% Expressive / Emotional',
+          'm1.conflict': 'Conflict & Friction Discussion Tolerance',
+          'm1.conflictMin': '0% (Avoid Confrontation)',
+          'm1.conflictMax': '100% (Ready to Dissect Issues)',
+          'm1.t1Title': 'Daily Schedule & Energy Transparency',
+          'm1.t1Desc': 'Give a brief heads-up when your social battery is running low.',
+          'm1.t2Title': 'Separate Social Circles',
+          'm1.t2Desc': 'Maintain independent friendships outside the relationship.',
+          'm1.t3Title': 'Routine Verbal Validation',
+          'm1.t3Desc': 'Need periodic explicit reassurance to feel emotionally secure.',
+          'm1.dbDesc': 'Minimum system standards that cannot be compromised.',
+          'm1.dbPlaceholder': 'Add custom boundary (e.g. No silent treatment)...',
+          'm1.compatDesc': 'Simulate estimated partner parameters to spot alignment and potential friction.',
+          'm1.pMeTime': 'Partner Me-Time',
+          'm1.pCareer': 'Partner Career Priority',
+          'm1.pComm': 'Partner Communication Style',
+          'm1.pConflict': 'Partner Conflict Tolerance',
+          'm2.kicker': 'Module 02 • Interactive Decision Tree',
+          'm2.subtitle': 'Test your communication responses in realistic scenarios and observe their impact on emotional safety, trust, and energy drain.',
+          'm2.histTitle': 'Completed Simulation History',
+          'm2.histDesc': 'Track final scores from the scenarios you have completed.',
+          'm2.clearHist': 'Clear History',
+          'm3.kicker': 'Module 03 • Pattern Scanner',
+          'm3.subtitle': 'Objectively evaluate specific behaviors or situations to distinguish healthy dynamics, gray areas, and systemic risk signals.',
+          'm3.inputDesc': 'Describe a situation to analyze or pick one of the preset case studies below.',
+          'm3.placeholder': 'Example: They get angry and give me the silent treatment for 2 days whenever I take alone time with friends...',
+          'm3.analyzeBtn': 'Analyze Pattern',
+          'm3.presetsTitle': 'Behavior Case Presets (12 Cases)',
+          'm3.outputTitle': 'System Classification Output',
+          'm3.empty': 'Select a preset case or enter a behavior description to view psychological reasoning, flag classification, and recommended action.',
+          'm3.trackerDesc': 'Monitor the frequency of patterns you have analyzed.',
+          'm3.clearLog': 'Clear Log',
+          'm4.kicker': 'Module 04 • Case Study Database',
+          'm4.subtitle': 'Build a structured learning database from books, films, or real-life relationship observations.',
+          'm4.importJson': 'Import JSON',
+          'm4.exportJson': 'Export JSON',
+          'm4.exportMd': 'Export Markdown',
+          'm4.formDesc': 'Log relationship patterns and logical takeaways you discovered.',
+          'm4.titleLabel': 'Case Title',
+          'm4.titlePh': 'e.g., Early-Stage Push-Pull Pattern',
+          'm4.sourceLabel': 'Observation Source',
+          'm4.srcBook': 'Book',
+          'm4.srcFilm': 'Film / Series',
+          'm4.srcEnv': 'Environment',
+          'm4.srcSelf': 'Personal Experience',
+          'm4.tagsLabel': 'Observed Patterns (comma-separated)',
+          'm4.tagsPh': 'communication, boundaries, attachment, consistency',
+          'm4.concLabel': 'Logical Conclusion',
+          'm4.concPh': 'What is the root cause or healthy mechanism behind this dynamic?',
+          'm4.ratingLabel': 'Dynamic Health Rating (1–5)',
+          'm4.searchPh': 'Search title, source, or conclusion...',
+          'reset.title': 'Reset All Local Data?',
+          'reset.desc': 'This will restore all Self-Audit parameters, Simulator progress, and Observation Journal entries to defaults.',
+          'reset.confirm': 'Yes, Reset All',
+          'guide.title': 'How to Use AmorLogic'
+        }
+      };
+
+      function applyLanguage() {
+        const lang = state.lang === 'en' ? 'en' : 'id';
+        document.documentElement.lang = lang;
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const k = el.getAttribute('data-i18n-placeholder');
+          if (dict[k]) el.placeholder = dict[k];
+        });
+        const langLabel = document.getElementById('langLabel');
+        if (langLabel) langLabel.textContent = lang === 'en' ? 'Language: EN' : 'Bahasa: ID';
+        const mobileLangBtn = document.getElementById('mobileLangBtn');
+        if (mobileLangBtn) mobileLangBtn.textContent = lang.toUpperCase();
+        applyTheme();
+        renderGuide();
+        renderAudit();
+        renderSimulator();
+        initScanner();
+        renderScanHistory();
+        renderJournal();
+        if (!editingJournalId) {
+          document.getElementById('journalSubmitBtn').textContent = L('Simpan ke Database', 'Save to Database');
+          document.getElementById('cancelEditJournalBtn').textContent = L('Batal Edit', 'Cancel Edit');
+        } else {
+          document.getElementById('journalSubmitBtn').textContent = L('Simpan Perubahan', 'Save Changes');
+          document.getElementById('cancelEditJournalBtn').textContent = L('Batal Edit', 'Cancel Edit');
+        }
+      }
+
+      function toggleLanguage() {
+        state.lang = state.lang === 'en' ? 'id' : 'en';
+        saveState();
+        applyLanguage();
+        showToast(L('Bahasa diubah ke Indonesia', 'Language switched to English'));
+      }
+
+      function renderGuide() {
+        const body = document.getElementById('guideBody');
+        if (!body) return;
+        body.innerHTML = state.lang === 'en' ? `
+          <p style="font-size:0.85rem;color:var(--text-secondary);">
+            <strong>AmorLogic</strong> helps you map relationship dynamics like testing a system objectively. Follow these 4 modules sequentially or jump to any module you need.
+          </p>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">1</span> Self-Audit &amp; Boundary Configurator</div>
+            <ul>
+              <li>Adjust the <strong>4 personal parameter sliders</strong> (<em>Me-Time</em>, <em>Career Priority</em>, <em>Communication Style</em>, <em>Conflict Tolerance</em>) and <strong>3 toggles</strong>.</li>
+              <li>Check your <strong>Non-Negotiables &amp; Dealbreakers</strong> or add custom boundaries.</li>
+              <li>Use the <strong>Compatibility Gap Analyzer</strong> to compare your parameters with a partner's estimate and copy your profile summary.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">2</span> Relationship Scenario Simulator</div>
+            <ul>
+              <li>Pick one of <strong>6 real-world case studies</strong> to start a branching simulation.</li>
+              <li>Choose responses (<em>Assertive</em>, <em>Avoidant</em>, or <em>Reactive</em>) and watch <strong>Emotional Safety</strong>, <strong>Trust Level</strong>, and <strong>Energy Drain</strong> update in real time.</li>
+              <li>Review the <strong>Post-Mortem Analysis</strong> calibrated with your Self-Audit profile, save it to Journal, or view <strong>Simulation History</strong>.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">3</span> Red Flag vs. Green Flag Analyzer</div>
+            <ul>
+              <li>Click any of the <strong>12 behavior presets</strong> or type a custom situation in <strong>Behavior Log Input</strong> and click <strong>Analyze Pattern</strong>.</li>
+              <li>Review the <strong>Green / Yellow / Red Flag</strong> classification, log it to your Journal, and track pattern frequency in <strong>Behavior Log Tracker</strong>.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">4</span> Observation &amp; Reflection Journal</div>
+            <ul>
+              <li>Log or edit case studies via <strong>Log New Case Study</strong> with tags and a health rating (1–5).</li>
+              <li>Track <strong>Pattern Insights</strong>, filter by tags/search, and <strong>Import / Export JSON</strong> or <strong>Export Markdown</strong>.</li>
+            </ul>
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:4px;">
+            <span>All data is auto-saved locally in your browser (<code>localStorage</code>).</span>
+            <span>Use <strong>Reset All Data</strong> anytime to start fresh.</span>
+          </div>
+        ` : `
+          <p style="font-size:0.85rem;color:var(--text-secondary);">
+            <strong>AmorLogic</strong> membantu Anda memetakan dinamika hubungan seperti menguji sebuah sistem secara objektif. Anda dapat mengikuti alur 4 modul berikut secara berurutan atau langsung memilih modul yang dibutuhkan.
+          </p>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">1</span> Self-Audit &amp; Boundary Configurator</div>
+            <ul>
+              <li>Geser <strong>4 slider parameter personal</strong> (<em>Me-Time</em>, <em>Prioritas Karier</em>, <em>Gaya Komunikasi</em>, <em>Toleransi Konflik</em>) dan atur <strong>3 toggle</strong> sesuai preferensi Anda.</li>
+              <li>Centang daftar <strong>Non-Negotiables &amp; Dealbreakers</strong> atau tambahkan batasan custom lewat kolom input.</li>
+              <li>Gunakan <strong>Compatibility Gap Analyzer</strong> untuk membandingkan parameter Anda dengan estimasi parameter pasangan, dan salin ringkasan lewat tombol <strong>Salin Ringkasan Profil</strong>.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">2</span> Relationship Scenario Simulator</div>
+            <ul>
+              <li>Pilih salah satu dari <strong>6 studi kasus</strong> di bagian atas untuk memulai simulasi percabangan.</li>
+              <li>Pilih respons (<em>Asertif</em>, <em>Menghindar</em>, atau <em>Reaktif</em>) dan pantau perubahan <strong>Emotional Safety Score</strong>, <strong>Trust Level</strong>, serta <strong>Energy Drain</strong> secara real-time.</li>
+              <li>Di akhir skenario, baca <strong>Post-Mortem Analysis</strong> yang terkalibrasi dengan profil Self-Audit Anda, lalu simpan ke Journal atau pantau <strong>Riwayat Simulasi</strong>.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">3</span> Red Flag vs. Green Flag Analyzer</div>
+            <ul>
+              <li>Klik salah satu dari <strong>12 preset studi kasus</strong> atau ketik langsung situasi pada kolom <strong>Behavior Log Input</strong>, lalu tekan <strong>Analisis Pola</strong>.</li>
+              <li>Sistem akan mengklasifikasikan pola ke dalam <strong>Green / Yellow / Red Flag</strong>, menyediakannya untuk dicatat ke Journal, dan merekam frekuensi pola di <strong>Behavior Log Tracker</strong>.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">4</span> Observation &amp; Reflection Journal</div>
+            <ul>
+              <li>Catat atau edit studi kasus melalui form <strong>Log New Case Study</strong> lengkap dengan tag dan rating kesehatan (1–5).</li>
+              <li>Pantau <strong>Pattern Insights</strong>, gunakan filter tag/pencarian, serta <strong>Impor / Ekspor JSON</strong> atau <strong>Ekspor Markdown</strong>.</li>
+            </ul>
+          </div>
+          <div style="font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:4px;">
+            <span>Data tersimpan otomatis di browser (<code>localStorage</code>).</span>
+            <span>Gunakan tombol <strong>Reset All Data</strong> untuk mengulang dari awal.</span>
+          </div>
+        `;
+      }
+
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -2117,7 +2352,9 @@
       function applyTheme() {
         document.documentElement.setAttribute('data-theme', state.theme);
         const label = document.getElementById('themeLabel');
-        if (label) label.textContent = state.theme === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+        if (label) {
+          label.textContent = state.theme === 'dark' ? L('Mode Terang', 'Light Mode') : L('Mode Gelap', 'Dark Mode');
+        }
       }
 
       function toggleTheme() {
@@ -2134,40 +2371,74 @@
         saveState();
       }
 
+      const EN_DEALBREAKERS = {
+        db1: 'Respects Personal Boundaries',
+        db2: 'Financial Honesty',
+        db3: 'Communication Consistency',
+        db4: 'No Silent Treatment',
+        db5: 'Basic Emotional Independence',
+        db6: 'Openness to Logical Discussion'
+      };
+
+      function getDbLabel(item) {
+        return state.lang === 'en' && EN_DEALBREAKERS[item.id] ? EN_DEALBREAKERS[item.id] : item.label;
+      }
+
       // ================= MODUL 1: SELF-AUDIT =================
       function computeProfile() {
         const { meTime, career, comm, conflict, toggles, dealbreakers } = state.audit;
         const checkedCount = dealbreakers.filter(d => d.checked).length;
 
         let archetype = 'Balanced Adaptive System';
-        let badge = 'Sistem Seimbang';
-        let summary = 'Anda menjaga keseimbangan antara kedekatan relasional dan ruang otonomi personal, dengan fleksibilitas komunikasi yang sehat.';
+        let badge = L('Sistem Seimbang', 'Balanced System');
+        let summary = L(
+          'Anda menjaga keseimbangan antara kedekatan relasional dan ruang otonomi personal, dengan fleksibilitas komunikasi yang sehat.',
+          'You maintain a healthy balance between relational closeness and personal autonomy, with flexible communication.'
+        );
 
         if (meTime >= 65 && career >= 65) {
           archetype = 'Autonomous–Collaborative Architecture';
-          badge = 'Otonomi & Fokus Tinggi';
-          summary = 'Anda beroperasi optimal dengan pasangan yang mandiri secara emosional, memiliki target hidup jelas, dan menghargai ruang privat tanpa menuntut kedekatan konstan.';
+          badge = L('Otonomi & Fokus Tinggi', 'High Autonomy & Focus');
+          summary = L(
+            'Anda beroperasi optimal dengan pasangan yang mandiri secara emosional, memiliki target hidup jelas, dan menghargai ruang privat tanpa menuntut kedekatan konstan.',
+            'You thrive with an emotionally independent partner who has clear life goals and respects private space without demanding constant proximity.'
+          );
         } else if (comm >= 65 && meTime <= 45) {
           archetype = 'High-Sync Expressive Partnership';
-          badge = 'Keterhubungan Ekspresif';
-          summary = 'Anda membutuhkan dinamika dengan frekuensi komunikasi hangat, keterbukaan afeksi yang jelas, dan kolaborasi keseharian yang rapat.';
+          badge = L('Keterhubungan Ekspresif', 'Expressive Connection');
+          summary = L(
+            'Anda membutuhkan dinamika dengan frekuensi komunikasi hangat, keterbukaan afeksi yang jelas, dan kolaborasi keseharian yang rapat.',
+            'You thrive on warm, frequent communication, clear emotional affection, and closely integrated daily routines.'
+          );
         } else if (comm <= 40 && conflict >= 60) {
           archetype = 'Direct-Analytical Resolution System';
-          badge = 'Komunikasi Logis & Terstruktur';
-          summary = 'Anda cocok dengan pasangan yang mampu berdiskusi langsung pada inti masalah tanpa drama pasif-agresif dan memandang konflik sebagai bahan kalibrasi.';
+          badge = L('Komunikasi Logis & Terstruktur', 'Logical & Structured');
+          summary = L(
+            'Anda cocok dengan pasangan yang mampu berdiskusi langsung pada inti masalah tanpa drama pasif-agresif dan memandang konflik sebagai bahan kalibrasi.',
+            'You pair best with a partner who addresses core issues directly without passive-aggressive drama and treats conflict as calibration.'
+          );
         } else if (conflict <= 35) {
           archetype = 'Low-Friction Harmonious System';
-          badge = 'Sensitif Terhadap Eskalasi';
-          summary = 'Anda memerlukan pasangan yang tenang, tidak konfrontatif secara agresif, dan mampu menyampaikan kritik dengan nada yang aman secara emosional.';
+          badge = L('Sensitif Terhadap Eskalasi', 'Escalation-Sensitive');
+          summary = L(
+            'Anda memerlukan pasangan yang tenang, tidak konfrontatif secara agresif, dan mampu menyampaikan kritik dengan nada yang aman secara emosional.',
+            'You need a calm, non-aggressive partner who can deliver feedback with emotional safety.'
+          );
         }
 
-        const rhythm = meTime >= 65 ? 'Check-in terstruktur 1–2x/hari + quality time terencana' : 'Interaksi cair harian dengan ruang jeda fleksibel';
-        const commStyle = comm < 40 ? 'Direct & Solutif' : comm > 65 ? 'Ekspresif & Afirmatif' : 'Hibrid (Logis + Empatik)';
+        const rhythm = meTime >= 65
+          ? L('Check-in terstruktur 1–2x/hari + quality time terencana', 'Structured 1–2x/day check-ins + planned quality time')
+          : L('Interaksi cair harian dengan ruang jeda fleksibel', 'Fluid daily interaction with flexible breathing room');
+        const commStyle = comm < 40
+          ? L('Direct & Solutif', 'Direct & Solution-Oriented')
+          : comm > 65
+          ? L('Ekspresif & Afirmatif', 'Expressive & Affirming')
+          : L('Hibrid (Logis + Empatik)', 'Hybrid (Logical + Empathetic)');
         const frictionRisk = [];
-        if (meTime >= 70 && toggles.affirmation) frictionRisk.push('Kontradiksi antara butuh ruang jauh tapi tetap perlu afirmasi intens');
-        if (conflict <= 35) frictionRisk.push('Potensi menumpuk masalah demi menghindari diskusi tidak nyaman');
-        if (career >= 75 && !toggles.schedule) frictionRisk.push('Kesibukan tinggi tanpa transparansi jadwal rawan memicu salah paham');
-        if (frictionRisk.length === 0) frictionRisk.push('Risiko friksi rendah selama ekspektasi ritme dikomunikasikan sejak awal');
+        if (meTime >= 70 && toggles.affirmation) frictionRisk.push(L('Kontradiksi antara butuh ruang jauh tapi tetap perlu afirmasi intens', 'Tension between needing high personal space and frequent verbal reassurance'));
+        if (conflict <= 35) frictionRisk.push(L('Potensi menumpuk masalah demi menghindari diskusi tidak nyaman', 'Risk of bottling up issues to avoid uncomfortable discussions'));
+        if (career >= 75 && !toggles.schedule) frictionRisk.push(L('Kesibukan tinggi tanpa transparansi jadwal rawan memicu salah paham', 'High workload without schedule transparency may trigger misunderstandings'));
+        if (frictionRisk.length === 0) frictionRisk.push(L('Risiko friksi rendah selama ekspektasi ritme dikomunikasikan sejak awal', 'Low friction risk as long as rhythm expectations are communicated early'));
 
         return { archetype, badge, summary, rhythm, commStyle, checkedCount, frictionRisk };
       }
@@ -2181,7 +2452,7 @@
         document.getElementById('val-career').textContent = `${a.career}%`;
 
         document.getElementById('slider-comm').value = a.comm;
-        const commTag = a.comm < 40 ? 'Direct/Logis' : a.comm > 60 ? 'Ekspresif/Emosional' : 'Seimbang';
+        const commTag = a.comm < 40 ? L('Direct/Logis', 'Direct/Logical') : a.comm > 60 ? L('Ekspresif/Emosional', 'Expressive/Emotional') : L('Seimbang', 'Balanced');
         document.getElementById('val-comm').textContent = `${a.comm}% (${commTag})`;
 
         document.getElementById('slider-conflict').value = a.conflict;
@@ -2200,9 +2471,9 @@
           row.innerHTML = `
             <div class="check-left">
               <span class="check-box">${item.checked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}</span>
-              <span>${escapeHtml(item.label)}</span>
+              <span>${escapeHtml(getDbLabel(item))}</span>
             </div>
-            ${item.custom ? `<button type="button" class="delete-mini" data-del="${item.id}" title="Hapus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>` : ''}
+            ${item.custom ? `<button type="button" class="delete-mini" data-del="${item.id}" title="${L('Hapus', 'Delete')}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>` : ''}
           `;
           row.addEventListener('click', (e) => {
             if (e.target.closest('[data-del]')) {
@@ -2227,46 +2498,46 @@
 
           <div class="spec-grid">
             <div class="spec-box">
-              <span>Gaya Komunikasi</span>
+              <span>${L('Gaya Komunikasi', 'Communication Style')}</span>
               <strong>${prof.commStyle}</strong>
             </div>
             <div class="spec-box">
-              <span>Standar Non-Negosiasi</span>
-              <strong>${prof.checkedCount} Parameter Aktif</strong>
+              <span>${L('Standar Non-Negosiasi', 'Non-Negotiables')}</span>
+              <strong>${prof.checkedCount} ${L('Parameter Aktif', 'Active Rules')}</strong>
             </div>
           </div>
 
-          <div class="profile-section-title">Ritme Interaksi Optimal</div>
+          <div class="profile-section-title">${L('Ritme Interaksi Optimal', 'Optimal Interaction Rhythm')}</div>
           <div style="font-size:0.84rem;color:var(--text-secondary);background:var(--bg-surface-solid);padding:10px 12px;border-radius:10px;border:1px solid var(--border-color);">
             ${prof.rhythm}
           </div>
 
-          <div class="profile-section-title">Titik Risiko Sistem</div>
+          <div class="profile-section-title">${L('Titik Risiko Sistem', 'System Risk Points')}</div>
           <ul style="padding-left:18px;font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:4px;">
             ${prof.frictionRisk.map(r => `<li>${r}</li>`).join('')}
           </ul>
 
-          <div class="profile-section-title">Prioritas Batasan Aktif</div>
+          <div class="profile-section-title">${L('Prioritas Batasan Aktif', 'Active Boundary Priorities')}</div>
           <div class="chip-wrap">
-            ${activeDbs.length ? activeDbs.map(d => `<span class="chip indigo">${escapeHtml(d.label)}</span>`).join('') : '<span class="chip">Belum ada batasan dipilih</span>'}
+            ${activeDbs.length ? activeDbs.map(d => `<span class="chip indigo">${escapeHtml(getDbLabel(d))}</span>`).join('') : `<span class="chip">${L('Belum ada batasan dipilih', 'No boundaries selected yet')}</span>`}
           </div>
 
           <button type="button" class="btn btn-secondary" id="copyProfileBtn" style="width:100%;margin-top:16px;">
-            Salin Ringkasan Profil
+            ${L('Salin Ringkasan Profil', 'Copy Profile Summary')}
           </button>
         `;
 
         document.getElementById('copyProfileBtn').addEventListener('click', () => {
           const text = [
             `AmorLogic System Profile: ${prof.archetype}`,
-            `Gaya Komunikasi: ${prof.commStyle}`,
-            `Ritme Optimal: ${prof.rhythm}`,
-            `Batasan Aktif: ${activeDbs.map(d => d.label).join(', ') || '-'}`
+            `${L('Gaya Komunikasi', 'Communication Style')}: ${prof.commStyle}`,
+            `${L('Ritme Optimal', 'Optimal Rhythm')}: ${prof.rhythm}`,
+            `${L('Batasan Aktif', 'Active Boundaries')}: ${activeDbs.map(d => getDbLabel(d)).join(', ') || '-'}`
           ].join('\n');
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(() => showToast('Ringkasan profil disalin')).catch(() => showToast('Gagal menyalin'));
+            navigator.clipboard.writeText(text).then(() => showToast(L('Ringkasan profil disalin', 'Profile summary copied'))).catch(() => showToast(L('Gagal menyalin', 'Copy failed')));
           } else {
-            showToast('Clipboard tidak didukung di browser ini');
+            showToast(L('Clipboard tidak didukung di browser ini', 'Clipboard not supported in this browser'));
           }
         });
 
@@ -2286,10 +2557,10 @@
         document.getElementById('val-pConflict').textContent = `${p.conflict}%`;
 
         const dims = [
-          { name: 'Kebutuhan Me-Time', diff: Math.abs(a.meTime - p.meTime), tip: 'Jika selisih lebar, sepakati jadwal ruang pribadi yang jelas.' },
-          { name: 'Prioritas Karier', diff: Math.abs(a.career - p.career), tip: 'Kalibrasi ekspektasi waktu luang di hari kerja.' },
-          { name: 'Gaya Komunikasi', diff: Math.abs(a.comm - p.comm), tip: 'Jembatani kebutuhan fakta logis dan validasi emosional.' },
-          { name: 'Toleransi Konflik', diff: Math.abs(a.conflict - p.conflict), tip: 'Gunakan aturan jeda (time-out) saat diskusi memanas.' }
+          { name: L('Kebutuhan Me-Time', 'Me-Time Need'), diff: Math.abs(a.meTime - p.meTime), tip: L('Jika selisih lebar, sepakati jadwal ruang pribadi yang jelas.', 'If the gap is wide, agree on clear personal-space windows.') },
+          { name: L('Prioritas Karier', 'Career Priority'), diff: Math.abs(a.career - p.career), tip: L('Kalibrasi ekspektasi waktu luang di hari kerja.', 'Calibrate weekday availability expectations.') },
+          { name: L('Gaya Komunikasi', 'Communication Style'), diff: Math.abs(a.comm - p.comm), tip: L('Jembatani kebutuhan fakta logis dan validasi emosional.', 'Bridge logical facts with emotional validation.') },
+          { name: L('Toleransi Konflik', 'Conflict Tolerance'), diff: Math.abs(a.conflict - p.conflict), tip: L('Gunakan aturan jeda (time-out) saat diskusi memanas.', 'Use a structured time-out rule when discussions heat up.') }
         ];
         const avgDiff = dims.reduce((acc, d) => acc + d.diff, 0) / dims.length;
         const score = Math.max(10, Math.round(100 - avgDiff * 0.9));
@@ -2300,15 +2571,15 @@
         document.getElementById('compatGapOutput').innerHTML = `
           <div class="spec-grid">
             <div class="spec-box">
-              <span>Titik Selaras</span>
-              <strong>${aligned.length ? aligned.map(d => d.name).join(', ') : 'Perlu Penyesuaian Aktif'}</strong>
+              <span>${L('Titik Selaras', 'Aligned Areas')}</span>
+              <strong>${aligned.length ? aligned.map(d => d.name).join(', ') : L('Perlu Penyesuaian Aktif', 'Needs Active Alignment')}</strong>
             </div>
             <div class="spec-box">
-              <span>Area Friksi Potensial</span>
-              <strong>${gaps.length ? gaps.map(d => `${d.name} (Δ${d.diff}%)`).join(', ') : 'Minim Gesekan Struktural'}</strong>
+              <span>${L('Area Friksi Potensial', 'Potential Friction')}</span>
+              <strong>${gaps.length ? gaps.map(d => `${d.name} (Δ${d.diff}%)`).join(', ') : L('Minim Gesekan Struktural', 'Minimal Structural Friction')}</strong>
             </div>
           </div>
-          ${gaps.length ? `<div style="font-size:0.8rem;color:var(--text-secondary);background:var(--bg-subtle);padding:10px 12px;border-radius:10px;border:1px solid var(--border-color);"><strong>Saran Kalibrasi:</strong> ${gaps[0].tip}</div>` : ''}
+          ${gaps.length ? `<div style="font-size:0.8rem;color:var(--text-secondary);background:var(--bg-subtle);padding:10px 12px;border-radius:10px;border:1px solid var(--border-color);"><strong>${L('Saran Kalibrasi:', 'Calibration Tip:')}</strong> ${gaps[0].tip}</div>` : ''}
         `;
       }
 
@@ -2738,6 +3009,200 @@
         }
       ];
 
+      const EN_SCENARIOS = {
+        'pdkt-lovebomb': {
+          tag: 'Early Stage / Dating',
+          title: 'Consistency vs. Love Bombing',
+          desc: 'Very high intensity attention in week one, followed by sudden inconsistency.',
+          stages: [
+            {
+              prompt: 'Just 5 days into talking, they send long messages every hour, call you "soulmate", and want to plan a trip 6 months ahead.',
+              options: [
+                { label: 'Assertive Option', text: '"I enjoy talking with you, but I prefer getting to know each other gradually so expectations stay realistic."', note: 'Setting a healthy pace early tests whether interest is genuine or fleeting euphoria.' },
+                { label: 'Avoidant Option', text: 'Go along with a laughing emoji while quietly replying slower without explaining why.', note: 'Avoiding boundary setting lets intensity escalate while you bottle up discomfort.' },
+                { label: 'Reactive / Swept Away', text: 'Match the same intensity and cancel personal plans to stay constantly available.', note: 'Sacrificing personal routines early builds fast dependency without real trust.' }
+              ]
+            },
+            {
+              prompt: 'Two weeks later, intensity drops sharply. They reply briefly every 12 hours with no context despite being intense before.',
+              options: [
+                { label: 'Assertive Option', text: '"I noticed our communication rhythm shifted quite a bit this week. Are you swamped, or should we recalibrate expectations?"', note: 'Observing patterns objectively without accusing opens space for clear clarification.' },
+                { label: 'Avoidant Option', text: 'Pretend not to care and act cold in return so you look unbothered.', note: 'Passive push-pull games reduce transparency and accelerate mental fatigue.' },
+                { label: 'Reactive / Anxious', text: 'Send 6 consecutive messages asking if they are mad or already bored.', note: 'Panic reactions hand full emotional control over to the other person.' }
+              ]
+            },
+            {
+              prompt: 'They reply: "I am just busy with work, you overthink small things." Meanwhile they are actively posting casual hangouts on social media.',
+              options: [
+                { label: 'Assertive Option', text: '"I respect your workload, though consistency and small honesty matter to me. If our rhythms do not match, it is better to be upfront now."', note: 'Validating observable mismatch between words and actions protects your personal standards.' },
+                { label: 'Avoidant Option', text: 'Apologize for bothering them and promise never to bring it up again.', note: 'Apologizing for basic clarity needs invites mild gaslighting patterns later.' },
+                { label: 'Reactive / Confrontational', text: 'Send screenshots of their social media activity with a sarcastic remark.', note: 'Sarcastic confrontation triggers defensiveness and obscures the core consistency issue.' }
+              ]
+            }
+          ]
+        },
+        'career-priority': {
+          tag: 'Time & Career Priority',
+          title: 'Ambition vs. Shared Time',
+          desc: 'You land a major project that overlaps with your partner’s expectation of free time.',
+          stages: [
+            {
+              prompt: 'You are offered a 1-month strategic project that will sharply reduce your evening and weekend availability.',
+              options: [
+                { label: 'Assertive Option', text: 'Sit down for 15 minutes to map out the 4-week schedule and lock in guaranteed quality time slots.', note: 'Schedule transparency turns uncertainty into a predictable system.' },
+                { label: 'Avoidant Option', text: 'Take the project immediately and only tell your partner when you start canceling dates.', note: 'Last-minute surprises make a partner feel excluded.' },
+                { label: 'Reactive / Over-Compensating', text: 'Promise shared time will not change at all even though your workload doubles.', note: 'Unrealistic promises almost always end in disappointment and burnout.' }
+              ]
+            },
+            {
+              prompt: 'In week two, your partner says: "It feels like I only get the leftover time after your work is done."',
+              options: [
+                { label: 'Assertive Option', text: '"I hear that you feel sidelined this week. This sprint ends on the 28th, and tonight I am fully present with zero devices."', note: 'Validating feelings while giving a clear timeline eases anxiety.' },
+                { label: 'Avoidant Option', text: '"It is just one month, you should understand I am working for our future too."', note: 'Defensive logic without empathy invalidates your partner’s experience.' },
+                { label: 'Reactive / Anxious', text: 'Panic and immediately cancel an important morning meeting so they will not stay upset.', note: 'Impulsively sacrificing work commitments creates stress elsewhere.' }
+              ]
+            },
+            {
+              prompt: 'Your partner proposes a rule: at least 2 evenings a week completely free from work talk and notifications.',
+              options: [
+                { label: 'Assertive Option', text: '"Agreed. Let us lock Tuesday and Saturday nights as work-free, with a heads-up protocol if a true work emergency happens."', note: 'Specific agreements with clear exception protocols are highly sustainable.' },
+                { label: 'Avoidant Option', text: '"We will see, my work schedule is unpredictable."', note: 'Vague commitments keep the friction unresolved.' },
+                { label: 'Reactive Option', text: '"Why be so rigid with rules? Things should be spontaneous."', note: 'Rejecting structure when time is scarce only prolongs miscommunication.' }
+              ]
+            }
+          ]
+        },
+        'chat-miscomm': {
+          tag: 'Digital Communication',
+          title: 'Text Miscommunication When Busy',
+          desc: 'A brief text reads cold and triggers negative assumptions mid-workday.',
+          stages: [
+            {
+              prompt: 'You text about weekend plans. Your partner replies only: "Up to you." during a busy work block.',
+              options: [
+                { label: 'Assertive Option', text: '"Sounds like you are swamped. Let us talk for 5 minutes at 7 PM when we are free so we both feel good about it."', note: 'Deferring discussion to voice or calm hours prevents text-tone bias.' },
+                { label: 'Avoidant Option', text: 'Unilaterally cancel weekend plans without confirming.', note: 'Making unilateral calls based on assumptions widens emotional distance.' },
+                { label: 'Reactive / Anxious', text: 'Reply: "Why so curt? Just say it if you do not want to go out."', note: 'Projecting emotional tone onto brief texts creates unnecessary conflict.' }
+              ]
+            },
+            {
+              prompt: 'Later, your partner explains they were rushing into a meeting, though they felt you jumped to accusations.',
+              options: [
+                { label: 'Assertive Option', text: '"Thanks for clarifying. Next time a quick code like \'in a meeting, talk later\' helps me not misread it."', note: 'Creating a micro-protocol prevents the same friction from repeating.' },
+                { label: 'Avoidant Option', text: '"Never mind, it is already over."', note: 'Surface peace without system improvement leaves the pattern intact.' },
+                { label: 'Reactive Option', text: '"Still, you should think about how the other person reads it before hitting send."', note: 'Debating intent after context is given drains energy.' }
+              ]
+            },
+            {
+              prompt: 'They agree to the protocol and ask if anything else about texting bothers you.',
+              options: [
+                { label: 'Assertive Option', text: 'Calmly state that sensitive topics should never be handled over text, only by call or in person.', note: 'Separating channels by sensitivity is strong relationship hygiene.' },
+                { label: 'Avoidant Option', text: '"Nothing at all, everything is fine." (even though a few things bother you).', note: 'Skipping an open invitation lets small issues accumulate.' },
+                { label: 'Reactive Option', text: 'Unload a list of 7 texting mistakes from the past 3 months.', note: 'Kitchen-sinking overwhelms your partner and triggers defensiveness.' }
+              ]
+            }
+          ]
+        },
+        'commitment-future': {
+          tag: 'Future Expectations',
+          title: 'Calibrating Commitment & Direction',
+          desc: 'After 8 months together, differences emerge around 2-year goals.',
+          stages: [
+            {
+              prompt: 'You want clarity on the next 1–2 years, while your partner tends to change the subject whenever the future comes up.',
+              options: [
+                { label: 'Assertive Option', text: '"We have been together 8 months. Let us set aside time this weekend to align on our 1–2 year vision—no pressure, just clarity."', note: 'Scheduling a neutral vision check-in lowers resistance.' },
+                { label: 'Avoidant Option', text: 'Wait several more months hoping they bring it up first.', note: 'Delaying clarity raises emotional cost if goals diverge.' },
+                { label: 'Reactive Option', text: 'Send an impulsive ultimatum via text: "If you are not serious, let us end it now."', note: 'Impulsive ultimatums force fear-based compliance rather than true alignment.' }
+              ]
+            },
+            {
+              prompt: 'During the talk, they honestly share they are still stabilizing finances and are not ready for full commitment within 2 years.',
+              options: [
+                { label: 'Assertive Option', text: '"I appreciate your honesty. Let us see if our timelines can meet halfway or if there is a fundamental mismatch."', note: 'Honest data enables rational joint decisions.' },
+                { label: 'Avoidant Option', text: 'Nod in agreement even though your goals differ and anxiety grows.', note: 'Sacrificing non-negotiables for status quo breeds long-term resentment.' },
+                { label: 'Reactive Option', text: '"So these 8 months you were just wasting my time?"', note: 'Attacking honesty makes future openness unsafe.' }
+              ]
+            },
+            {
+              prompt: 'You discuss periodic check-ins (e.g., every 6 months) or adjusting commitment boundaries.',
+              options: [
+                { label: 'Assertive Option', text: 'Set concrete shared milestones to review, or part ways respectfully if timelines are incompatible.', note: 'Compatibility-based decisions respect both people’s time and mental health.' },
+                { label: 'Avoidant Option', text: '"Let us just go with the flow and see."', note: 'Without evaluation parameters, the relationship drifts in ambiguity.' },
+                { label: 'Reactive Option', text: 'Demand a fixed commitment date right now even though they are unready.', note: 'Forcing unready commitment only postpones a heavier crisis.' }
+              ]
+            }
+          ]
+        },
+        'digital-privacy': {
+          tag: 'Privacy & Social Circle',
+          title: 'Digital Privacy & Friendships',
+          desc: 'Your partner asks for social account access and feels uneasy about old friends.',
+          stages: [
+            {
+              prompt: 'Your partner asks for your Instagram and WhatsApp passwords saying "if we trust each other, nothing should be hidden".',
+              options: [
+                { label: 'Assertive Option', text: '"I am transparent about us, but my phone and friends’ chats are personal boundaries. Trust comes from behavior, not passwords."', note: 'Distinguishing relational openness from surveillance protects personal boundaries.' },
+                { label: 'Avoidant Option', text: 'Hand over passwords while secretly deleting friend chats to avoid misunderstandings.', note: 'Hiding tracks to avoid conflict creates secrecy that erodes trust.' },
+                { label: 'Reactive Option', text: 'Snap back: "Maybe you are the one cheating since you are so suspicious!"', note: 'Counter-accusations escalate conflict without resolving privacy boundaries.' }
+              ]
+            },
+            {
+              prompt: 'They seem uncomfortable whenever you attend reunions with your longtime friend group.',
+              options: [
+                { label: 'Assertive Option', text: '"I still need time with my friends, and I can introduce you to them or send a quick text when I arrive and head home."', note: 'Pairing social autonomy with proportional reassurance is constructive.' },
+                { label: 'Avoidant Option', text: 'Decline all friend invitations unilaterally so your partner stays calm.', note: 'Isolating from your support system increases unhealthy dependency.' },
+                { label: 'Reactive Option', text: 'Leave without saying a word all day as a silent protest.', note: 'Passive-aggressive protest only amplifies partner anxiety.' }
+              ]
+            }
+          ]
+        },
+        'financial-style': {
+          tag: 'Financial Management',
+          title: 'Divergent Money Habits',
+          desc: 'Friction arises between spontaneous spending and shared savings goals.',
+          stages: [
+            {
+              prompt: 'You notice your partner frequently uses pay-later credit for weekend lifestyle while you both plan to save for a shared goal.',
+              options: [
+                { label: 'Assertive Option', text: '"We have a shared savings target. Let us map out fixed savings vs. guilt-free spending buckets together."', note: 'Turning habit critique into a budget allocation system removes judgment.' },
+                { label: 'Avoidant Option', text: 'Stay quiet and secretly cover a larger share of savings yourself.', note: 'Carrying asymmetrical load silently builds long-term resentment.' },
+                { label: 'Reactive Option', text: '"You are so wasteful, do you never think about the future?"', note: 'Negative labeling puts your partner on the defensive about money.' }
+              ]
+            },
+            {
+              prompt: 'They agree to discuss and propose separate personal accounts plus one transparent monthly joint fund.',
+              options: [
+                { label: 'Assertive Option', text: '"Deal. As long as joint contributions are clear and consumer debt stays out of our shared plan, personal money stays autonomous."', note: 'Hybrid financial structure balances fairness and individual autonomy.' },
+                { label: 'Avoidant Option', text: '"Whatever you want, as long as we do not argue."', note: 'Vague financial agreements invite repeat conflict.' },
+                { label: 'Reactive Option', text: 'Demand to audit their personal bank statements every month-end.', note: 'Financial micromanagement erodes trust and autonomy.' }
+              ]
+            }
+          ]
+        }
+      };
+
+      function getLocalizedScenario(sc) {
+        if (state.lang !== 'en' || !EN_SCENARIOS[sc.id]) return sc;
+        const en = EN_SCENARIOS[sc.id];
+        return {
+          ...sc,
+          tag: en.tag,
+          title: en.title,
+          desc: en.desc,
+          stages: sc.stages.map((st, idx) => ({
+            ...st,
+            prompt: en.stages[idx].prompt,
+            options: st.options.map((o, oIdx) => ({
+              ...o,
+              label: en.stages[idx].options[oIdx].label,
+              text: en.stages[idx].options[oIdx].text,
+              note: en.stages[idx].options[oIdx].note
+            }))
+          }))
+        };
+      }
+
       function clamp(n, min = 0, max = 100) {
         return Math.max(min, Math.min(max, n));
       }
@@ -2759,7 +3224,8 @@
       }
 
       function chooseSimOption(optIndex) {
-        const sc = SCENARIOS.find(s => s.id === state.simulator.activeScenarioId) || SCENARIOS[0];
+        const rawSc = SCENARIOS.find(s => s.id === state.simulator.activeScenarioId) || SCENARIOS[0];
+        const sc = getLocalizedScenario(rawSc);
         const stage = sc.stages[state.simulator.stepIndex];
         const opt = stage.options[optIndex];
         if (!opt) return;
@@ -2803,12 +3269,14 @@
 
       function renderSimulator() {
         const sim = state.simulator;
-        const sc = SCENARIOS.find(s => s.id === sim.activeScenarioId) || SCENARIOS[0];
+        const rawSc = SCENARIOS.find(s => s.id === sim.activeScenarioId) || SCENARIOS[0];
+        const sc = getLocalizedScenario(rawSc);
 
         // Selector
         const sel = document.getElementById('scenarioSelector');
         sel.innerHTML = '';
-        SCENARIOS.forEach(item => {
+        SCENARIOS.forEach(rawItem => {
+          const item = getLocalizedScenario(rawItem);
           const btn = document.createElement('button');
           btn.className = `scenario-card ${item.id === sc.id ? 'active' : ''}`;
           btn.innerHTML = `
@@ -2840,7 +3308,7 @@
           const dots = sc.stages.map((_, i) => `<span class="stage-dot ${i < sim.stepIndex ? 'done' : i === sim.stepIndex ? 'current' : ''}"></span>`).join('');
           box.innerHTML = `
             <div class="stage-progress">
-              <span>${sc.title} • Tahap ${sim.stepIndex + 1} dari ${sc.stages.length}</span>
+              <span>${sc.title} • ${L('Tahap', 'Stage')} ${sim.stepIndex + 1} ${L('dari', 'of')} ${sc.stages.length}</span>
               <div class="stage-dots">${dots}</div>
             </div>
             <div class="dialogue-bubble">${stage.prompt}</div>
@@ -2856,48 +3324,50 @@
           });
         } else {
           // Post-Mortem Analysis
-          const assertiveCount = sim.history.filter(h => h.choiceLabel.includes('Asertif')).length;
-          let verdictTitle = 'Dinamika Cukup Stabil, Perlu Kalibrasi Batasan';
-          let verdictText = 'Anda memiliki beberapa respons konstruktif, namun masih ada momen penghindaran atau reaksi impulsif yang meningkatkan beban energi.';
+          const assertiveCount = sim.history.filter(h => h.choiceLabel.includes('Asertif') || h.choiceLabel.includes('Assertive')).length;
+          let verdictTitle = L('Dinamika Cukup Stabil, Perlu Kalibrasi Batasan', 'Moderately Stable Dynamic, Needs Boundary Calibration');
+          let verdictText = L('Anda memiliki beberapa respons konstruktif, namun masih ada momen penghindaran atau reaksi impulsif yang meningkatkan beban energi.', 'You used several constructive responses, though occasional avoidance or impulsive reactions increased energy drain.');
           if (assertiveCount === sc.stages.length) {
-            verdictTitle = 'Pola Komunikasi Optimal & Asertif';
-            verdictText = 'Seluruh keputusan Anda menjaga kejelasan batasan, meminimalkan asumsi, dan melindungi keamanan emosional tanpa mengorbankan integritas diri.';
+            verdictTitle = L('Pola Komunikasi Optimal & Asertif', 'Optimal & Assertive Communication Pattern');
+            verdictText = L('Seluruh keputusan Anda menjaga kejelasan batasan, meminimalkan asumsi, dan melindungi keamanan emosional tanpa mengorbankan integritas diri.', 'All your choices maintained clear boundaries, minimized assumptions, and protected emotional safety without compromising integrity.');
           } else if (assertiveCount === 0) {
-            verdictTitle = 'Risiko Friksi & Kelelahan Emosional Tinggi';
-            verdictText = 'Dominasi respons menghindar atau reaktif membuat akar masalah tidak terselesaikan dan menguras energi mental secara signifikan.';
+            verdictTitle = L('Risiko Friksi & Kelelahan Emosional Tinggi', 'High Risk of Friction & Emotional Drain');
+            verdictText = L('Dominasi respons menghindar atau reaktif membuat akar masalah tidak terselesaikan dan menguras energi mental secara signifikan.', 'Predominantly avoidant or reactive choices left root issues unresolved and significantly drained mental energy.');
           }
+
+          const calText = state.audit.conflict < 40
+            ? L(`Parameter Self-Audit Anda menunjukkan toleransi konflik rendah (${state.audit.conflict}%). Latihan memilih Opsi Asertif sangat membantu mencegah penumpukan masalah diam-diam.`, `Your Self-Audit shows low conflict tolerance (${state.audit.conflict}%). Practicing Assertive choices helps prevent silent resentment buildup.`)
+            : state.audit.meTime > 65
+            ? L(`Kebutuhan Me-Time Anda tinggi (${state.audit.meTime}%). Pastikan batas ruang pribadi selalu disertai komunikasi jadwal yang jelas agar tidak terbaca dingin.`, `Your Me-Time need is high (${state.audit.meTime}%). Pair personal space boundaries with clear schedule updates so it is not misread as coldness.`)
+            : L(`Profil Self-Audit Anda cukup seimbang (${state.audit.comm}% gaya komunikasi), mendukung pendekatan dialog terbuka di skenario ini.`, `Your Self-Audit profile is balanced (${state.audit.comm}% communication style), supporting open dialogue in this scenario.`);
 
           box.innerHTML = `
             <div class="post-mortem">
               <div class="stage-progress">
                 <span>Post-Mortem Analysis • ${sc.title}</span>
-                <span class="save-pill">Simulasi Selesai</span>
+                <span class="save-pill">${L('Simulasi Selesai', 'Simulation Complete')}</span>
               </div>
               <div class="pm-banner">
                 <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:4px;">${verdictTitle}</h3>
                 <p style="font-size:0.86rem;color:var(--text-secondary);">${verdictText}</p>
               </div>
               <div class="analysis-block" style="margin-bottom:14px;">
-                <h4>Kalibrasi dengan Profil Self-Audit Anda</h4>
-                <p>${state.audit.conflict < 40
-                  ? 'Parameter Self-Audit Anda menunjukkan toleransi konflik rendah (' + state.audit.conflict + '%). Latihan memilih Opsi Asertif sangat membantu mencegah penumpukan masalah diam-diam.'
-                  : state.audit.meTime > 65
-                  ? 'Kebutuhan Me-Time Anda tinggi (' + state.audit.meTime + '%). Pastikan batas ruang pribadi selalu disertai komunikasi jadwal yang jelas agar tidak terbaca dingin.'
-                  : 'Profil Self-Audit Anda cukup seimbang (' + state.audit.comm + '% gaya komunikasi), mendukung pendekatan dialog terbuka di skenario ini.'}</p>
+                <h4>${L('Kalibrasi dengan Profil Self-Audit Anda', 'Calibrated with Your Self-Audit Profile')}</h4>
+                <p>${calText}</p>
               </div>
-              <div class="profile-section-title">Rekam Jejak Keputusan & Dampak Logis</div>
+              <div class="profile-section-title">${L('Rekam Jejak Keputusan & Dampak Logis', 'Decision Log & Logical Impact')}</div>
               <div class="pm-list">
                 ${sim.history.map((h, i) => `
                   <div class="pm-step">
-                    <div style="font-size:0.74rem;font-weight:700;color:var(--accent-indigo);margin-bottom:4px;">Tahap ${i + 1} — ${h.choiceLabel}</div>
+                    <div style="font-size:0.74rem;font-weight:700;color:var(--accent-indigo);margin-bottom:4px;">${L('Tahap', 'Stage')} ${i + 1} — ${h.choiceLabel}</div>
                     <div style="font-weight:500;margin-bottom:6px;">"${h.choiceText}"</div>
-                    <div style="color:var(--text-secondary);font-size:0.82rem;"><strong>Dampak:</strong> ${h.note}</div>
+                    <div style="color:var(--text-secondary);font-size:0.82rem;"><strong>${L('Dampak:', 'Impact:')}</strong> ${h.note}</div>
                   </div>
                 `).join('')}
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="btn btn-primary" id="retryScenarioBtn">Ulangi Skenario Ini</button>
-                <button class="btn btn-secondary" id="saveSimToJournalBtn">Simpan ke Observation Journal</button>
+                <button class="btn btn-primary" id="retryScenarioBtn">${L('Ulangi Skenario Ini', 'Replay Scenario')}</button>
+                <button class="btn btn-secondary" id="saveSimToJournalBtn">${L('Simpan ke Observation Journal', 'Save to Observation Journal')}</button>
               </div>
             </div>
           `;
@@ -2906,16 +3376,16 @@
             const rating = sim.safety >= 75 && sim.drain <= 30 ? 5 : sim.safety >= 55 ? 3 : 2;
             state.journal.unshift({
               id: `j-${Date.now()}`,
-              title: `Simulasi: ${sc.title}`,
+              title: `${L('Simulasi:', 'Simulation:')} ${sc.title}`,
               source: 'Pengalaman Pribadi',
               tags: ['simulasi', 'komunikasi', sc.tag.toLowerCase().split(' ')[0]],
-              conclusion: `${verdictTitle}. Skor akhir — Safety: ${sim.safety}%, Trust: ${sim.trust}%, Energy Drain: ${sim.drain}%.`,
+              conclusion: `${verdictTitle}. ${L('Skor akhir', 'Final scores')} — Safety: ${sim.safety}%, Trust: ${sim.trust}%, Energy Drain: ${sim.drain}%.`,
               rating,
               createdAt: new Date().toISOString().slice(0, 10)
             });
             saveState();
             renderJournal();
-            showToast('Hasil simulasi disimpan ke Journal');
+            showToast(L('Hasil simulasi disimpan ke Journal', 'Simulation saved to Journal'));
           });
         }
 
@@ -2925,13 +3395,13 @@
       function renderSimHistory() {
         const wrap = document.getElementById('simHistoryList');
         if (!state.simHistory.length) {
-          wrap.innerHTML = `<div class="empty-state" style="padding:18px;">Belum ada skenario yang diselesaikan.</div>`;
+          wrap.innerHTML = `<div class="empty-state" style="padding:18px;">${L('Belum ada skenario yang diselesaikan.', 'No completed scenarios yet.')}</div>`;
           return;
         }
         wrap.innerHTML = state.simHistory.map(item => `
           <div class="history-row">
             <div>
-              <strong>${escapeHtml(item.title)}</strong>
+              <strong>${escapeHtml(state.lang === 'en' && EN_SCENARIOS[item.scenarioId] ? EN_SCENARIOS[item.scenarioId].title : item.title)}</strong>
               <span style="color:var(--text-muted);font-size:0.75rem;margin-left:8px;">${item.date}</span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -3055,11 +3525,31 @@
         }
       ];
 
+      const EN_PRESETS = {
+        p1: { short: 'Listens to feedback without defensiveness', text: 'When I share disappointment, they listen fully without interrupting or getting defensive.', label: 'Green Flag • Healthy', reason: 'Mature emotional regulation separates behavioral feedback from a personal ego attack.', action: 'Acknowledge this healthy communication habit and reciprocate the same listening space.' },
+        p2: { short: '2-day silent treatment during conflict', text: 'Whenever we disagree, they disappear and give me the silent treatment for 2 full days without notice.', label: 'Red Flag • High Risk', reason: 'Silent treatment differs from a structured time-out; it creates psychological punishment and blocks resolution.', action: 'Set a firm boundary: distinguish between needing calm space (with a return time) and total stonewalling.' },
+        p3: { short: 'Cancels last-minute without context', text: 'They frequently cancel plans 1 hour before due to sudden busyness, yet appear relaxed on social media.', label: 'Yellow Flag • Needs Clarification', reason: 'Mismatch between stated excuses and visible reality may indicate poor time management or dishonesty.', action: 'Observe the pattern over 2–3 weeks and communicate how last-minute cancellations impact your schedule.' },
+        p4: { short: 'Respects alone time (Me-Time)', text: 'They support me taking weekend alone time for hobbies or rest without making me feel guilty.', label: 'Green Flag • Healthy', reason: 'Respecting individual autonomy prevents unhealthy enmeshment and keeps relational energy fresh.', action: 'Maintain trust by giving brief schedule heads-ups so the rhythm stays predictable.' },
+        p5: { short: 'Demands full phone & account access', text: 'They demand passwords to all social media and real-time location claiming "if you hide nothing, why fear?"', label: 'Red Flag • High Risk', reason: 'Conflating privacy with dishonesty is anxiety-driven control that erodes personal autonomy.', action: 'Clarify that trust is built through behavioral consistency, not 24/7 digital surveillance.' },
+        p6: { short: 'Avoids defining direction after 6 months', text: 'After 6 months of being very close, every question about direction is met with "let us just go with the flow".', label: 'Yellow Flag • Needs Observation', reason: 'Prolonged ambiguity risks asymmetrical emotional investment if expectations differ.', action: 'Schedule a calm calibration talk with a healthy timeframe to verify aligned goals.' },
+        p7: { short: 'Owns mistakes & adjusts behavior', text: 'When breaking a small agreement, they acknowledge the specific mistake and change behavior next time.', label: 'Green Flag • Healthy', reason: 'True accountability shows up in concrete behavioral change, not repeated verbal apologies.', action: 'Note this as high integrity and foster a light two-way feedback loop.' },
+        p8: { short: 'Belittles career goals & achievements', text: 'They often make jokes that downplay your career targets or learning ambitions in front of friends.', label: 'Red Flag • High Risk', reason: 'Public belittling sarcasm signals unhealthy competition or insecurity about a partner’s growth.', action: 'Address it directly in private. If the pattern repeats, re-evaluate relationship viability.' },
+        p9: { short: 'Open about basic financial habits', text: 'They are willing to discuss lifestyle expectations, date budgets, and saving habits objectively.', label: 'Green Flag • Healthy', reason: 'Financial transparency prevents one of the biggest long-term relationship stressors.', action: 'Continue proportional financial openness aligned with your current relationship stage.' },
+        p10: { short: 'Frequently compares you to an ex', text: 'In several discussions, they still compare how you act to their former partner.', label: 'Yellow Flag • Needs Clarification', reason: 'Repeated comparisons suggest emotional closure from the previous relationship may be incomplete.', action: 'State clearly that you want to be evaluated as a whole individual, not compared to the past.' },
+        p11: { short: 'Love bombing early then pulling away', text: 'Makes grand future promises in week one, then turns cold once you reciprocate interest.', label: 'Red Flag • High Risk', reason: 'Rapid idealization followed by withdrawal creates exhausting intermittent-reinforcement loops.', action: 'Step back from chasing and evaluate medium-term consistency before investing further.' },
+        p12: { short: 'Keeps internal conflicts private', text: 'During arguments, they never air your private issues on social media or group chats.', label: 'Green Flag • Healthy', reason: 'Protecting conflict privacy safeguards mutual dignity and long-term emotional safety.', action: 'Maintain the agreement that internal issues stay private or go to a neutral professional if needed.' }
+      };
+
+      function getLocalizedPreset(p) {
+        if (state.lang !== 'en' || !EN_PRESETS[p.id]) return p;
+        return { ...p, ...EN_PRESETS[p.id] };
+      }
+
       function analyzeCustomText(text) {
         const lower = text.toLowerCase();
-        const redKeywords = ['silent treatment', 'mendiamkan', 'kasar', 'bentak', 'ancaman', 'password', 'lacak', 'mengontrol', 'cemburu buta', 'bohong', 'selingkuh', 'gaslight', 'merendahkan', 'love bomb', 'paksa', 'manipulasi', 'marah-marah'];
-        const greenKeywords = ['mendengarkan', 'jujur', 'konsisten', 'menghargai', 'batasan', 'terbuka', 'minta maaf', 'memperbaiki', 'aman', 'diskusi', 'kompromi', 'support', 'mendukung', 'transparan'];
-        const yellowKeywords = ['batal', 'terserah', 'sibuk', 'ragu', 'banding', 'mantan', 'bingung', 'belum siap', 'jalani aja', 'jarang', 'dingin'];
+        const redKeywords = ['silent treatment', 'mendiamkan', 'kasar', 'bentak', 'ancaman', 'password', 'lacak', 'mengontrol', 'cemburu buta', 'bohong', 'selingkuh', 'gaslight', 'merendahkan', 'love bomb', 'paksa', 'manipulasi', 'marah-marah', 'control', 'threat', 'lie', 'cheat', 'manipulat', 'yell', 'isolate'];
+        const greenKeywords = ['mendengarkan', 'jujur', 'konsisten', 'menghargai', 'batasan', 'terbuka', 'minta maaf', 'memperbaiki', 'aman', 'diskusi', 'kompromi', 'support', 'mendukung', 'transparan', 'listen', 'honest', 'consistent', 'respect', 'boundar', 'apologiz', 'safe'];
+        const yellowKeywords = ['batal', 'terserah', 'sibuk', 'ragu', 'banding', 'mantan', 'bingung', 'belum siap', 'jalani aja', 'jarang', 'dingin', 'cancel', 'busy', 'doubt', 'compare', 'confused', 'cold'];
 
         const redHits = redKeywords.filter(k => lower.includes(k)).length;
         const greenHits = greenKeywords.filter(k => lower.includes(k)).length;
@@ -3068,25 +3558,43 @@
         if (redHits > greenHits && redHits >= 1) {
           return {
             flag: 'red',
-            label: 'Red Flag • Berisiko',
-            reason: 'Deskripsi mengandung indikator pelanggaran batasan personal, kontrol berlebih, atau pola komunikasi destruktif yang berisiko menurunkan keamanan emosional.',
-            action: 'Dokumentasikan frekuensi kejadiannya, pasang batasan tegas secara verbal, dan evaluasi apakah perilaku tersebut berubah setelah dikomunikasikan.'
+            label: L('Red Flag • Berisiko', 'Red Flag • High Risk'),
+            reason: L(
+              'Deskripsi mengandung indikator pelanggaran batasan personal, kontrol berlebih, atau pola komunikasi destruktif yang berisiko menurunkan keamanan emosional.',
+              'The description contains indicators of boundary violations, excessive control, or destructive communication that risk eroding emotional safety.'
+            ),
+            action: L(
+              'Dokumentasikan frekuensi kejadiannya, pasang batasan tegas secara verbal, dan evaluasi apakah perilaku tersebut berubah setelah dikomunikasikan.',
+              'Document the frequency, state a firm verbal boundary, and evaluate whether behavior changes once addressed.'
+            )
           };
         }
         if (greenHits > redHits && greenHits >= 1) {
           return {
             flag: 'green',
-            label: 'Green Flag • Sehat',
-            reason: 'Pola yang Anda catat menunjukkan adanya regulasi emosi, keterbukaan komunikasi, atau penghormatan terhadap otonomi dalam sistem hubungan.',
-            action: 'Pertahankan dinamika positif ini dan berikan umpan balik apresiatif agar kebiasaan sehat tersebut terus terkalibrasi.'
+            label: L('Green Flag • Sehat', 'Green Flag • Healthy'),
+            reason: L(
+              'Pola yang Anda catat menunjukkan adanya regulasi emosi, keterbukaan komunikasi, atau penghormatan terhadap otonomi dalam sistem hubungan.',
+              'The observed pattern reflects emotional regulation, open communication, or respect for autonomy within the relationship system.'
+            ),
+            action: L(
+              'Pertahankan dinamika positif ini dan berikan umpan balik apresiatif agar kebiasaan sehat tersebut terus terkalibrasi.',
+              'Reinforce this positive dynamic with appreciative feedback so healthy habits remain well-calibrated.'
+            )
           };
         }
         if (yellowHits >= 1 || text.length > 0) {
           return {
             flag: 'yellow',
-            label: 'Yellow Flag • Perlu Observasi / Klarifikasi',
-            reason: 'Perilaku ini belum tentu destruktif secara mutlak, namun mengandung ambiguitas atau ketidaksinkronan konteks yang perlu diuji melalui dialog langsung.',
-            action: 'Ajukan pertanyaan klarifikasi berbasis fakta tanpa menuduh, lalu amati konsistensi responsnya dalam 2–3 minggu ke depan.'
+            label: L('Yellow Flag • Perlu Observasi / Klarifikasi', 'Yellow Flag • Needs Observation / Clarification'),
+            reason: L(
+              'Perilaku ini belum tentu destruktif secara mutlak, namun mengandung ambiguitas atau ketidaksinkronan konteks yang perlu diuji melalui dialog langsung.',
+              'This behavior is not necessarily destructive on its own, but carries ambiguity or context mismatch that should be tested via direct dialogue.'
+            ),
+            action: L(
+              'Ajukan pertanyaan klarifikasi berbasis fakta tanpa menuduh, lalu amati konsistensi responsnya dalam 2–3 minggu ke depan.',
+              'Ask fact-based clarifying questions without accusing, then observe response consistency over the next 2–3 weeks.'
+            )
           };
         }
         return null;
@@ -3113,7 +3621,7 @@
             <div class="flag-badge ${cls}">${result.label}</div>
             <div style="font-size:0.84rem;color:var(--text-secondary);font-style:italic;margin-bottom:10px;">"${escapeHtml(sourceText)}"</div>
             <div class="analysis-block">
-              <h4>Alasan Psikologis & Logis</h4>
+              <h4>${L('Alasan Psikologis & Logis', 'Psychological & Logical Reasoning')}</h4>
               <p>${result.reason}</p>
             </div>
             <div class="analysis-block">
@@ -3121,7 +3629,7 @@
               <p>${result.action}</p>
             </div>
             <div style="margin-top:14px;">
-              <button type="button" class="btn btn-secondary" id="saveFlagToJournalBtn">Catat ke Observation Journal</button>
+              <button type="button" class="btn btn-secondary" id="saveFlagToJournalBtn">${L('Catat ke Observation Journal', 'Log to Observation Journal')}</button>
             </div>
           </div>
         `;
@@ -3129,7 +3637,7 @@
           const rating = result.flag === 'green' ? 5 : result.flag === 'yellow' ? 3 : 1;
           state.journal.unshift({
             id: `j-${Date.now()}`,
-            title: result.short || `Analisis ${result.label}`,
+            title: result.short || `${L('Analisis', 'Analysis')} ${result.label}`,
             source: 'Lingkungan',
             tags: ['flag-scanner', result.flag],
             conclusion: `${sourceText} — ${result.reason} (${result.action})`,
@@ -3138,7 +3646,7 @@
           });
           saveState();
           renderJournal();
-          showToast('Pola dicatat ke Observation Journal');
+          showToast(L('Pola dicatat ke Observation Journal', 'Pattern logged to Observation Journal'));
         });
       }
 
@@ -3156,7 +3664,7 @@
         `;
 
         if (!state.scanHistory.length) {
-          list.innerHTML = `<div class="empty-state" style="padding:16px;">Belum ada perilaku yang dianalisis.</div>`;
+          list.innerHTML = `<div class="empty-state" style="padding:16px;">${L('Belum ada perilaku yang dianalisis.', 'No behaviors analyzed yet.')}</div>`;
           return;
         }
         list.innerHTML = state.scanHistory.slice(0, 8).map(item => `
@@ -3173,7 +3681,8 @@
       function initScanner() {
         const container = document.getElementById('presetPills');
         container.innerHTML = '';
-        PRESET_FLAGS.forEach(p => {
+        PRESET_FLAGS.forEach(rawP => {
+          const p = getLocalizedPreset(rawP);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'preset-pill';
@@ -3201,9 +3710,9 @@
         state.journal.forEach(j => (j.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
         const topTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => `#${e[0]}`);
         bar.innerHTML = `
-          <div class="insight-stat"><span>Total Studi Kasus</span><strong>${total} Catatan</strong></div>
-          <div class="insight-stat"><span>Rata-rata Kesehatan</span><strong>${avg} / 5.0</strong></div>
-          <div class="insight-stat"><span>Pola Teratas</span><strong style="font-size:0.86rem;">${topTags.length ? topTags.join(', ') : '-'}</strong></div>
+          <div class="insight-stat"><span>${L('Total Studi Kasus', 'Total Case Studies')}</span><strong>${total} ${L('Catatan', 'Entries')}</strong></div>
+          <div class="insight-stat"><span>${L('Rata-rata Kesehatan', 'Average Health')}</span><strong>${avg} / 5.0</strong></div>
+          <div class="insight-stat"><span>${L('Pola Teratas', 'Top Patterns')}</span><strong style="font-size:0.86rem;">${topTags.length ? topTags.join(', ') : '-'}</strong></div>
         `;
       }
 
@@ -3223,7 +3732,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `preset-pill ${activeTagFilter === tag ? 'active' : ''}`;
-          btn.textContent = tag === 'Semua' ? 'Semua Tag' : `#${tag}`;
+          btn.textContent = tag === 'Semua' ? L('Semua Tag', 'All Tags') : `#${tag}`;
           btn.addEventListener('click', () => {
             activeTagFilter = tag;
             renderJournal();
@@ -3243,7 +3752,7 @@
 
         const list = document.getElementById('journalList');
         if (!filtered.length) {
-          list.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Belum ada catatan yang cocok dengan filter saat ini.</div>`;
+          list.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${L('Belum ada catatan yang cocok dengan filter saat ini.', 'No entries match the current filter.')}</div>`;
           return;
         }
 
@@ -3325,6 +3834,8 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
+      document.getElementById('langToggleBtn').addEventListener('click', toggleLanguage);
+      document.getElementById('mobileLangBtn').addEventListener('click', toggleLanguage);
       document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
       document.getElementById('mobileThemeBtn').addEventListener('click', toggleTheme);
 
@@ -3543,25 +4054,16 @@
         localStorage.removeItem(STORAGE_KEY);
         state = clone(DEFAULT_STATE);
         saveState();
-        applyTheme();
         switchTab('audit');
-        renderAudit();
-        renderSimulator();
-        renderScanHistory();
         resetJournalFormMode();
-        renderJournal();
+        applyLanguage();
         resetModal.classList.remove('open');
-        showToast('Seluruh data berhasil direset');
+        showToast(L('Seluruh data berhasil direset', 'All data has been reset'));
       });
 
       // Initial Render
-      applyTheme();
+      applyLanguage();
       switchTab(state.activeTab || 'audit');
-      renderAudit();
-      renderSimulator();
-      initScanner();
-      renderScanHistory();
-      renderJournal();
     })();
   </script>
 </body>
