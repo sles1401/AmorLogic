@@ -1407,8 +1407,117 @@
       background: var(--accent-indigo-soft);
     }
 
+    /* v2.0 Additions */
+    .phase-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .phase-node {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .phase-node:hover {
+      border-color: var(--accent-indigo);
+      transform: translateY(-2px);
+    }
+
+    .phase-node.active {
+      background: var(--accent-indigo-soft);
+      border-color: var(--accent-indigo);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .phase-code {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-indigo);
+      margin-bottom: 4px;
+    }
+
+    .phase-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .energy-meter-wrap {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .energy-stack-bar {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--border-color);
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0;
+    }
+
+    .energy-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .playbook-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phrase-box {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent-indigo);
+      padding: 10px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+    }
+
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    @media (max-width: 980px) {
+      .phase-stepper, .playbook-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     @media (max-width: 768px) {
-      .insights-bar {
+      .insights-bar, .phase-stepper, .playbook-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1481,7 +1590,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
       </div>
       <div>
-        <div style="font-size:0.95rem;font-weight:700;line-height:1.15;">AmorLogic</div>
+        <div style="font-size:0.95rem;font-weight:700;line-height:1.15;">AmorLogic <span style="font-size:0.7rem;color:var(--accent-indigo);">v2.0</span></div>
         <div style="font-size:0.68rem;color:var(--text-muted);">Relationship System Lab</div>
       </div>
     </div>
@@ -1500,10 +1609,14 @@
   </header>
 
   <nav class="mobile-tabs" id="mobileTabs">
-    <button class="mobile-tab active" data-tab="audit">1. Self-Audit</button>
-    <button class="mobile-tab" data-tab="simulator">2. Simulator</button>
-    <button class="mobile-tab" data-tab="scanner">3. Flag Scanner</button>
-    <button class="mobile-tab" data-tab="journal">4. Journal</button>
+    <button class="mobile-tab active" data-tab="audit">01. Self-Audit</button>
+    <button class="mobile-tab" data-tab="phasemap">02. Phase Map</button>
+    <button class="mobile-tab" data-tab="energy">03. Energy Calc</button>
+    <button class="mobile-tab" data-tab="assumptions">04. Assumptions</button>
+    <button class="mobile-tab" data-tab="simulator">05. Simulator</button>
+    <button class="mobile-tab" data-tab="scanner">06. Flag Scanner</button>
+    <button class="mobile-tab" data-tab="playbook">07. Playbook</button>
+    <button class="mobile-tab" data-tab="journal">08. Reflection Log</button>
   </nav>
 
   <div class="app-shell">
@@ -1515,7 +1628,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </div>
           <div class="brand-text">
-            <h1>AmorLogic</h1>
+            <h1>AmorLogic <span style="font-size:0.72rem;color:var(--accent-indigo);font-weight:600;">v2.0</span></h1>
             <span>Relationship System Lab</span>
           </div>
         </div>
@@ -1523,23 +1636,43 @@
         <div class="nav-label">Modul Lab</div>
         <nav class="nav-list" id="desktopNav">
           <button class="nav-btn active" data-tab="audit">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 22v-2"/><path d="m17 20.66-1-1.73"/><path d="M11 10.27 7 3.34"/><path d="m20.66 17-1.73-1"/><path d="m3.34 7 1.73 1"/><path d="M14 12h8"/><path d="M2 12h2"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m17 3.34-1 1.73"/><path d="m11 13.73-4 6.93"/></svg>
-            <span>Self-Audit & Boundary</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 22v-2"/><path d="M14 12h8"/><path d="M2 12h2"/></svg>
+            <span>Self-Audit &amp; Boundary</span>
             <span class="nav-badge">01</span>
           </button>
-          <button class="nav-btn" data-tab="simulator">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
-            <span>Scenario Simulator</span>
+          <button class="nav-btn" data-tab="phasemap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+            <span>Phase Map</span>
             <span class="nav-badge">02</span>
           </button>
-          <button class="nav-btn" data-tab="scanner">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-            <span>Flag Pattern Scanner</span>
+          <button class="nav-btn" data-tab="energy">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Energy Calculator</span>
             <span class="nav-badge">03</span>
           </button>
+          <button class="nav-btn" data-tab="assumptions">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></svg>
+            <span>Assumption Check</span>
+            <span class="nav-badge">04</span>
+          </button>
+          <button class="nav-btn" data-tab="simulator">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+            <span>Scenario Simulator</span>
+            <span class="nav-badge">05</span>
+          </button>
+          <button class="nav-btn" data-tab="scanner">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            <span>Flag Pattern Scanner</span>
+            <span class="nav-badge">06</span>
+          </button>
+          <button class="nav-btn" data-tab="playbook">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            <span>De-escalation Playbook</span>
+            <span class="nav-badge">07</span>
+          </button>
           <button class="nav-btn" data-tab="journal">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-            <span>Observation Journal</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span>Reflection Log</span>
             <span class="nav-badge" id="journalCountBadge">0</span>
           </button>
         </nav>
@@ -1730,7 +1863,122 @@
         </div>
       </section>
 
-      <!-- MODUL 2: RELATIONSHIP SCENARIO SIMULATOR -->
+      <!-- MODUL 2: STATE TRANSITION & PHASE MAP -->
+      <section class="module-panel" id="panel-phasemap">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker" data-i18n="pm.kicker">Modul 02 • State Transition &amp; Phase Map</div>
+            <h2 class="module-title" data-i18n="pm.title">Alur Fase Hubungan</h2>
+            <p class="module-subtitle" data-i18n="pm.subtitle">Petakan tahapan perkembangan relasi secara bertahap agar keputusan komitmen tetap selaras dengan data observasi nyata, bukan terburu-buru.</p>
+          </div>
+        </div>
+        <div class="phase-stepper" id="phaseStepper"></div>
+        <div class="card" id="phaseDetailCard"></div>
+      </section>
+
+      <!-- MODUL 3: BOUNDARY & ENERGY COST CALCULATOR -->
+      <section class="module-panel" id="panel-energy">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker" data-i18n="ec.kicker">Modul 03 • Resource Allocation</div>
+            <h2 class="module-title" data-i18n="ec.title">Boundary &amp; Energy Cost Calculator</h2>
+            <p class="module-subtitle" data-i18n="ec.subtitle">Simulasikan alokasi waktu dan kapasitas energi mingguan saat ada komitmen relasi baru yang masuk ke rutinitas Anda.</p>
+          </div>
+        </div>
+
+        <div class="grid-sidebar-layout">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title" data-i18n="ec.inputTitle">Parameter Alokasi Mingguan</div>
+                <div class="card-desc" data-i18n="ec.inputDesc">Geser slider dalam satuan jam per minggu.</div>
+              </div>
+            </div>
+            <div class="param-group">
+              <div class="slider-item">
+                <div class="slider-top">
+                  <span class="slider-label" data-i18n="ec.freeHours">Waktu Luang Mingguan Tersedia</span>
+                  <span class="slider-value" id="val-ecFree">28 jam</span>
+                </div>
+                <input type="range" min="5" max="50" value="28" class="range-input" id="slider-ecFree" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top">
+                  <span class="slider-label" data-i18n="ec.restHours">Kebutuhan Istirahat &amp; Pemulihan Diri</span>
+                  <span class="slider-value" id="val-ecRest">10 jam</span>
+                </div>
+                <input type="range" min="0" max="30" value="10" class="range-input" id="slider-ecRest" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top">
+                  <span class="slider-label" data-i18n="ec.focusHours">Ruang Pribadi &amp; Fokus Target Harian</span>
+                  <span class="slider-value" id="val-ecFocus">8 jam</span>
+                </div>
+                <input type="range" min="0" max="30" value="8" class="range-input" id="slider-ecFocus" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top">
+                  <span class="slider-label" data-i18n="ec.relHours">Perkiraan Porsi Waktu untuk Relasi</span>
+                  <span class="slider-value" id="val-ecRel">8 jam</span>
+                </div>
+                <input type="range" min="0" max="35" value="8" class="range-input" id="slider-ecRel" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="energyResultCard"></div>
+        </div>
+      </section>
+
+      <!-- MODUL 4: ASSUMPTION VS. REALITY CHECK -->
+      <section class="module-panel" id="panel-assumptions">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker" data-i18n="as.kicker">Modul 04 • Cognitive Calibration</div>
+            <h2 class="module-title" data-i18n="as.title">Assumption vs. Reality Check</h2>
+            <p class="module-subtitle" data-i18n="as.subtitle">Uji asumsi atau ekspektasi tersembunyi tentang hubungan dan bandingkan dengan perspektif realistis agar tidak terjebak bias.</p>
+          </div>
+        </div>
+
+        <div class="grid-sidebar-layout">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title" data-i18n="as.formTitle">Uji Asumsi Baru</div>
+                <div class="card-desc" data-i18n="as.formDesc">Tuliskan asumsi awal lalu rumuskan perspektif alternatifnya.</div>
+              </div>
+            </div>
+            <form class="form-grid" id="assumptionForm">
+              <div>
+                <label class="field-label" for="a-initial" data-i18n="as.initLabel">Asumsi / Ekspektasi Awal</label>
+                <textarea class="textarea-field" id="a-initial" data-i18n-placeholder="as.initPh" placeholder="Misal: Pasangan yang peduli harusnya langsung peka tanpa perlu saya jelaskan..." required></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="a-reality" data-i18n="as.realLabel">Perspektif Realistis / Alternatif</label>
+                <textarea class="textarea-field" id="a-reality" data-i18n-placeholder="as.realPh" placeholder="Misal: Setiap orang punya latar belakang berbeda; komunikasi eksplisit jauh lebih adil daripada menguji kepekaan..." required></textarea>
+              </div>
+              <div>
+                <label class="field-label" for="a-status" data-i18n="as.statusLabel">Status Evaluasi</label>
+                <select class="select-field" id="a-status">
+                  <option value="Masih Diuji">Masih Diuji</option>
+                  <option value="Terkoreksi">Terkoreksi</option>
+                  <option value="Perlu Observasi Lanjut">Perlu Observasi Lanjut</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" data-i18n="as.submitBtn">Simpan Uji Asumsi</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:16px;">
+              <div class="chip-wrap" id="assumptionFilters"></div>
+            </div>
+            <div class="history-list" id="assumptionList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODUL 5: RELATIONSHIP SCENARIO SIMULATOR -->
       <section class="module-panel" id="panel-simulator">
         <div class="module-header">
           <div>
@@ -1842,13 +2090,31 @@
         </div>
       </section>
 
-      <!-- MODUL 4: OBSERVATION & REFLECTION JOURNAL -->
+      <!-- MODUL 7: CONFLICT DE-ESCALATION PLAYBOOK -->
+      <section class="module-panel" id="panel-playbook">
+        <div class="module-header">
+          <div>
+            <div class="module-kicker" data-i18n="pb.kicker">Modul 07 • Structured Protocol</div>
+            <h2 class="module-title" data-i18n="pb.title">Conflict De-escalation Playbook</h2>
+            <p class="module-subtitle" data-i18n="pb.subtitle">Panduan 4 langkah terstruktur saat menghadapi perbedaan pendapat atau miskomunikasi agar diskusi tetap aman dan produktif.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select class="select-field" id="playbookStyleSelect" style="width:auto;">
+              <option value="direct">Gaya: Direct &amp; Logis</option>
+              <option value="empathetic">Gaya: Empatik &amp; Lembut</option>
+            </select>
+          </div>
+        </div>
+        <div class="playbook-grid" id="playbookGrid"></div>
+      </section>
+
+      <!-- MODUL 8: VERSIONED REFLECTION LOG -->
       <section class="module-panel" id="panel-journal">
         <div class="module-header">
           <div>
-            <div class="module-kicker" data-i18n="m4.kicker">Modul 04 • Case Study Database</div>
-            <h2 class="module-title">Observation &amp; Reflection Journal</h2>
-            <p class="module-subtitle" data-i18n="m4.subtitle">Bangun basis data pembelajaran dari buku, film, atau observasi dinamika hubungan di sekitar Anda secara terstruktur.</p>
+            <div class="module-kicker" data-i18n="m4.kicker">Modul 08 • Versioned Reflection Log</div>
+            <h2 class="module-title" data-i18n="m4.title">Versioned Reflection Log</h2>
+            <p class="module-subtitle" data-i18n="m4.subtitle">Catat evolusi cara pandang Anda dari waktu ke waktu dengan penanda versi (v1.0, v1.1, v2.0), tag, dan ekspor database.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
@@ -1870,23 +2136,38 @@
 
               <form class="form-grid" id="journalForm">
                 <div>
-                  <label class="field-label" for="j-title" data-i18n="m4.titleLabel">Judul Kasus</label>
+                  <label class="field-label" for="j-title" data-i18n="m4.titleLabel">Topik Utama / Judul Kasus</label>
                   <input type="text" class="input-field" id="j-title" data-i18n-placeholder="m4.titlePh" placeholder="Misal: Pola Push-Pull di Fase Awal" required />
                 </div>
 
-                <div>
-                  <label class="field-label" for="j-source" data-i18n="m4.sourceLabel">Sumber Observasi</label>
-                  <select class="select-field" id="j-source">
-                    <option value="Buku" data-i18n="m4.srcBook">Buku</option>
-                    <option value="Film / Serial" data-i18n="m4.srcFilm">Film / Serial</option>
-                    <option value="Lingkungan" data-i18n="m4.srcEnv">Lingkungan</option>
-                    <option value="Pengalaman Pribadi" data-i18n="m4.srcSelf">Pengalaman Pribadi</option>
-                  </select>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div>
+                    <label class="field-label" for="j-version" data-i18n="m4.verLabel">Versi Pemahaman</label>
+                    <select class="select-field" id="j-version">
+                      <option value="v1.0">v1.0</option>
+                      <option value="v1.1">v1.1</option>
+                      <option value="v2.0" selected>v2.0</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="j-source" data-i18n="m4.sourceLabel">Sumber Observasi</label>
+                    <select class="select-field" id="j-source">
+                      <option value="Buku" data-i18n="m4.srcBook">Buku</option>
+                      <option value="Film / Serial" data-i18n="m4.srcFilm">Film / Serial</option>
+                      <option value="Lingkungan" data-i18n="m4.srcEnv">Lingkungan</option>
+                      <option value="Pengalaman Pribadi" data-i18n="m4.srcSelf">Pengalaman Pribadi</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div>
                   <label class="field-label" for="j-tags" data-i18n="m4.tagsLabel">Pola yang Ditemukan (pisahkan dengan koma)</label>
                   <input type="text" class="input-field" id="j-tags" data-i18n-placeholder="m4.tagsPh" placeholder="komunikasi, batasan, attachment, konsistensi" />
+                </div>
+
+                <div>
+                  <label class="field-label" for="j-shift" data-i18n="m4.shiftLabel">Ringkasan Perubahan Cara Pandang</label>
+                  <input type="text" class="input-field" id="j-shift" data-i18n-placeholder="m4.shiftPh" placeholder="Dulu mengira X -> Kini paham bahwa Y" />
                 </div>
 
                 <div>
@@ -1919,6 +2200,12 @@
             <div class="card" style="margin-bottom:16px;">
               <div class="journal-toolbar" style="margin-bottom:10px;">
                 <input type="text" class="input-field" id="journalSearch" data-i18n-placeholder="m4.searchPh" placeholder="Cari judul, sumber, atau kesimpulan..." style="flex:1;min-width:190px;" />
+                <select class="select-field" id="journalVersionFilter" style="width:auto;">
+                  <option value="Semua">Semua Versi</option>
+                  <option value="v1.0">v1.0</option>
+                  <option value="v1.1">v1.1</option>
+                  <option value="v2.0">v2.0</option>
+                </select>
               </div>
               <div class="chip-wrap" id="journalTagFilters"></div>
             </div>
@@ -1973,24 +2260,49 @@
         { id: 'db6', label: 'Keterbukaan Terhadap Diskusi Logis', checked: false, custom: false }
       ];
 
+      const DEFAULT_ASSUMPTIONS = [
+        {
+          id: 'as-1',
+          initial: 'Pasangan yang benar-benar peduli harusnya langsung peka tanpa perlu saya jelaskan.',
+          reality: 'Setiap orang punya pola pikir dan latar belakang berbeda; komunikasi eksplisit jauh lebih adil daripada menguji kepekaan.',
+          status: 'Terkoreksi'
+        },
+        {
+          id: 'as-2',
+          initial: 'Butuh waktu sendiri (Me-Time) berarti perasaan terhadap pasangan mulai berkurang.',
+          reality: 'Kebutuhan ruang pribadi adalah mekanisme pemulihan energi yang sehat agar interaksi bersama tetap berkualitas.',
+          status: 'Terkoreksi'
+        },
+        {
+          id: 'as-3',
+          initial: 'Hubungan yang cocok seharusnya minim atau tidak pernah ada perbedaan pendapat.',
+          reality: 'Gesekan adalah sinyal kalibrasi sistem; yang menentukan kesehatan relasi adalah cara menyelesaikan perbedaan tersebut.',
+          status: 'Masih Diuji'
+        }
+      ];
+
       const DEFAULT_JOURNAL = [
         {
           id: 'j-seed-1',
+          version: 'v1.0',
           title: 'Asimetri Ekspektasi di Fase Awal',
           source: 'Lingkungan',
           tags: ['konsistensi', 'ekspektasi', 'komunikasi'],
+          shift: 'Dulu mengira intensitas chat = keseriusan -> Kini paham konsistensi jauh lebih penting',
           conclusion: 'Intensitas komunikasi yang terlalu tinggi di 2 minggu pertama sering menciptakan ilusi kedekatan yang tidak sebanding dengan pengenalan karakter nyata.',
           rating: 2,
-          createdAt: '2026-12-01'
+          createdAt: '2026-12-01 19:30'
         },
         {
           id: 'j-seed-2',
+          version: 'v2.0',
           title: 'Konflik Produktif dengan Aturan Time-Out',
           source: 'Buku',
           tags: ['konflik', 'regulasi', 'batasan'],
+          shift: 'Dulu memaksa selesai saat itu juga -> Kini paham jeda 20 menit menjaga kualitas diskusi',
           conclusion: 'Menyepakati jeda 20 menit saat emosi memuncak mencegah eskalasi defensif sekaligus menjaga kepastian bahwa diskusi tetap akan dilanjutkan.',
           rating: 5,
-          createdAt: '2026-12-03'
+          createdAt: '2026-12-03 21:15'
         }
       ];
 
@@ -2016,6 +2328,21 @@
             conflict: 55
           }
         },
+        phaseMap: {
+          activePhaseId: 'phase-1',
+          checkedQuestions: {}
+        },
+        energyCalc: {
+          freeHours: 28,
+          restHours: 10,
+          focusHours: 8,
+          relHours: 8
+        },
+        assumptions: DEFAULT_ASSUMPTIONS,
+        playbook: {
+          style: 'direct',
+          customNotes: {}
+        },
         simulator: {
           activeScenarioId: 'pdkt-lovebomb',
           stepIndex: 0,
@@ -2035,11 +2362,21 @@
         return JSON.parse(JSON.stringify(obj));
       }
 
+      function migrateJournalEntry(j) {
+        return {
+          ...j,
+          version: j.version || 'v1.0',
+          shift: j.shift || '',
+          createdAt: j.createdAt || new Date().toISOString().slice(0, 16).replace('T', ' ')
+        };
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return clone(DEFAULT_STATE);
           const parsed = JSON.parse(raw);
+          const rawJournal = Array.isArray(parsed.journal) ? parsed.journal : clone(DEFAULT_JOURNAL);
           return {
             ...clone(DEFAULT_STATE),
             ...parsed,
@@ -2048,10 +2385,22 @@
               ...(parsed.audit || {}),
               partner: { ...clone(DEFAULT_STATE.audit.partner), ...((parsed.audit && parsed.audit.partner) || {}) }
             },
+            phaseMap: {
+              ...clone(DEFAULT_STATE.phaseMap),
+              ...(parsed.phaseMap || {}),
+              checkedQuestions: { ...((parsed.phaseMap && parsed.phaseMap.checkedQuestions) || {}) }
+            },
+            energyCalc: { ...clone(DEFAULT_STATE.energyCalc), ...(parsed.energyCalc || {}) },
+            assumptions: Array.isArray(parsed.assumptions) ? parsed.assumptions : clone(DEFAULT_ASSUMPTIONS),
+            playbook: {
+              ...clone(DEFAULT_STATE.playbook),
+              ...(parsed.playbook || {}),
+              customNotes: { ...((parsed.playbook && parsed.playbook.customNotes) || {}) }
+            },
             simulator: { ...clone(DEFAULT_STATE.simulator), ...(parsed.simulator || {}) },
             simHistory: Array.isArray(parsed.simHistory) ? parsed.simHistory : [],
             scanHistory: Array.isArray(parsed.scanHistory) ? parsed.scanHistory : [],
-            journal: Array.isArray(parsed.journal) ? parsed.journal : clone(DEFAULT_JOURNAL)
+            journal: rawJournal.map(migrateJournalEntry)
           };
         } catch {
           return clone(DEFAULT_STATE);
@@ -2097,12 +2446,12 @@
           'm1.pCareer': 'Prioritas Karier Pasangan',
           'm1.pComm': 'Gaya Komunikasi Pasangan',
           'm1.pConflict': 'Toleransi Konflik Pasangan',
-          'm2.kicker': 'Modul 02 • Interactive Decision Tree',
+          'm2.kicker': 'Modul 05 • Interactive Decision Tree',
           'm2.subtitle': 'Uji respons komunikasi Anda pada skenario nyata dan amati dampaknya terhadap keamanan emosional, kepercayaan, dan beban energi.',
           'm2.histTitle': 'Riwayat Simulasi Selesai',
           'm2.histDesc': 'Rekam jejak skor akhir dari skenario yang telah Anda selesaikan.',
           'm2.clearHist': 'Bersihkan Riwayat',
-          'm3.kicker': 'Modul 03 • Pattern Scanner',
+          'm3.kicker': 'Modul 06 • Pattern Scanner',
           'm3.subtitle': 'Evaluasi perilaku atau situasi spesifik secara objektif untuk membedakan dinamika sehat, area abu-abu, dan sinyal risiko sistemik.',
           'm3.inputDesc': 'Ketik situasi yang ingin dianalisis atau pilih salah satu preset studi kasus di bawah.',
           'm3.placeholder': 'Contoh: Dia selalu marah dan mendiamkan saya selama 2 hari setiap kali saya butuh waktu sendiri bersama teman...',
@@ -2112,14 +2461,16 @@
           'm3.empty': 'Pilih preset kasus atau masukkan deskripsi perilaku untuk melihat analisis psikologis, klasifikasi flag, dan tindakan yang disarankan.',
           'm3.trackerDesc': 'Pantau frekuensi pola yang pernah Anda analisis.',
           'm3.clearLog': 'Hapus Log',
-          'm4.kicker': 'Modul 04 • Case Study Database',
-          'm4.subtitle': 'Bangun basis data pembelajaran dari buku, film, atau observasi dinamika hubungan di sekitar Anda secara terstruktur.',
+          'm4.kicker': 'Modul 08 • Versioned Reflection Log',
+          'm4.title': 'Versioned Reflection Log',
+          'm4.subtitle': 'Catat evolusi cara pandang Anda dari waktu ke waktu dengan penanda versi (v1.0, v1.1, v2.0), tag, dan ekspor database.',
           'm4.importJson': 'Impor JSON',
           'm4.exportJson': 'Ekspor JSON',
           'm4.exportMd': 'Ekspor Markdown',
-          'm4.formDesc': 'Catat pola dinamika dan kesimpulan logis yang Anda temukan.',
-          'm4.titleLabel': 'Judul Kasus',
+          'm4.formDesc': 'Catat pola dinamika, versi pemahaman, dan kesimpulan logis Anda.',
+          'm4.titleLabel': 'Topik Utama / Judul Kasus',
           'm4.titlePh': 'Misal: Pola Push-Pull di Fase Awal',
+          'm4.verLabel': 'Versi Pemahaman',
           'm4.sourceLabel': 'Sumber Observasi',
           'm4.srcBook': 'Buku',
           'm4.srcFilm': 'Film / Serial',
@@ -2127,14 +2478,42 @@
           'm4.srcSelf': 'Pengalaman Pribadi',
           'm4.tagsLabel': 'Pola yang Ditemukan (pisahkan dengan koma)',
           'm4.tagsPh': 'komunikasi, batasan, attachment, konsistensi',
+          'm4.shiftLabel': 'Ringkasan Perubahan Cara Pandang',
+          'm4.shiftPh': 'Dulu mengira X -> Kini paham bahwa Y',
           'm4.concLabel': 'Kesimpulan Logis',
           'm4.concPh': 'Apa akar masalah atau mekanisme sehat yang membuat dinamika ini berhasil/gagal?',
           'm4.ratingLabel': 'Rating Kesehatan Dinamika (1–5)',
           'm4.searchPh': 'Cari judul, sumber, atau kesimpulan...',
+          'pm.kicker': 'Modul 02 • State Transition & Phase Map',
+          'pm.title': 'Alur Fase Hubungan',
+          'pm.subtitle': 'Petakan tahapan perkembangan relasi secara bertahap agar keputusan komitmen tetap selaras dengan data observasi nyata, bukan terburu-buru.',
+          'ec.kicker': 'Modul 03 • Resource Allocation',
+          'ec.title': 'Boundary & Energy Cost Calculator',
+          'ec.subtitle': 'Simulasikan alokasi waktu dan kapasitas energi mingguan saat ada komitmen relasi baru yang masuk ke rutinitas Anda.',
+          'ec.inputTitle': 'Parameter Alokasi Mingguan',
+          'ec.inputDesc': 'Geser slider dalam satuan jam per minggu.',
+          'ec.freeHours': 'Waktu Luang Mingguan Tersedia',
+          'ec.restHours': 'Kebutuhan Istirahat & Pemulihan Diri',
+          'ec.focusHours': 'Ruang Pribadi & Fokus Target Harian',
+          'ec.relHours': 'Perkiraan Porsi Waktu untuk Relasi',
+          'as.kicker': 'Modul 04 • Cognitive Calibration',
+          'as.title': 'Assumption vs. Reality Check',
+          'as.subtitle': 'Uji asumsi atau ekspektasi tersembunyi tentang hubungan dan bandingkan dengan perspektif realistis agar tidak terjebak bias.',
+          'as.formTitle': 'Uji Asumsi Baru',
+          'as.formDesc': 'Tuliskan asumsi awal lalu rumuskan perspektif alternatifnya.',
+          'as.initLabel': 'Asumsi / Ekspektasi Awal',
+          'as.initPh': 'Misal: Pasangan yang peduli harusnya langsung peka tanpa perlu saya jelaskan...',
+          'as.realLabel': 'Perspektif Realistis / Alternatif',
+          'as.realPh': 'Misal: Setiap orang punya latar belakang berbeda; komunikasi eksplisit jauh lebih adil...',
+          'as.statusLabel': 'Status Evaluasi',
+          'as.submitBtn': 'Simpan Uji Asumsi',
+          'pb.kicker': 'Modul 07 • Structured Protocol',
+          'pb.title': 'Conflict De-escalation Playbook',
+          'pb.subtitle': 'Panduan 4 langkah terstruktur saat menghadapi perbedaan pendapat atau miskomunikasi agar diskusi tetap aman dan produktif.',
           'reset.title': 'Reset Semua Data Lokal?',
-          'reset.desc': 'Tindakan ini akan mengembalikan seluruh parameter Self-Audit, progres Simulator, dan database Observation Journal ke kondisi awal.',
+          'reset.desc': 'Tindakan ini akan mengembalikan seluruh parameter Self-Audit, progres Simulator, dan database Reflection Log ke kondisi awal.',
           'reset.confirm': 'Ya, Reset Semua',
-          'guide.title': 'Cara Menggunakan AmorLogic'
+          'guide.title': 'Cara Menggunakan AmorLogic v2.0'
         },
         en: {
           'nav.guide': 'User Guide',
@@ -2170,12 +2549,12 @@
           'm1.pCareer': 'Partner Career Priority',
           'm1.pComm': 'Partner Communication Style',
           'm1.pConflict': 'Partner Conflict Tolerance',
-          'm2.kicker': 'Module 02 • Interactive Decision Tree',
+          'm2.kicker': 'Module 05 • Interactive Decision Tree',
           'm2.subtitle': 'Test your communication responses in realistic scenarios and observe their impact on emotional safety, trust, and energy drain.',
           'm2.histTitle': 'Completed Simulation History',
           'm2.histDesc': 'Track final scores from the scenarios you have completed.',
           'm2.clearHist': 'Clear History',
-          'm3.kicker': 'Module 03 • Pattern Scanner',
+          'm3.kicker': 'Module 06 • Pattern Scanner',
           'm3.subtitle': 'Objectively evaluate specific behaviors or situations to distinguish healthy dynamics, gray areas, and systemic risk signals.',
           'm3.inputDesc': 'Describe a situation to analyze or pick one of the preset case studies below.',
           'm3.placeholder': 'Example: They get angry and give me the silent treatment for 2 days whenever I take alone time with friends...',
@@ -2185,14 +2564,16 @@
           'm3.empty': 'Select a preset case or enter a behavior description to view psychological reasoning, flag classification, and recommended action.',
           'm3.trackerDesc': 'Monitor the frequency of patterns you have analyzed.',
           'm3.clearLog': 'Clear Log',
-          'm4.kicker': 'Module 04 • Case Study Database',
-          'm4.subtitle': 'Build a structured learning database from books, films, or real-life relationship observations.',
+          'm4.kicker': 'Module 08 • Versioned Reflection Log',
+          'm4.title': 'Versioned Reflection Log',
+          'm4.subtitle': 'Track how your understanding evolves over time with version tags (v1.0, v1.1, v2.0), perspective shifts, and database export.',
           'm4.importJson': 'Import JSON',
           'm4.exportJson': 'Export JSON',
           'm4.exportMd': 'Export Markdown',
-          'm4.formDesc': 'Log relationship patterns and logical takeaways you discovered.',
-          'm4.titleLabel': 'Case Title',
+          'm4.formDesc': 'Log patterns, understanding version, and logical takeaways.',
+          'm4.titleLabel': 'Main Topic / Case Title',
           'm4.titlePh': 'e.g., Early-Stage Push-Pull Pattern',
+          'm4.verLabel': 'Understanding Version',
           'm4.sourceLabel': 'Observation Source',
           'm4.srcBook': 'Book',
           'm4.srcFilm': 'Film / Series',
@@ -2200,14 +2581,42 @@
           'm4.srcSelf': 'Personal Experience',
           'm4.tagsLabel': 'Observed Patterns (comma-separated)',
           'm4.tagsPh': 'communication, boundaries, attachment, consistency',
+          'm4.shiftLabel': 'Perspective Shift Summary',
+          'm4.shiftPh': 'Used to think X -> Now understand Y',
           'm4.concLabel': 'Logical Conclusion',
           'm4.concPh': 'What is the root cause or healthy mechanism behind this dynamic?',
           'm4.ratingLabel': 'Dynamic Health Rating (1–5)',
           'm4.searchPh': 'Search title, source, or conclusion...',
+          'pm.kicker': 'Module 02 • State Transition & Phase Map',
+          'pm.title': 'Relationship Phase Flow',
+          'pm.subtitle': 'Map relationship progression step by step so commitment decisions stay anchored to real observation data.',
+          'ec.kicker': 'Module 03 • Resource Allocation',
+          'ec.title': 'Boundary & Energy Cost Calculator',
+          'ec.subtitle': 'Simulate weekly time allocation and energy capacity when a new relationship commitment enters your routine.',
+          'ec.inputTitle': 'Weekly Allocation Parameters',
+          'ec.inputDesc': 'Adjust sliders in hours per week.',
+          'ec.freeHours': 'Available Weekly Free Hours',
+          'ec.restHours': 'Rest & Personal Recovery Need',
+          'ec.focusHours': 'Personal Space & Daily Goal Focus',
+          'ec.relHours': 'Estimated Time Allocated for Relationship',
+          'as.kicker': 'Module 04 • Cognitive Calibration',
+          'as.title': 'Assumption vs. Reality Check',
+          'as.subtitle': 'Test hidden assumptions or expectations about relationships and compare them with realistic alternatives.',
+          'as.formTitle': 'Test New Assumption',
+          'as.formDesc': 'Write your initial assumption and formulate an objective alternative.',
+          'as.initLabel': 'Initial Assumption / Expectation',
+          'as.initPh': 'e.g., A caring partner should just sense what I need without me explaining...',
+          'as.realLabel': 'Realistic / Alternative Perspective',
+          'as.realPh': 'e.g., Everyone has a different background; explicit communication is far fairer...',
+          'as.statusLabel': 'Evaluation Status',
+          'as.submitBtn': 'Save Assumption Check',
+          'pb.kicker': 'Module 07 • Structured Protocol',
+          'pb.title': 'Conflict De-escalation Playbook',
+          'pb.subtitle': 'A structured 4-step protocol for disagreements or miscommunication to keep dialogue safe and productive.',
           'reset.title': 'Reset All Local Data?',
-          'reset.desc': 'This will restore all Self-Audit parameters, Simulator progress, and Observation Journal entries to defaults.',
+          'reset.desc': 'This will restore all Self-Audit parameters, Simulator progress, and Reflection Log entries to defaults.',
           'reset.confirm': 'Yes, Reset All',
-          'guide.title': 'How to Use AmorLogic'
+          'guide.title': 'How to Use AmorLogic v2.0'
         }
       };
 
@@ -2230,9 +2639,13 @@
         applyTheme();
         renderGuide();
         renderAudit();
+        renderPhaseMap();
+        renderEnergyCalc();
+        renderAssumptions();
         renderSimulator();
         initScanner();
         renderScanHistory();
+        renderPlaybook();
         renderJournal();
         if (!editingJournalId) {
           document.getElementById('journalSubmitBtn').textContent = L('Simpan ke Database', 'Save to Database');
@@ -2255,79 +2668,95 @@
         if (!body) return;
         body.innerHTML = state.lang === 'en' ? `
           <p style="font-size:0.85rem;color:var(--text-secondary);">
-            <strong>AmorLogic</strong> helps you map relationship dynamics like testing a system objectively. Follow these 4 modules sequentially or jump to any module you need.
+            <strong>AmorLogic v2.0</strong> helps you map, test, and calibrate relationship dynamics objectively across 8 structured modules.
           </p>
           <div class="guide-step">
-            <div class="guide-step-title"><span class="guide-num">1</span> Self-Audit &amp; Boundary Configurator</div>
+            <div class="guide-step-title"><span class="guide-num">1</span> Self-Audit &amp; Compatibility Gap</div>
             <ul>
-              <li>Adjust the <strong>4 personal parameter sliders</strong> (<em>Me-Time</em>, <em>Career Priority</em>, <em>Communication Style</em>, <em>Conflict Tolerance</em>) and <strong>3 toggles</strong>.</li>
-              <li>Check your <strong>Non-Negotiables &amp; Dealbreakers</strong> or add custom boundaries.</li>
-              <li>Use the <strong>Compatibility Gap Analyzer</strong> to compare your parameters with a partner's estimate and copy your profile summary.</li>
+              <li>Calibrate your 4 personal sliders, 3 daily toggles, and Non-Negotiables, then compare against a partner estimate in <strong>Compatibility Gap Analyzer</strong>.</li>
             </ul>
           </div>
           <div class="guide-step">
-            <div class="guide-step-title"><span class="guide-num">2</span> Relationship Scenario Simulator</div>
+            <div class="guide-step-title"><span class="guide-num">2</span> Phase Map (State Transition)</div>
             <ul>
-              <li>Pick one of <strong>6 real-world case studies</strong> to start a branching simulation.</li>
-              <li>Choose responses (<em>Assertive</em>, <em>Avoidant</em>, or <em>Reactive</em>) and watch <strong>Emotional Safety</strong>, <strong>Trust Level</strong>, and <strong>Energy Drain</strong> update in real time.</li>
-              <li>Review the <strong>Post-Mortem Analysis</strong> calibrated with your Self-Audit profile, save it to Journal, or view <strong>Simulation History</strong>.</li>
+              <li>Select any of the 4 relationship phases to review primary focus, self-evaluation questions, and mismatch signals before advancing.</li>
             </ul>
           </div>
           <div class="guide-step">
-            <div class="guide-step-title"><span class="guide-num">3</span> Red Flag vs. Green Flag Analyzer</div>
+            <div class="guide-step-title"><span class="guide-num">3</span> Boundary &amp; Energy Cost Calculator</div>
             <ul>
-              <li>Click any of the <strong>12 behavior presets</strong> or type a custom situation in <strong>Behavior Log Input</strong> and click <strong>Analyze Pattern</strong>.</li>
-              <li>Review the <strong>Green / Yellow / Red Flag</strong> classification, log it to your Journal, and track pattern frequency in <strong>Behavior Log Tracker</strong>.</li>
+              <li>Adjust weekly free hours, rest, personal focus, and relationship hours to check whether your energy balance is <strong>Safe</strong>, <strong>Needs Adjustment</strong>, or at <strong>Burnout Risk</strong>.</li>
             </ul>
           </div>
           <div class="guide-step">
-            <div class="guide-step-title"><span class="guide-num">4</span> Observation &amp; Reflection Journal</div>
+            <div class="guide-step-title"><span class="guide-num">4</span> Assumption vs. Reality Check</div>
             <ul>
-              <li>Log or edit case studies via <strong>Log New Case Study</strong> with tags and a health rating (1–5).</li>
-              <li>Track <strong>Pattern Insights</strong>, filter by tags/search, and <strong>Import / Export JSON</strong> or <strong>Export Markdown</strong>.</li>
+              <li>Log hidden relationship expectations, write realistic alternatives, and track status (<em>Still Testing</em>, <em>Corrected</em>, <em>Needs Observation</em>).</li>
             </ul>
           </div>
-          <div style="font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:4px;">
-            <span>All data is auto-saved locally in your browser (<code>localStorage</code>).</span>
-            <span>Use <strong>Reset All Data</strong> anytime to start fresh.</span>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">5</span> Scenario Simulator &amp; <span class="guide-num">6</span> Flag Scanner</div>
+            <ul>
+              <li>Practice 6 branching scenarios with live safety/trust/drain metrics, or scan behaviors into Green / Yellow / Red Flags.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">7</span> Conflict De-escalation Playbook</div>
+            <ul>
+              <li>Follow the 4-step conflict protocol with Direct or Empathetic phrasing and customize your own personal scripts.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">8</span> Versioned Reflection Log</div>
+            <ul>
+              <li>Log evolving takeaways tagged by version (<code>v1.0</code>, <code>v1.1</code>, <code>v2.0</code>), perspective shifts, and export/import JSON or Markdown.</li>
+            </ul>
           </div>
         ` : `
           <p style="font-size:0.85rem;color:var(--text-secondary);">
-            <strong>AmorLogic</strong> membantu Anda memetakan dinamika hubungan seperti menguji sebuah sistem secara objektif. Anda dapat mengikuti alur 4 modul berikut secara berurutan atau langsung memilih modul yang dibutuhkan.
+            <strong>AmorLogic v2.0</strong> membantu Anda memetakan, menguji, dan mengkalibrasi dinamika hubungan secara objektif melalui 8 modul terstruktur.
           </p>
           <div class="guide-step">
-            <div class="guide-step-title"><span class="guide-num">1</span> Self-Audit &amp; Boundary Configurator</div>
+            <div class="guide-step-title"><span class="guide-num">1</span> Self-Audit &amp; Compatibility Gap</div>
             <ul>
-              <li>Geser <strong>4 slider parameter personal</strong> (<em>Me-Time</em>, <em>Prioritas Karier</em>, <em>Gaya Komunikasi</em>, <em>Toleransi Konflik</em>) dan atur <strong>3 toggle</strong> sesuai preferensi Anda.</li>
-              <li>Centang daftar <strong>Non-Negotiables &amp; Dealbreakers</strong> atau tambahkan batasan custom lewat kolom input.</li>
-              <li>Gunakan <strong>Compatibility Gap Analyzer</strong> untuk membandingkan parameter Anda dengan estimasi parameter pasangan, dan salin ringkasan lewat tombol <strong>Salin Ringkasan Profil</strong>.</li>
+              <li>Atur 4 slider personal, 3 toggle kebiasaan, dan daftar Non-Negotiables, lalu bandingkan dengan estimasi pasangan di <strong>Compatibility Gap Analyzer</strong>.</li>
             </ul>
           </div>
           <div class="guide-step">
-            <div class="guide-step-title"><span class="guide-num">2</span> Relationship Scenario Simulator</div>
+            <div class="guide-step-title"><span class="guide-num">2</span> Phase Map (Alur Fase Hubungan)</div>
             <ul>
-              <li>Pilih salah satu dari <strong>6 studi kasus</strong> di bagian atas untuk memulai simulasi percabangan.</li>
-              <li>Pilih respons (<em>Asertif</em>, <em>Menghindar</em>, atau <em>Reaktif</em>) dan pantau perubahan <strong>Emotional Safety Score</strong>, <strong>Trust Level</strong>, serta <strong>Energy Drain</strong> secara real-time.</li>
-              <li>Di akhir skenario, baca <strong>Post-Mortem Analysis</strong> yang terkalibrasi dengan profil Self-Audit Anda, lalu simpan ke Journal atau pantau <strong>Riwayat Simulasi</strong>.</li>
+              <li>Pilih salah satu dari 4 fase hubungan untuk mengecek fokus utama, daftar pertanyaan evaluasi mandiri, dan sinyal ketidaksesuaian sebelum melangkah lebih jauh.</li>
             </ul>
           </div>
           <div class="guide-step">
-            <div class="guide-step-title"><span class="guide-num">3</span> Red Flag vs. Green Flag Analyzer</div>
+            <div class="guide-step-title"><span class="guide-num">3</span> Boundary &amp; Energy Cost Calculator</div>
             <ul>
-              <li>Klik salah satu dari <strong>12 preset studi kasus</strong> atau ketik langsung situasi pada kolom <strong>Behavior Log Input</strong>, lalu tekan <strong>Analisis Pola</strong>.</li>
-              <li>Sistem akan mengklasifikasikan pola ke dalam <strong>Green / Yellow / Red Flag</strong>, menyediakannya untuk dicatat ke Journal, dan merekam frekuensi pola di <strong>Behavior Log Tracker</strong>.</li>
+              <li>Atur waktu luang mingguan, istirahat, fokus target, dan porsi relasi untuk melihat indikator <strong>Aman</strong>, <strong>Perlu Penyesuaian</strong>, atau <strong>Berisiko Kelelahan</strong>.</li>
             </ul>
           </div>
           <div class="guide-step">
-            <div class="guide-step-title"><span class="guide-num">4</span> Observation &amp; Reflection Journal</div>
+            <div class="guide-step-title"><span class="guide-num">4</span> Assumption vs. Reality Check</div>
             <ul>
-              <li>Catat atau edit studi kasus melalui form <strong>Log New Case Study</strong> lengkap dengan tag dan rating kesehatan (1–5).</li>
-              <li>Pantau <strong>Pattern Insights</strong>, gunakan filter tag/pencarian, serta <strong>Impor / Ekspor JSON</strong> atau <strong>Ekspor Markdown</strong>.</li>
+              <li>Catat asumsi awal tentang hubungan, bandingkan dengan perspektif realistis, dan perbarui status evaluasinya.</li>
             </ul>
           </div>
-          <div style="font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:4px;">
-            <span>Data tersimpan otomatis di browser (<code>localStorage</code>).</span>
-            <span>Gunakan tombol <strong>Reset All Data</strong> untuk mengulang dari awal.</span>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">5</span> Scenario Simulator &amp; <span class="guide-num">6</span> Flag Scanner</div>
+            <ul>
+              <li>Uji respons Anda di 6 skenario percabangan atau klasifikasikan perilaku ke dalam Green / Yellow / Red Flag.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">7</span> Conflict De-escalation Playbook</div>
+            <ul>
+              <li>Gunakan protokol 4 langkah saat konflik (gaya Direct atau Empatik) dan sesuaikan kalimatnya dengan gaya Anda sendiri.</li>
+            </ul>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title"><span class="guide-num">8</span> Versioned Reflection Log</div>
+            <ul>
+              <li>Catat evolusi cara pandang lengkap dengan versi (<code>v1.0</code>, <code>v1.1</code>, <code>v2.0</code>), perubahan perspektif, filter versi, serta ekspor/impor JSON atau Markdown.</li>
+            </ul>
           </div>
         `;
       }
@@ -3697,7 +4126,408 @@
         });
       }
 
-      // ================= MODUL 4: JOURNAL =================
+      // ================= MODUL 2: PHASE MAP =================
+      const PHASES = [
+        {
+          id: 'phase-1',
+          code: 'Fase 01',
+          title: { id: 'Kenalan & Observasi Awal', en: 'Initial Acquaintance & Observation' },
+          focus: {
+            id: 'Mengumpulkan data perilaku nyata tanpa proyeksi berlebihan: konsistensi kata vs. tindakan, ritme komunikasi, dan cara memperlakukan orang sekitar.',
+            en: 'Gathering real behavioral data without over-projecting: word-vs-action consistency, communication rhythm, and how they treat others.'
+          },
+          questions: [
+            { id: 'q1-1', idText: 'Apakah ritme komunikasinya konsisten selama minimal 2–4 minggu?', enText: 'Is their communication rhythm consistent over at least 2–4 weeks?' },
+            { id: 'q1-2', idText: 'Apakah dia menghormati jadwal dan ruang pribadi saya?', enText: 'Do they respect my schedule and personal space?' },
+            { id: 'q1-3', idText: 'Apakah saya tertarik pada karakternya saat ini, bukan potensi khayalan?', enText: 'Am I interested in who they are now rather than an idealized projection?' }
+          ],
+          mismatch: {
+            id: ['Intensitas berlebihan terlalu cepat (love bombing) diikuti menghilang tiba-tiba.', 'Sering membatalkan janji tanpa konteks atau transparansi.', 'Komentar pasif-agresif saat Anda sibuk dengan aktivitas pribadi.'],
+            en: ['Excessive intensity too soon (love bombing) followed by sudden withdrawal.', 'Frequent last-minute cancellations without context.', 'Passive-aggressive remarks when you focus on personal routines.']
+          }
+        },
+        {
+          id: 'phase-2',
+          code: 'Fase 02',
+          title: { id: 'Kedekatan Emosional & Komunikasi', en: 'Emotional Closeness & Communication' },
+          focus: {
+            id: 'Menguji keamanan psikologis: bagaimana kedua pihak merespons perbedaan pendapat kecil, kelelahan, dan kebutuhan akan kejelasan.',
+            en: 'Testing psychological safety: how both people respond to minor disagreements, fatigue, and the need for clarity.'
+          },
+          questions: [
+            { id: 'q2-1', idText: 'Apakah saya merasa aman menyampaikan ketidaknyamanan tanpa takut dihukum diam?', enText: 'Do I feel safe expressing discomfort without fear of silent treatment?' },
+            { id: 'q2-2', idText: 'Apakah konflik kecil menghasilkan perbaikan perilaku nyata?', enText: 'Do minor conflicts lead to tangible behavioral adjustments?' },
+            { id: 'q2-3', idText: 'Apakah energi saya tetap terjaga setelah berinteraksi dengannya?', enText: 'Does my energy remain steady after interacting with them?' }
+          ],
+          mismatch: {
+            id: ['Defensif kronis atau membalikkan kesalahan (blame-shifting) setiap dikritik.', 'Silent treatment sebagai respons atas perbedaan pendapat.', 'Ketergantungan validasi konstan yang menguras energi harian.'],
+            en: ['Chronic defensiveness or blame-shifting during feedback.', 'Silent treatment as a response to disagreement.', 'Constant validation demands that drain daily energy.']
+          }
+        },
+        {
+          id: 'phase-3',
+          code: 'Fase 03',
+          title: { id: 'Penyelarasan Nilai & Batasan', en: 'Values & Boundary Alignment' },
+          focus: {
+            id: 'Memvalidasi kompatibilitas sistem hidup: manajemen finansial, batas privasi digital, hubungan dengan keluarga/teman, dan target karier.',
+            en: 'Validating life-system compatibility: financial habits, digital privacy, social circles, and career trajectories.'
+          },
+          questions: [
+            { id: 'q3-1', idText: 'Apakah kami punya kesepakatan jelas soal batas privasi dan ruang sosial?', enText: 'Do we have clear agreements on privacy and social boundaries?' },
+            { id: 'q3-2', idText: 'Apakah kebiasaan finansial dan gaya hidup kami kompatibel?', enText: 'Are our financial habits and lifestyle expectations compatible?' },
+            { id: 'q3-3', idText: 'Apakah standar Non-Negotiables saya terpenuhi tanpa kompromi sepihak?', enText: 'Are my non-negotiables met without one-sided sacrifice?' }
+          ],
+          mismatch: {
+            id: ['Menghindari pembicaraan konkret tentang finansial, batasan, atau arah relasi.', 'Mencoba mengontrol lingkaran pertemanan atau akses akun pribadi.', 'Perbedaan nilai fundamental yang terus ditunda penyelesaiannya.'],
+            en: ['Avoiding concrete talks on finances, boundaries, or direction.', 'Attempting to control friend circles or private account access.', 'Fundamental value clashes repeatedly swept under the rug.']
+          }
+        },
+        {
+          id: 'phase-4',
+          code: 'Fase 04',
+          title: { id: 'Komitmen Jangka Panjang', en: 'Long-Term Commitment' },
+          focus: {
+            id: 'Membangun protokol kolaborasi jangka panjang: evaluasi berkala, pembagian tanggung jawab yang adil, dan dukungan terhadap pertumbuhan masing-masing.',
+            en: 'Building long-term collaboration protocols: periodic check-ins, fair responsibility sharing, and mutual growth support.'
+          },
+          questions: [
+            { id: 'q4-1', idText: 'Apakah kami mampu melakukan evaluasi hubungan secara tenang tanpa drama?', enText: 'Can we run calm relationship check-ins without drama?' },
+            { id: 'q4-2', idText: 'Apakah kedua pihak sama-sama bertumbuh sebagai individu yang utuh?', enText: 'Are both partners still growing as whole, autonomous individuals?' },
+            { id: 'q4-3', idText: 'Apakah pembagian beban emosional dan praktis terasa seimbang?', enText: 'Does the emotional and practical workload feel balanced?' }
+          ],
+          mismatch: {
+            id: ['Beban emosional dan inisiatif perbaikan selalu dipikul satu pihak.', 'Berhenti berkomunikasi terbuka karena menganggap hubungan sudah "pasti aman".', 'Target jangka panjang berjalan ke arah yang saling bertentangan.'],
+            en: ['Emotional labor and repair efforts fall on one partner alone.', 'Open communication stops out of complacency.', 'Long-term life directions pull in opposite ways.']
+          }
+        }
+      ];
+
+      function renderPhaseMap() {
+        const stepper = document.getElementById('phaseStepper');
+        const detail = document.getElementById('phaseDetailCard');
+        const lang = state.lang === 'en' ? 'en' : 'id';
+        const activeId = state.phaseMap.activePhaseId || 'phase-1';
+        const phase = PHASES.find(p => p.id === activeId) || PHASES[0];
+
+        stepper.innerHTML = '';
+        PHASES.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `phase-node ${p.id === phase.id ? 'active' : ''}`;
+          btn.innerHTML = `<div class="phase-code">${p.code}</div><div class="phase-title">${p.title[lang]}</div>`;
+          btn.addEventListener('click', () => {
+            state.phaseMap.activePhaseId = p.id;
+            saveState();
+            renderPhaseMap();
+          });
+          stepper.appendChild(btn);
+        });
+
+        const checkedMap = state.phaseMap.checkedQuestions || {};
+        detail.innerHTML = `
+          <div class="card-header">
+            <div>
+              <div class="archetype-badge" style="margin-bottom:6px;">${phase.code}</div>
+              <div class="card-title" style="font-size:1.12rem;">${phase.title[lang]}</div>
+            </div>
+          </div>
+          <div class="analysis-block" style="margin-top:0;margin-bottom:16px;">
+            <h4>${L('Fokus Utama Fase', 'Primary Phase Focus')}</h4>
+            <p>${phase.focus[lang]}</p>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="profile-section-title" style="margin-top:0;">${L('Pertanyaan Evaluasi Mandiri', 'Self-Evaluation Checklist')}</div>
+              <div class="checklist" id="phaseChecklist"></div>
+            </div>
+            <div>
+              <div class="profile-section-title" style="margin-top:0;">${L('Sinyal Ketidaksesuaian (Mismatch Signals)', 'Mismatch Signals to Watch')}</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${phase.mismatch[lang].map(m => `<div class="pm-step" style="border-left:3px solid var(--accent-rose);">${m}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        const cl = document.getElementById('phaseChecklist');
+        phase.questions.forEach(q => {
+          const isChecked = !!checkedMap[q.id];
+          const row = document.createElement('div');
+          row.className = `check-item ${isChecked ? 'checked' : ''}`;
+          row.innerHTML = `
+            <div class="check-left">
+              <span class="check-box">${isChecked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : ''}</span>
+              <span>${lang === 'en' ? q.enText : q.idText}</span>
+            </div>
+          `;
+          row.addEventListener('click', () => {
+            state.phaseMap.checkedQuestions[q.id] = !isChecked;
+            saveState();
+            renderPhaseMap();
+          });
+          cl.appendChild(row);
+        });
+      }
+
+      // ================= MODUL 3: ENERGY COST CALCULATOR =================
+      function renderEnergyCalc() {
+        const ec = state.energyCalc;
+        const unit = L('jam', 'hrs');
+        document.getElementById('slider-ecFree').value = ec.freeHours;
+        document.getElementById('val-ecFree').textContent = `${ec.freeHours} ${unit}`;
+        document.getElementById('slider-ecRest').value = ec.restHours;
+        document.getElementById('val-ecRest').textContent = `${ec.restHours} ${unit}`;
+        document.getElementById('slider-ecFocus').value = ec.focusHours;
+        document.getElementById('val-ecFocus').textContent = `${ec.focusHours} ${unit}`;
+        document.getElementById('slider-ecRel').value = ec.relHours;
+        document.getElementById('val-ecRel').textContent = `${ec.relHours} ${unit}`;
+
+        const totalNeeded = ec.restHours + ec.focusHours + ec.relHours;
+        const balance = ec.freeHours - totalNeeded;
+        const utilPct = Math.round((totalNeeded / Math.max(1, ec.freeHours)) * 100);
+
+        let statusClass = 'flag-green';
+        let statusLabel = L('Aman / Terkelola', 'Safe / Managed');
+        let tradeoff = L(
+          `Anda masih memiliki cadangan ${balance} ${unit}/minggu. Kapasitas istirahat dan fokus target tetap terlindungi dengan baik.`,
+          `You still have a ${balance} ${unit}/week buffer. Rest and personal goal focus remain well protected.`
+        );
+
+        if (balance < 0) {
+          statusClass = 'flag-red';
+          statusLabel = L('Berisiko Kelelahan', 'Burnout Risk');
+          tradeoff = L(
+            `Defisit ${Math.abs(balance)} ${unit}/minggu. Komitmen waktu relasi saat ini berpotensi memotong waktu istirahat atau target pribadi Anda. Pertimbangkan mengurangi porsi relasi atau menegosiasikan ekspektasi intensitas.`,
+            `Deficit of ${Math.abs(balance)} ${unit}/week. Current relationship time risks cutting into your rest or personal goals. Consider lowering relationship hours or renegotiating frequency.`
+          );
+        } else if (balance <= 3) {
+          statusClass = 'flag-yellow';
+          statusLabel = L('Perlu Penyesuaian', 'Needs Adjustment');
+          tradeoff = L(
+            `Cadangan waktu sangat tipis (${balance} ${unit}/minggu). Sistem berjalan rapi jika jadwal stabil, namun rentan stres saat ada agenda mendadak.`,
+            `Your time buffer is tight (${balance} ${unit}/week). Works when schedules are predictable, but vulnerable during unexpected busy weeks.`
+          );
+        }
+
+        const totalBar = Math.max(ec.freeHours, totalNeeded, 1);
+        const restPct = (ec.restHours / totalBar) * 100;
+        const focusPct = (ec.focusHours / totalBar) * 100;
+        const relPct = (ec.relHours / totalBar) * 100;
+
+        document.getElementById('energyResultCard').innerHTML = `
+          <div class="card-header">
+            <div>
+              <div class="card-title">${L('Indikator Keseimbangan Energi', 'Energy Balance Indicator')}</div>
+              <div class="card-desc">${L('Total beban alokasi dibanding waktu luang tersedia.', 'Total allocated load vs. available free hours.')}</div>
+            </div>
+            <span class="flag-badge ${statusClass}" style="margin:0;">${statusLabel}</span>
+          </div>
+
+          <div class="energy-meter-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600;">
+              <span>${L('Kapasitas Terpakai', 'Capacity Used')}: ${totalNeeded} / ${ec.freeHours} ${unit}</span>
+              <span>${utilPct}%</span>
+            </div>
+            <div class="energy-stack-bar">
+              <div class="energy-seg" style="width:${restPct}%;background:var(--green);" title="Rest"></div>
+              <div class="energy-seg" style="width:${focusPct}%;background:var(--accent-indigo);" title="Focus"></div>
+              <div class="energy-seg" style="width:${relPct}%;background:var(--accent-rose);" title="Relationship"></div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.74rem;color:var(--text-muted);">
+              <span>● <span style="color:var(--green);font-weight:600;">${L('Istirahat', 'Rest')}</span> (${ec.restHours}${unit})</span>
+              <span>● <span style="color:var(--accent-indigo);font-weight:600;">${L('Fokus Pribadi', 'Personal Focus')}</span> (${ec.focusHours}${unit})</span>
+              <span>● <span style="color:var(--accent-rose);font-weight:600;">${L('Relasi', 'Relationship')}</span> (${ec.relHours}${unit})</span>
+            </div>
+          </div>
+
+          <div class="analysis-block" style="margin-top:0;">
+            <h4>${L('Catatan Trade-Off Objektif', 'Objective Trade-Off Note')}</h4>
+            <p>${tradeoff}</p>
+          </div>
+        `;
+      }
+
+      // ================= MODUL 4: ASSUMPTION VS REALITY CHECK =================
+      let activeAssumptionFilter = 'Semua';
+
+      function renderAssumptions() {
+        const statuses = ['Semua', 'Masih Diuji', 'Terkoreksi', 'Perlu Observasi Lanjut'];
+        const filterWrap = document.getElementById('assumptionFilters');
+        filterWrap.innerHTML = '';
+        statuses.forEach(st => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `preset-pill ${activeAssumptionFilter === st ? 'active' : ''}`;
+          btn.textContent = st === 'Semua' ? L('Semua Status', 'All Statuses') : st;
+          btn.addEventListener('click', () => {
+            activeAssumptionFilter = st;
+            renderAssumptions();
+          });
+          filterWrap.appendChild(btn);
+        });
+
+        const list = document.getElementById('assumptionList');
+        const filtered = state.assumptions.filter(a => activeAssumptionFilter === 'Semua' || a.status === activeAssumptionFilter);
+        if (!filtered.length) {
+          list.innerHTML = `<div class="empty-state">${L('Belum ada asumsi pada kategori ini.', 'No assumptions in this category.')}</div>`;
+          return;
+        }
+
+        list.innerHTML = '';
+        filtered.forEach(item => {
+          const badgeCls = item.status === 'Terkoreksi' ? 'flag-green' : item.status === 'Masih Diuji' ? 'flag-yellow' : 'flag-red';
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.padding = '16px';
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+              <span class="flag-badge ${badgeCls}" style="margin:0;">${escapeHtml(item.status)}</span>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <select class="select-field" data-astatus="${item.id}" style="padding:4px 8px;font-size:0.76rem;width:auto;">
+                  <option value="Masih Diuji" ${item.status === 'Masih Diuji' ? 'selected' : ''}>Masih Diuji</option>
+                  <option value="Terkoreksi" ${item.status === 'Terkoreksi' ? 'selected' : ''}>Terkoreksi</option>
+                  <option value="Perlu Observasi Lanjut" ${item.status === 'Perlu Observasi Lanjut' ? 'selected' : ''}>Perlu Observasi Lanjut</option>
+                </select>
+                <button type="button" class="delete-mini" data-adel="${item.id}" title="${L('Hapus', 'Delete')}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
+            </div>
+            <div style="font-size:0.84rem;margin-bottom:8px;">
+              <strong style="color:var(--accent-rose);">${L('Asumsi Awal:', 'Initial Assumption:')}</strong> ${escapeHtml(item.initial)}
+            </div>
+            <div style="font-size:0.84rem;color:var(--text-secondary);">
+              <strong style="color:var(--green);">${L('Perspektif Realistis:', 'Realistic Perspective:')}</strong> ${escapeHtml(item.reality)}
+            </div>
+          `;
+          card.querySelector(`[data-astatus="${item.id}"]`).addEventListener('change', (e) => {
+            item.status = e.target.value;
+            saveState();
+            renderAssumptions();
+          });
+          card.querySelector(`[data-adel="${item.id}"]`).addEventListener('click', () => {
+            state.assumptions = state.assumptions.filter(a => a.id !== item.id);
+            saveState();
+            renderAssumptions();
+            showToast(L('Asumsi dihapus', 'Assumption deleted'));
+          });
+          list.appendChild(card);
+        });
+      }
+
+      // ================= MODUL 7: CONFLICT DE-ESCALATION PLAYBOOK =================
+      const PLAYBOOK_STEPS = [
+        {
+          id: 'pb-1',
+          step: '01',
+          title: { id: 'Jeda & Regulasi Diri', en: 'Pause & Self-Regulation' },
+          desc: {
+            id: 'Turunkan aktivasi emosi sebelum merespons agar diskusi tidak berubah menjadi saling menyerang.',
+            en: 'Lower emotional activation before responding so the discussion does not turn into mutual attacks.'
+          },
+          phrases: {
+            direct: {
+              id: '"Emosiku lagi cukup tinggi sekarang. Aku butuh jeda 20 menit supaya bisa bahas ini dengan jernih, nanti jam 8 kita lanjut."',
+              en: '"My emotions are running high right now. I need a 20-minute pause to discuss this clearly; let us resume at 8 PM."'
+            },
+            empathetic: {
+              id: '"Aku peduli sama diskusi ini, tapi aku butuh tarik napas sebentar biar nggak salah ucap. Kita lanjut ngobrol 20 menit lagi ya."',
+              en: '"I care about resolving this, and I need a quick breather so I do not say something unfair. Let us talk in 20 minutes."'
+            }
+          }
+        },
+        {
+          id: 'pb-2',
+          step: '02',
+          title: { id: 'Identifikasi Akar Masalah', en: 'Identify the Root Issue' },
+          desc: {
+            id: 'Pisahkan fakta kejadian dari asumsi pribadi atau akumulasi kekesalan lama.',
+            en: 'Separate observable facts from personal assumptions or accumulated past grievances.'
+          },
+          phrases: {
+            direct: {
+              id: '"Kalau aku lihat datanya, yang bikin miskomunikasi tadi adalah perubahan jadwal mendadak tanpa info, bukan soal niat buruk."',
+              en: '"Looking at the facts, the friction came from the sudden schedule change without notice, not bad intent."'
+            },
+            empathetic: {
+              id: '"Aku rasa kita sama-sama capek hari ini. Inti yang bikin aku terganggu sebenarnya cuma rasa kaget waktu rencananya berubah mendadak."',
+              en: '"I think we are both tired today. What actually unsettled me was feeling caught off guard by the sudden change."'
+            }
+          }
+        },
+        {
+          id: 'pb-3',
+          step: '03',
+          title: { id: 'Penyampaian Kebutuhan Secara Asertif', en: 'Assertive Need Expression' },
+          desc: {
+            id: 'Gunakan pernyataan berbasis kebutuhan ("Aku butuh...") alih-alih tuduhan ("Kamu selalu...").',
+            en: 'Use need-based statements ("I need...") rather than blaming generalizations ("You always...").'
+          },
+          phrases: {
+            direct: {
+              id: '"Ke depannya, aku butuh kabar minimal 2 jam sebelumnya kalau ada perubahan rencana supaya aku bisa atur ulang jadwalku."',
+              en: '"Going forward, I need at least a 2-hour heads-up if plans shift so I can reorganize my schedule."'
+            },
+            empathetic: {
+              id: '"Aku bakal merasa jauh lebih tenang kalau dikabari lebih awal saat ada perubahan rencana, jadi kita sama-sama enak."',
+              en: '"I would feel much more at ease if I got an earlier heads-up when plans change, so it works smoothly for both of us."'
+            }
+          }
+        },
+        {
+          id: 'pb-4',
+          step: '04',
+          title: { id: 'Kesepakatan & Tindak Lanjut', en: 'Agreement & Follow-Up' },
+          desc: {
+            id: 'Kunci satu protokol kecil yang bisa diukur dan disepakati bersama untuk kejadian berikutnya.',
+            en: 'Lock in one small, measurable protocol agreed upon by both partners for next time.'
+          },
+          phrases: {
+            direct: {
+              id: '"Jadi kita sepakat pakai protokol kabar singkat ya kalau mendadak sibuk. Kita cek lagi minggu depan apakah cara ini efektif."',
+              en: '"So we agree on a quick heads-up protocol when things get busy. Let us check in next week to see if it works."'
+            },
+            empathetic: {
+              id: '"Makasih sudah mau dengerin. Mulai besok kita coba kirim pesan singkat aja kalau lagi ketahan kerjaan ya."',
+              en: '"Thanks for listening. Starting tomorrow, let us just send a quick note whenever work runs late."'
+            }
+          }
+        }
+      ];
+
+      function renderPlaybook() {
+        const style = state.playbook.style || 'direct';
+        const sel = document.getElementById('playbookStyleSelect');
+        if (sel) sel.value = style;
+        const lang = state.lang === 'en' ? 'en' : 'id';
+        const grid = document.getElementById('playbookGrid');
+        grid.innerHTML = '';
+
+        PLAYBOOK_STEPS.forEach(item => {
+          const customNote = (state.playbook.customNotes && state.playbook.customNotes[item.id]) || '';
+          const card = document.createElement('div');
+          card.className = 'playbook-card';
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="version-pill">${L('Langkah', 'Step')} ${item.step}</span>
+            </div>
+            <h3 style="font-size:1rem;font-weight:600;">${item.title[lang]}</h3>
+            <p style="font-size:0.82rem;color:var(--text-secondary);">${item.desc[lang]}</p>
+            <div class="phrase-box">${item.phrases[style][lang]}</div>
+            <div>
+              <label class="field-label" style="margin-bottom:4px;">${L('Versi Kalimat Pribadi (Opsional)', 'Your Custom Phrase (Optional)')}</label>
+              <input type="text" class="input-field" data-pbnote="${item.id}" value="${escapeHtml(customNote)}" placeholder="${L('Tulis penyesuaian kalimat versi Anda...', 'Write your own adapted phrase...')}" />
+            </div>
+          `;
+          card.querySelector(`[data-pbnote="${item.id}"]`).addEventListener('input', (e) => {
+            state.playbook.customNotes[item.id] = e.target.value;
+            saveState();
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      // ================= MODUL 8: VERSIONED REFLECTION LOG =================
       let selectedRating = 3;
       let activeTagFilter = 'Semua';
       let editingJournalId = null;
@@ -3720,6 +4550,7 @@
         document.getElementById('journalCountBadge').textContent = state.journal.length;
         renderJournalInsights();
         const search = (document.getElementById('journalSearch').value || '').toLowerCase().trim();
+        const versionFilter = (document.getElementById('journalVersionFilter') && document.getElementById('journalVersionFilter').value) || 'Semua';
 
         // Collect all tags
         const tagSet = new Set(['Semua']);
@@ -3741,13 +4572,16 @@
         });
 
         const filtered = state.journal.filter(item => {
+          const itemVer = item.version || 'v1.0';
+          const matchesVersion = versionFilter === 'Semua' || itemVer === versionFilter;
           const matchesTag = activeTagFilter === 'Semua' || (item.tags || []).includes(activeTagFilter);
           const matchesSearch = !search ||
             item.title.toLowerCase().includes(search) ||
             item.source.toLowerCase().includes(search) ||
             item.conclusion.toLowerCase().includes(search) ||
+            (item.shift || '').toLowerCase().includes(search) ||
             (item.tags || []).some(t => t.toLowerCase().includes(search));
-          return matchesTag && matchesSearch;
+          return matchesVersion && matchesTag && matchesSearch;
         });
 
         const list = document.getElementById('journalList');
@@ -3764,18 +4598,22 @@
           card.innerHTML = `
             <div>
               <div class="journal-meta">
-                <span class="source-pill">${escapeHtml(item.source)}</span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="version-pill">${escapeHtml(item.version || 'v1.0')}</span>
+                  <span class="source-pill">${escapeHtml(item.source)}</span>
+                </div>
                 <div style="display:flex;align-items:center;gap:6px;">
                   <span class="health-dots" title="Rating Kesehatan: ${item.rating}/5">${dots}</span>
-                  <button type="button" class="edit-mini" data-jedit="${item.id}" title="Edit Catatan">
+                  <button type="button" class="edit-mini" data-jedit="${item.id}" title="${L('Edit Catatan', 'Edit Entry')}">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
                   </button>
-                  <button type="button" class="delete-mini" data-jdel="${item.id}" title="Hapus Catatan">
+                  <button type="button" class="delete-mini" data-jdel="${item.id}" title="${L('Hapus Catatan', 'Delete Entry')}">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                   </button>
                 </div>
               </div>
               <h3 style="font-size:0.96rem;font-weight:600;margin:10px 0 6px;line-height:1.35;">${escapeHtml(item.title)}</h3>
+              ${item.shift ? `<div style="font-size:0.78rem;color:var(--accent-indigo);margin-bottom:6px;font-weight:500;">${escapeHtml(item.shift)}</div>` : ''}
               <p style="font-size:0.83rem;color:var(--text-secondary);">${escapeHtml(item.conclusion)}</p>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border-color);">
@@ -3788,12 +4626,14 @@
           card.querySelector('[data-jedit]').addEventListener('click', () => {
             editingJournalId = item.id;
             document.getElementById('j-title').value = item.title;
+            document.getElementById('j-version').value = item.version || 'v1.0';
             document.getElementById('j-source').value = item.source;
             document.getElementById('j-tags').value = (item.tags || []).join(', ');
+            document.getElementById('j-shift').value = item.shift || '';
             document.getElementById('j-conclusion').value = item.conclusion;
             selectedRating = Number(item.rating || 3);
             document.querySelectorAll('.rate-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === selectedRating));
-            document.getElementById('journalSubmitBtn').textContent = 'Simpan Perubahan';
+            document.getElementById('journalSubmitBtn').textContent = L('Simpan Perubahan', 'Save Changes');
             document.getElementById('cancelEditJournalBtn').style.display = 'inline-flex';
             document.getElementById('j-title').focus();
           });
@@ -3928,12 +4768,53 @@
         showToast('Log tracker dibersihkan');
       });
 
+      // Energy Calculator Sliders
+      [
+        ['ecFree', 'freeHours'],
+        ['ecRest', 'restHours'],
+        ['ecFocus', 'focusHours'],
+        ['ecRel', 'relHours']
+      ].forEach(([domKey, stateKey]) => {
+        document.getElementById(`slider-${domKey}`).addEventListener('input', (e) => {
+          state.energyCalc[stateKey] = Number(e.target.value);
+          saveState();
+          renderEnergyCalc();
+        });
+      });
+
+      // Assumption Form
+      document.getElementById('assumptionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const initial = document.getElementById('a-initial').value.trim();
+        const reality = document.getElementById('a-reality').value.trim();
+        const status = document.getElementById('a-status').value;
+        if (!initial || !reality) return;
+        state.assumptions.unshift({
+          id: `as-${Date.now()}`,
+          initial,
+          reality,
+          status
+        });
+        saveState();
+        renderAssumptions();
+        e.target.reset();
+        showToast(L('Uji asumsi disimpan', 'Assumption saved'));
+      });
+
+      // Playbook Style Select
+      document.getElementById('playbookStyleSelect').addEventListener('change', (e) => {
+        state.playbook.style = e.target.value;
+        saveState();
+        renderPlaybook();
+      });
+
       function resetJournalFormMode() {
         editingJournalId = null;
         document.getElementById('journalForm').reset();
+        document.getElementById('j-version').value = 'v2.0';
         selectedRating = 3;
         document.querySelectorAll('.rate-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.rate) === 3));
-        document.getElementById('journalSubmitBtn').textContent = 'Simpan ke Database';
+        document.getElementById('journalSubmitBtn').textContent = L('Simpan ke Database', 'Save to Database');
         document.getElementById('cancelEditJournalBtn').style.display = 'none';
       }
 
@@ -3942,38 +4823,47 @@
       document.getElementById('journalForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const title = document.getElementById('j-title').value.trim();
+        const version = document.getElementById('j-version').value;
         const source = document.getElementById('j-source').value;
         const tagsRaw = document.getElementById('j-tags').value;
+        const shift = document.getElementById('j-shift').value.trim();
         const conclusion = document.getElementById('j-conclusion').value.trim();
         if (!title || !conclusion) return;
 
+        const nowStamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
         const tags = tagsRaw.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
         if (editingJournalId) {
           const target = state.journal.find(j => j.id === editingJournalId);
           if (target) {
             target.title = title;
+            target.version = version;
             target.source = source;
             target.tags = tags.length ? tags : ['observasi'];
+            target.shift = shift;
             target.conclusion = conclusion;
             target.rating = selectedRating;
           }
-          showToast('Catatan diperbarui');
+          showToast(L('Catatan diperbarui', 'Entry updated'));
         } else {
           state.journal.unshift({
             id: `j-${Date.now()}`,
+            version,
             title,
             source,
             tags: tags.length ? tags : ['observasi'],
+            shift,
             conclusion,
             rating: selectedRating,
-            createdAt: new Date().toISOString().slice(0, 10)
+            createdAt: nowStamp
           });
-          showToast('Studi kasus tersimpan');
+          showToast(L('Studi kasus tersimpan', 'Case study saved'));
         }
         saveState();
         renderJournal();
         resetJournalFormMode();
       });
+
+      document.getElementById('journalVersionFilter').addEventListener('change', renderJournal);
 
       document.getElementById('importJsonBtn').addEventListener('click', () => {
         document.getElementById('importJsonInput').click();
@@ -4020,17 +4910,18 @@
           '# AmorLogic — Observation & Reflection Journal',
           '',
           ...state.journal.map(j => [
-            `## ${j.title}`,
+            `## [${j.version || 'v1.0'}] ${j.title}`,
             `- **Sumber:** ${j.source}`,
             `- **Rating Kesehatan:** ${j.rating}/5`,
             `- **Tag:** ${(j.tags || []).map(t => `#${t}`).join(', ')}`,
             `- **Tanggal:** ${j.createdAt || '-'}`,
+            j.shift ? `- **Perubahan Cara Pandang:** ${j.shift}` : '',
             '',
             `${j.conclusion}`,
             '',
             '---',
             ''
-          ].join('\n'))
+          ].filter(Boolean).join('\n'))
         ].join('\n');
         downloadFile('amorlogic-journal.md', md, 'text/markdown');
         showToast('Diekspor ke Markdown');
