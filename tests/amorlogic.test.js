@@ -395,3 +395,31 @@ test('Modul 8 & Language Toggle: Versioned Reflection Log + ID/EN switch + Reset
   assert.equal(saved.lang, 'id');
   assert.equal(saved.journal.length, 2);
 });
+
+test('v2.1 Integrations: Overview Bar, Energy Sync, Phase/Assumption -> Log, and Responsive CSS', () => {
+  const { byId, localStorage } = createAppSandbox();
+
+  // Overview bar renders 4 summary pills
+  const overviewHtml = byId.get('overviewBar').innerHTML;
+  assert.ok(overviewHtml.includes('Match'));
+  assert.ok(overviewHtml.includes('Fase 01'));
+
+  // Self-Audit -> Energy Calculator sync
+  const meTimeSlider = byId.get('slider-meTime');
+  meTimeSlider.value = '100';
+  meTimeSlider.dispatchEvent({ type: 'input', target: meTimeSlider });
+  byId.get('syncEnergyFromAuditBtn').click();
+  let saved = JSON.parse(localStorage.getItem('amorlogic_lab_state_v1'));
+  assert.equal(saved.energyCalc.restHours, 18);
+
+  // Phase Map -> Reflection Log
+  const initialCount = saved.journal.length;
+  byId.get('savePhaseToLogBtn').click();
+  saved = JSON.parse(localStorage.getItem('amorlogic_lab_state_v1'));
+  assert.equal(saved.journal.length, initialCount + 1);
+  assert.equal(saved.journal[0].version, 'v2.0');
+
+  // Responsive CSS rules exist for mobile (<= 768px)
+  assert.ok(html.includes('@media (max-width: 768px)'));
+  assert.ok(html.includes('.overview-bar'));
+});

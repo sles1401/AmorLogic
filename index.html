@@ -1517,9 +1517,58 @@
     }
 
     @media (max-width: 768px) {
-      .insights-bar, .phase-stepper, .playbook-grid {
+      .insights-bar, .phase-stepper, .playbook-grid, .overview-bar {
         grid-template-columns: 1fr;
       }
+    }
+
+    .overview-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .overview-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .overview-pill:hover {
+      border-color: var(--accent-indigo);
+      transform: translateY(-1px);
+    }
+
+    .overview-pill span {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .overview-pill strong {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .nav-group-title {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 10px 10px 4px;
     }
 
     .modal-actions {
@@ -1633,8 +1682,8 @@
           </div>
         </div>
 
-        <div class="nav-label">Modul Lab</div>
         <nav class="nav-list" id="desktopNav">
+          <div class="nav-group-title" data-i18n="nav.g1">1. Kalibrasi Diri</div>
           <button class="nav-btn active" data-tab="audit">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="M12 22v-2"/><path d="M14 12h8"/><path d="M2 12h2"/></svg>
             <span>Self-Audit &amp; Boundary</span>
@@ -1650,6 +1699,8 @@
             <span>Energy Calculator</span>
             <span class="nav-badge">03</span>
           </button>
+
+          <div class="nav-group-title" data-i18n="nav.g2">2. Simulasi &amp; Pola</div>
           <button class="nav-btn" data-tab="assumptions">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z"/></svg>
             <span>Assumption Check</span>
@@ -1665,6 +1716,8 @@
             <span>Flag Pattern Scanner</span>
             <span class="nav-badge">06</span>
           </button>
+
+          <div class="nav-group-title" data-i18n="nav.g3">3. Protokol &amp; Refleksi</div>
           <button class="nav-btn" data-tab="playbook">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
             <span>De-escalation Playbook</span>
@@ -1679,6 +1732,11 @@
       </div>
 
       <div class="sidebar-footer">
+        <div style="display:flex;gap:6px;">
+          <input type="file" id="restoreAllInput" accept=".json" style="display:none;" />
+          <button class="utility-btn" id="backupAllBtn" style="flex:1;justify-content:center;padding:8px 6px;" data-i18n="nav.backup">Backup</button>
+          <button class="utility-btn" id="restoreAllBtn" style="flex:1;justify-content:center;padding:8px 6px;" data-i18n="nav.restore">Restore</button>
+        </div>
         <button class="utility-btn" id="langToggleBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span id="langLabel">Bahasa: ID / EN</span>
@@ -1700,6 +1758,7 @@
 
     <!-- Main Workspace -->
     <main class="main-area">
+      <div class="overview-bar" id="overviewBar"></div>
 
       <!-- MODUL 1: SELF-AUDIT & BOUNDARY CONFIGURATOR -->
       <section class="module-panel active" id="panel-audit">
@@ -1893,6 +1952,7 @@
                 <div class="card-title" data-i18n="ec.inputTitle">Parameter Alokasi Mingguan</div>
                 <div class="card-desc" data-i18n="ec.inputDesc">Geser slider dalam satuan jam per minggu.</div>
               </div>
+              <button type="button" class="btn btn-secondary" id="syncEnergyFromAuditBtn" style="padding:6px 12px;font-size:0.76rem;" data-i18n="ec.syncBtn">Sinkron dari Self-Audit</button>
             </div>
             <div class="param-group">
               <div class="slider-item">
@@ -1960,9 +2020,9 @@
               <div>
                 <label class="field-label" for="a-status" data-i18n="as.statusLabel">Status Evaluasi</label>
                 <select class="select-field" id="a-status">
-                  <option value="Masih Diuji">Masih Diuji</option>
-                  <option value="Terkoreksi">Terkoreksi</option>
-                  <option value="Perlu Observasi Lanjut">Perlu Observasi Lanjut</option>
+                  <option value="Masih Diuji" data-i18n="as.st1">Masih Diuji</option>
+                  <option value="Terkoreksi" data-i18n="as.st2">Terkoreksi</option>
+                  <option value="Perlu Observasi Lanjut" data-i18n="as.st3">Perlu Observasi Lanjut</option>
                 </select>
               </div>
               <button type="submit" class="btn btn-primary" data-i18n="as.submitBtn">Simpan Uji Asumsi</button>
@@ -2100,8 +2160,8 @@
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
             <select class="select-field" id="playbookStyleSelect" style="width:auto;">
-              <option value="direct">Gaya: Direct &amp; Logis</option>
-              <option value="empathetic">Gaya: Empatik &amp; Lembut</option>
+              <option value="direct" data-i18n="pb.direct">Gaya: Direct &amp; Logis</option>
+              <option value="empathetic" data-i18n="pb.empathetic">Gaya: Empatik &amp; Lembut</option>
             </select>
           </div>
         </div>
@@ -2201,7 +2261,7 @@
               <div class="journal-toolbar" style="margin-bottom:10px;">
                 <input type="text" class="input-field" id="journalSearch" data-i18n-placeholder="m4.searchPh" placeholder="Cari judul, sumber, atau kesimpulan..." style="flex:1;min-width:190px;" />
                 <select class="select-field" id="journalVersionFilter" style="width:auto;">
-                  <option value="Semua">Semua Versi</option>
+                  <option value="Semua" data-i18n="m4.allVersions">Semua Versi</option>
                   <option value="v1.0">v1.0</option>
                   <option value="v1.1">v1.1</option>
                   <option value="v2.0">v2.0</option>
@@ -2414,6 +2474,11 @@
       const I18N = {
         id: {
           'nav.guide': 'Panduan Pengguna',
+          'nav.g1': '1. Kalibrasi Diri',
+          'nav.g2': '2. Simulasi & Pola',
+          'nav.g3': '3. Protokol & Refleksi',
+          'nav.backup': 'Backup',
+          'nav.restore': 'Restore',
           'common.autosaved': 'Tersimpan Otomatis',
           'common.add': 'Tambah',
           'common.clear': 'Bersihkan',
@@ -2496,6 +2561,7 @@
           'ec.restHours': 'Kebutuhan Istirahat & Pemulihan Diri',
           'ec.focusHours': 'Ruang Pribadi & Fokus Target Harian',
           'ec.relHours': 'Perkiraan Porsi Waktu untuk Relasi',
+          'ec.syncBtn': 'Sinkron dari Self-Audit',
           'as.kicker': 'Modul 04 • Cognitive Calibration',
           'as.title': 'Assumption vs. Reality Check',
           'as.subtitle': 'Uji asumsi atau ekspektasi tersembunyi tentang hubungan dan bandingkan dengan perspektif realistis agar tidak terjebak bias.',
@@ -2506,10 +2572,16 @@
           'as.realLabel': 'Perspektif Realistis / Alternatif',
           'as.realPh': 'Misal: Setiap orang punya latar belakang berbeda; komunikasi eksplisit jauh lebih adil...',
           'as.statusLabel': 'Status Evaluasi',
+          'as.st1': 'Masih Diuji',
+          'as.st2': 'Terkoreksi',
+          'as.st3': 'Perlu Observasi Lanjut',
           'as.submitBtn': 'Simpan Uji Asumsi',
           'pb.kicker': 'Modul 07 • Structured Protocol',
           'pb.title': 'Conflict De-escalation Playbook',
           'pb.subtitle': 'Panduan 4 langkah terstruktur saat menghadapi perbedaan pendapat atau miskomunikasi agar diskusi tetap aman dan produktif.',
+          'pb.direct': 'Gaya: Direct & Logis',
+          'pb.empathetic': 'Gaya: Empatik & Lembut',
+          'm4.allVersions': 'Semua Versi',
           'reset.title': 'Reset Semua Data Lokal?',
           'reset.desc': 'Tindakan ini akan mengembalikan seluruh parameter Self-Audit, progres Simulator, dan database Reflection Log ke kondisi awal.',
           'reset.confirm': 'Ya, Reset Semua',
@@ -2517,6 +2589,11 @@
         },
         en: {
           'nav.guide': 'User Guide',
+          'nav.g1': '1. Self Calibration',
+          'nav.g2': '2. Simulation & Patterns',
+          'nav.g3': '3. Protocol & Reflection',
+          'nav.backup': 'Backup',
+          'nav.restore': 'Restore',
           'common.autosaved': 'Auto-Saved',
           'common.add': 'Add',
           'common.clear': 'Clear',
@@ -2599,6 +2676,7 @@
           'ec.restHours': 'Rest & Personal Recovery Need',
           'ec.focusHours': 'Personal Space & Daily Goal Focus',
           'ec.relHours': 'Estimated Time Allocated for Relationship',
+          'ec.syncBtn': 'Sync from Self-Audit',
           'as.kicker': 'Module 04 • Cognitive Calibration',
           'as.title': 'Assumption vs. Reality Check',
           'as.subtitle': 'Test hidden assumptions or expectations about relationships and compare them with realistic alternatives.',
@@ -2609,10 +2687,16 @@
           'as.realLabel': 'Realistic / Alternative Perspective',
           'as.realPh': 'e.g., Everyone has a different background; explicit communication is far fairer...',
           'as.statusLabel': 'Evaluation Status',
+          'as.st1': 'Still Testing',
+          'as.st2': 'Corrected',
+          'as.st3': 'Needs Observation',
           'as.submitBtn': 'Save Assumption Check',
           'pb.kicker': 'Module 07 • Structured Protocol',
           'pb.title': 'Conflict De-escalation Playbook',
           'pb.subtitle': 'A structured 4-step protocol for disagreements or miscommunication to keep dialogue safe and productive.',
+          'pb.direct': 'Style: Direct & Logical',
+          'pb.empathetic': 'Style: Empathetic & Gentle',
+          'm4.allVersions': 'All Versions',
           'reset.title': 'Reset All Local Data?',
           'reset.desc': 'This will restore all Self-Audit parameters, Simulator progress, and Reflection Log entries to defaults.',
           'reset.confirm': 'Yes, Reset All',
@@ -2767,6 +2851,44 @@
         } catch (e) {
           console.warn('localStorage save failed', e);
         }
+        renderOverviewBar();
+      }
+
+      function renderOverviewBar() {
+        const bar = document.getElementById('overviewBar');
+        if (!bar) return;
+        const a = state.audit;
+        const p = a.partner;
+        const avgDiff = (Math.abs(a.meTime - p.meTime) + Math.abs(a.career - p.career) + Math.abs(a.comm - p.comm) + Math.abs(a.conflict - p.conflict)) / 4;
+        const matchPct = Math.max(10, Math.round(100 - avgDiff * 0.9));
+
+        const phase = PHASES.find(ph => ph.id === (state.phaseMap.activePhaseId || 'phase-1')) || PHASES[0];
+        const ec = state.energyCalc;
+        const bal = ec.freeHours - (ec.restHours + ec.focusHours + ec.relHours);
+        const energyText = bal < 0 ? L('Berisiko', 'Burnout Risk') : bal <= 3 ? L('Tipis', 'Tight') : L('Aman', 'Safe');
+        const energyColor = bal < 0 ? 'var(--red)' : bal <= 3 ? 'var(--amber)' : 'var(--green)';
+
+        bar.innerHTML = `
+          <button type="button" class="overview-pill" data-jump="audit">
+            <span>${L('Kecocokan Sistem', 'Compatibility')}</span>
+            <strong style="color:var(--accent-indigo);">${matchPct}% Match</strong>
+          </button>
+          <button type="button" class="overview-pill" data-jump="phasemap">
+            <span>${L('Fase Aktif', 'Active Phase')}</span>
+            <strong>${phase.code}</strong>
+          </button>
+          <button type="button" class="overview-pill" data-jump="energy">
+            <span>${L('Keseimbangan Energi', 'Energy Balance')}</span>
+            <strong style="color:${energyColor};">${energyText} (${bal >= 0 ? '+' : ''}${bal}${L('j', 'h')})</strong>
+          </button>
+          <button type="button" class="overview-pill" data-jump="journal">
+            <span>${L('Reflection Log', 'Reflection Log')}</span>
+            <strong>${state.journal.length} ${L('Catatan', 'Entries')}</strong>
+          </button>
+        `;
+        bar.querySelectorAll('[data-jump]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.jump));
+        });
       }
 
       function showToast(msg) {
@@ -4230,6 +4352,7 @@
               <div class="archetype-badge" style="margin-bottom:6px;">${phase.code}</div>
               <div class="card-title" style="font-size:1.12rem;">${phase.title[lang]}</div>
             </div>
+            <button type="button" class="btn btn-secondary" id="savePhaseToLogBtn" style="padding:7px 12px;font-size:0.78rem;">${L('Catat ke Reflection Log', 'Log to Reflection Log')}</button>
           </div>
           <div class="analysis-block" style="margin-top:0;margin-bottom:16px;">
             <h4>${L('Fokus Utama Fase', 'Primary Phase Focus')}</h4>
@@ -4248,6 +4371,25 @@
             </div>
           </div>
         `;
+
+        document.getElementById('savePhaseToLogBtn').addEventListener('click', () => {
+          const checkedNum = phase.questions.filter(q => checkedMap[q.id]).length;
+          const rating = checkedNum === phase.questions.length ? 5 : checkedNum >= 2 ? 4 : 2;
+          state.journal.unshift({
+            id: `j-${Date.now()}`,
+            version: 'v2.0',
+            title: `${phase.code}: ${phase.title[lang]}`,
+            source: 'Pengalaman Pribadi',
+            tags: ['phase-map', phase.id],
+            shift: L(`Evaluasi kesiapan fase: ${checkedNum}/${phase.questions.length} terpenuhi`, `Phase readiness check: ${checkedNum}/${phase.questions.length} met`),
+            conclusion: phase.focus[lang],
+            rating,
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+          });
+          saveState();
+          renderJournal();
+          showToast(L('Evaluasi fase dicatat ke Reflection Log', 'Phase evaluation logged'));
+        });
 
         const cl = document.getElementById('phaseChecklist');
         phase.questions.forEach(q => {
@@ -4350,6 +4492,29 @@
       // ================= MODUL 4: ASSUMPTION VS REALITY CHECK =================
       let activeAssumptionFilter = 'Semua';
 
+      const EN_ASSUMPTIONS = {
+        'as-1': {
+          initial: 'A caring partner should just sense what I need without me explaining.',
+          reality: 'Everyone has a different background; explicit communication is far fairer than testing intuition.'
+        },
+        'as-2': {
+          initial: 'Needing alone time (Me-Time) means feelings for a partner are fading.',
+          reality: 'Personal space is a healthy energy-recovery mechanism so shared time stays high quality.'
+        },
+        'as-3': {
+          initial: 'A compatible relationship should have minimal or zero disagreements.',
+          reality: 'Friction is a system calibration signal; health is defined by how differences are resolved.'
+        }
+      };
+
+      function getAssumptionStatusLabel(st) {
+        if (state.lang !== 'en') return st;
+        if (st === 'Masih Diuji') return 'Still Testing';
+        if (st === 'Terkoreksi') return 'Corrected';
+        if (st === 'Perlu Observasi Lanjut') return 'Needs Observation';
+        return st;
+      }
+
       function renderAssumptions() {
         const statuses = ['Semua', 'Masih Diuji', 'Terkoreksi', 'Perlu Observasi Lanjut'];
         const filterWrap = document.getElementById('assumptionFilters');
@@ -4358,7 +4523,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `preset-pill ${activeAssumptionFilter === st ? 'active' : ''}`;
-          btn.textContent = st === 'Semua' ? L('Semua Status', 'All Statuses') : st;
+          btn.textContent = st === 'Semua' ? L('Semua Status', 'All Statuses') : getAssumptionStatusLabel(st);
           btn.addEventListener('click', () => {
             activeAssumptionFilter = st;
             renderAssumptions();
@@ -4376,34 +4541,53 @@
         list.innerHTML = '';
         filtered.forEach(item => {
           const badgeCls = item.status === 'Terkoreksi' ? 'flag-green' : item.status === 'Masih Diuji' ? 'flag-yellow' : 'flag-red';
+          const dispInit = state.lang === 'en' && EN_ASSUMPTIONS[item.id] ? EN_ASSUMPTIONS[item.id].initial : item.initial;
+          const dispReal = state.lang === 'en' && EN_ASSUMPTIONS[item.id] ? EN_ASSUMPTIONS[item.id].reality : item.reality;
           const card = document.createElement('div');
           card.className = 'card';
           card.style.padding = '16px';
           card.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
-              <span class="flag-badge ${badgeCls}" style="margin:0;">${escapeHtml(item.status)}</span>
+              <span class="flag-badge ${badgeCls}" style="margin:0;">${escapeHtml(getAssumptionStatusLabel(item.status))}</span>
               <div style="display:flex;gap:6px;align-items:center;">
                 <select class="select-field" data-astatus="${item.id}" style="padding:4px 8px;font-size:0.76rem;width:auto;">
-                  <option value="Masih Diuji" ${item.status === 'Masih Diuji' ? 'selected' : ''}>Masih Diuji</option>
-                  <option value="Terkoreksi" ${item.status === 'Terkoreksi' ? 'selected' : ''}>Terkoreksi</option>
-                  <option value="Perlu Observasi Lanjut" ${item.status === 'Perlu Observasi Lanjut' ? 'selected' : ''}>Perlu Observasi Lanjut</option>
+                  <option value="Masih Diuji" ${item.status === 'Masih Diuji' ? 'selected' : ''}>${getAssumptionStatusLabel('Masih Diuji')}</option>
+                  <option value="Terkoreksi" ${item.status === 'Terkoreksi' ? 'selected' : ''}>${getAssumptionStatusLabel('Terkoreksi')}</option>
+                  <option value="Perlu Observasi Lanjut" ${item.status === 'Perlu Observasi Lanjut' ? 'selected' : ''}>${getAssumptionStatusLabel('Perlu Observasi Lanjut')}</option>
                 </select>
+                <button type="button" class="btn btn-secondary" data-alog="${item.id}" style="padding:4px 9px;font-size:0.74rem;">${L('Ke Log', 'To Log')}</button>
                 <button type="button" class="delete-mini" data-adel="${item.id}" title="${L('Hapus', 'Delete')}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                 </button>
               </div>
             </div>
             <div style="font-size:0.84rem;margin-bottom:8px;">
-              <strong style="color:var(--accent-rose);">${L('Asumsi Awal:', 'Initial Assumption:')}</strong> ${escapeHtml(item.initial)}
+              <strong style="color:var(--accent-rose);">${L('Asumsi Awal:', 'Initial Assumption:')}</strong> ${escapeHtml(dispInit)}
             </div>
             <div style="font-size:0.84rem;color:var(--text-secondary);">
-              <strong style="color:var(--green);">${L('Perspektif Realistis:', 'Realistic Perspective:')}</strong> ${escapeHtml(item.reality)}
+              <strong style="color:var(--green);">${L('Perspektif Realistis:', 'Realistic Perspective:')}</strong> ${escapeHtml(dispReal)}
             </div>
           `;
           card.querySelector(`[data-astatus="${item.id}"]`).addEventListener('change', (e) => {
             item.status = e.target.value;
             saveState();
             renderAssumptions();
+          });
+          card.querySelector(`[data-alog="${item.id}"]`).addEventListener('click', () => {
+            state.journal.unshift({
+              id: `j-${Date.now()}`,
+              version: 'v2.0',
+              title: L('Kalibrasi Asumsi', 'Assumption Calibration'),
+              source: 'Pengalaman Pribadi',
+              tags: ['assumption-check', 'refleksi'],
+              shift: `${dispInit} -> ${dispReal}`,
+              conclusion: `${L('Status:', 'Status:')} ${getAssumptionStatusLabel(item.status)}. ${dispReal}`,
+              rating: item.status === 'Terkoreksi' ? 5 : 3,
+              createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+            });
+            saveState();
+            renderJournal();
+            showToast(L('Asumsi dicatat ke Reflection Log', 'Assumption logged to Reflection Log'));
           });
           card.querySelector(`[data-adel="${item.id}"]`).addEventListener('click', () => {
             state.assumptions = state.assumptions.filter(a => a.id !== item.id);
@@ -4768,7 +4952,47 @@
         showToast('Log tracker dibersihkan');
       });
 
-      // Energy Calculator Sliders
+      // Energy Calculator Sliders & Sync from Self-Audit
+      document.getElementById('syncEnergyFromAuditBtn').addEventListener('click', () => {
+        state.energyCalc.restHours = Math.max(4, Math.round((state.audit.meTime / 100) * 18));
+        state.energyCalc.focusHours = Math.max(4, Math.round((state.audit.career / 100) * 18));
+        saveState();
+        renderEnergyCalc();
+        showToast(L('Parameter energi disinkronkan dari Self-Audit', 'Energy parameters synced from Self-Audit'));
+      });
+
+      // Full Backup & Restore
+      document.getElementById('backupAllBtn').addEventListener('click', () => {
+        downloadFile(`amorlogic-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state, null, 2), 'application/json');
+        showToast(L('Full backup berhasil diunduh', 'Full backup downloaded'));
+      });
+
+      document.getElementById('restoreAllBtn').addEventListener('click', () => {
+        document.getElementById('restoreAllInput').click();
+      });
+
+      document.getElementById('restoreAllInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || typeof parsed !== 'object' || !parsed.audit) throw new Error('Invalid backup');
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            state = loadState();
+            saveState();
+            switchTab(state.activeTab || 'audit');
+            applyLanguage();
+            showToast(L('Backup berhasil dipulihkan', 'Backup restored successfully'));
+          } catch {
+            showToast(L('File backup tidak valid', 'Invalid backup file'));
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
       [
         ['ecFree', 'freeHours'],
         ['ecRest', 'restHours'],
@@ -4954,6 +5178,7 @@
 
       // Initial Render
       applyLanguage();
+      renderOverviewBar();
       switchTab(state.activeTab || 'audit');
     })();
   </script>
